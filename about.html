@@ -10,10 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Mynerve&display=swap" rel="stylesheet" />
-<script src="nav.js?v=10"></script>
-<script src="music-player.js"></script>
+<script src="nav.js?v=75"></script>
 <script src="doodles.js"></script>
-<script src="hand-frame.js"></script>
+<script src="hand-frame.js?v=2"></script>
 <style>
   :root {
     --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -69,7 +68,7 @@
                                and the side margins for the doodles vanish. */
     max-width: var(--max);
     margin: 0 auto;
-    padding: 40px 32px 96px;
+    padding: 162px 32px 96px;
   }
   .about-flow {
     max-width: 580px;
@@ -80,12 +79,13 @@
   .pg-header {
     margin-bottom: 92px;
   }
+  /* same title block as the Play page: a line in her hand, then the big title */
+  .pg-kicker { font: 400 24px/1 var(--font-hand); color: #777; margin: 0 0 12px; }
   .pg-header h1 {
-    font-size: 36px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    margin-bottom: 10px;
+    font: 600 clamp(36px, 5vw, 56px)/1.05 var(--font-sans);
+    letter-spacing: -.035em;
+    color: #1a1a1a;
+    margin: 0 0 16px;
   }
   .pg-header p {
     font-size: 14px;
@@ -261,6 +261,15 @@
     .about-media--stack .hand-frame:nth-child(1) { margin-left: auto; margin-bottom: -28px; }
     .about-media--fan { --fan-w: 168px; }
   }
+  .kick-ink { display: inline-block; height: 1.15em; width: auto; margin-left: .3em; vertical-align: -.22em; transform: rotate(-6deg); }
+  .about-closing { position: relative; }
+  /* same content width as Play (about 885px between the side menu and the window edge) */
+  .page-wrap { max-width: 949px; }
+  @media (min-width: 721px) {
+    .about-flow { max-width: none; }
+    .about-row { gap: 64px; }
+    .about-copy p { max-width: 520px; }
+  }
 </style>
 </head>
 <body>
@@ -279,14 +288,11 @@
        one everywhere. Positions are container-relative (offsets / percentages
        from .page-wrap, never viewport edges) so they hold on any screen width,
        and they live in the side margins — never over text. -->
-  <div class="doodle" data-doodle="pencil"     data-reveal-fade style="left: 320px; top: 26px; width: 62px; transform: rotate(-26deg);"></div>
-  <div class="doodle" data-doodle="scribble"   data-reveal-fade style="left: -10px; top: 614px; width: 92px;"></div>
-  <div class="doodle" data-doodle="lightbulb"  data-reveal-fade style="left: 34px; top: 1234px; width: 64px;"></div>
-  <div class="doodle" data-doodle="flowers"    data-reveal-fade style="left: calc(50% - 270px); top: 1428px; width: 110px;"></div>
 
   <div class="about-flow">
 
     <header class="pg-header" data-reveal>
+      <p class="pg-kicker">hi, i&#39;m sydney<img class="kick-ink" src="assets/character/icons/hand.svg" alt=""></p>
       <h1>About Me</h1>
     </header>
 
@@ -340,7 +346,7 @@
     </section>
 
     <!-- Closing line — Mynerve (--font-hand) -->
-    <p class="about-closing" data-reveal>keep learning, use creativity, and live life with <span class="typeword"><span class="typeword-text">kindness</span><span class="typeword-caret" aria-hidden="true"></span></span></p>
+    <p class="about-closing" data-reveal><span class="doodle" data-doodle="flowers" data-reveal-fade style="left:auto; right:100%; margin-right:18px; top:auto; bottom:-2px; width:110px;" aria-hidden="true"></span>keep learning, use creativity, and live life with <span class="typeword"><span class="typeword-text">kindness</span><span class="typeword-caret" aria-hidden="true"></span></span></p>
 
   </div>
 </div>

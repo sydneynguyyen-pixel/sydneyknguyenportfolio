@@ -56,16 +56,34 @@
 })();
 
 /* Mobile menu drawer */
-function mobDrawerOpen() {
-  document.getElementById('mobDrawer').classList.add('open');
-  document.getElementById('mobBackdrop').classList.add('open');
-  document.body.style.overflow = 'hidden';
+/* The drawer is inert while closed, so its links stay out of the tab order. */
+function mobDrawerSetOpen(open) {
+  var drawer = document.getElementById('mobDrawer');
+  var backdrop = document.getElementById('mobBackdrop');
+  var toggle = document.querySelector('.mob-hamburger');
+  if (!drawer) return;
+  var hadFocus = drawer.contains(document.activeElement);
+  drawer.classList.toggle('open', open);
+  if (backdrop) backdrop.classList.toggle('open', open);
+  drawer.inert = !open;
+  if (open) drawer.removeAttribute('aria-hidden'); else drawer.setAttribute('aria-hidden', 'true');
+  if (toggle) { toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-controls', 'mobDrawer'); }
+  document.body.style.overflow = open ? 'hidden' : '';
+  if (open) { var first = drawer.querySelector('button, a'); if (first) first.focus(); }
+  else if (hadFocus && toggle) toggle.focus();
 }
-function mobDrawerClose() {
-  document.getElementById('mobDrawer').classList.remove('open');
-  document.getElementById('mobBackdrop').classList.remove('open');
-  document.body.style.overflow = '';
-}
+function mobDrawerOpen() { mobDrawerSetOpen(true); }
+function mobDrawerClose() { mobDrawerSetOpen(false); }
+(function () {
+  var drawer = document.getElementById('mobDrawer');
+  var toggle = document.querySelector('.mob-hamburger');
+  if (drawer && !drawer.classList.contains('open')) { drawer.inert = true; drawer.setAttribute('aria-hidden', 'true'); }
+  if (toggle) { toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-controls', 'mobDrawer'); }
+  document.addEventListener('keydown', function (e) {
+    var d = document.getElementById('mobDrawer');
+    if (e.key === 'Escape' && d && d.classList.contains('open')) mobDrawerClose();
+  });
+})();
 
 /* Scroll reveal: [data-reveal] fades in once when it comes on screen */
 (function () {

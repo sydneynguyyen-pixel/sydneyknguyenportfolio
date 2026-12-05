@@ -19,9 +19,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Mynerve&display=swap" rel="stylesheet" />
-<script src="nav.js?v=10"></script>
-<script src="music-player.js"></script>
-<script src="hand-frame.js"></script>
+<script src="nav.js?v=75"></script>
+<script src="hand-frame.js?v=2"></script>
 <style>
   :root {
     --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -69,19 +68,20 @@
     position: relative;   /* positioning context for margin doodles */
     max-width: var(--max);
     margin: 0 auto;
-    padding: 40px 32px 80px;
+    padding: 162px 32px 80px;
   }
 
   /* ── Page header ── */
   .pg-header {
     margin-bottom: 48px;
   }
+  /* same title block as the Play page: a line in her hand, then the big title */
+  .pg-kicker { font: 400 24px/1 var(--font-hand); color: #777; margin: 0 0 12px; }
   .pg-header h1 {
-    font-size: 36px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    margin-bottom: 10px;
+    font: 600 clamp(36px, 5vw, 56px)/1.05 var(--font-sans);
+    letter-spacing: -.035em;
+    color: #1a1a1a;
+    margin: 0 0 16px;
   }
   .pg-header p {
     font-size: 16px;
@@ -153,6 +153,11 @@
 
   /* ── Experience rows ── */
   .exp-row { overflow: hidden; }
+  /* each role and school sits on its own card, like the case-study cards */
+  .exp-row, .edu-row { background: #fff; border: 1px solid rgba(26,26,26,.07); border-radius: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.03), 0 18px 40px -30px rgba(0,0,0,.22); margin-bottom: 8px; }
+  .exp-row .exp-header { padding: 12px 14px; }
+  .exp-row .exp-body { padding-left: 14px; padding-right: 14px; }
+  .edu-row { padding: 10px 14px; }
   .exp-header {
     display: flex;
     align-items: center;
@@ -175,7 +180,7 @@
   }
   .exp-row.exp-open .exp-body {
     max-height: 600px;
-    padding: 0 4px 18px;
+    padding: 0 14px 18px;
   }
   .exp-sub {
     font-size: 12.5px;
@@ -236,14 +241,14 @@
   .skill-chip {
     position: relative;   /* anchors the hand-frame ink stroke overlay */
     padding: 6px 14px;
-    background: #f4f4f2;
+    background: #fff;
     backdrop-filter: none;
-    border: 1px solid transparent;   /* the ink outline is the border; a grey one under it read as a second edge */
+    border: 1px solid rgba(26,26,26,.12);   /* plain white pill; dark mode turns it black */
     box-shadow: none;
     border-radius: 20px;
     font-size: 12.5px;
     font-weight: 400;
-    color: #555;
+    color: #1a1a1a;
     white-space: nowrap;
     display: inline-flex;
     align-items: center;
@@ -307,6 +312,31 @@
   @media (max-width: 1080px) {
     .resume-cat { display: none; }
   }
+  /* bigger, easier-to-read text in the role cards, education and skills */
+  .exp-company, .edu-school { font-size: 16px; }
+  .exp-role { font-size: 15.5px; }
+  .exp-sub { font-size: 14px; }
+  .exp-bullets { font-size: 15px; line-height: 1.6; color: #555; }
+  .exp-bullets li + li { margin-top: 6px; }
+  .exp-metric { font-size: 13px; }
+  .edu-meta { font-size: 13.5px; }
+  .edu-detail { font-size: 15px; }
+  .honor-note { font-size: 14px; }
+  .skill-chip { font-size: 13.5px; }
+  .kick-ink { display: inline-block; height: 1.15em; width: auto; margin-left: .3em; vertical-align: -.22em; transform: rotate(-6deg); }
+  /* dark mode: logos sit straight on the card, no off-white frame showing past their rounded corners */
+  html.dark .hand-frame { background: transparent !important; }
+  /* role cards: even padding, bullet text lined up under the title (20px pad + 40px logo + 16px gap = 76px) */
+  .exp-row, .edu-row { margin-bottom: 12px; }
+  .exp-row .exp-header { padding: 18px 22px 18px 20px; gap: 16px; }
+  .exp-role { margin-top: 5px; }
+  .exp-row .exp-body, .exp-row.exp-open .exp-body { padding-left: 58px; padding-right: 48px; }
+  .exp-row.exp-open .exp-body { padding-bottom: 22px; }
+  .exp-row .exp-sub { padding-left: 18px; }
+  .exp-row .exp-metrics { padding-left: 18px; }
+  .edu-row { padding: 18px 22px 18px 20px; }
+  /* same content width as Play (about 885px between the side menu and the window edge) */
+  .page-wrap { max-width: 949px; }
 </style>
 </head>
 <body>
@@ -323,12 +353,8 @@
        the header. Purely decorative; clears the heading and the download
        button. Sleeps by default, wakes on hover (two-frame flip). Both
        frames are preloaded and share dimensions so she doesn't jump. -->
-  <div class="resume-cat" style="right:8px; top:105px; width:112px;" aria-hidden="true">
-    <img class="cat-sleep" src="assets/resume cat sleep.webp" alt="" width="1382" height="834" />
-    <img class="cat-awake" src="assets/resume cat awake.webp" alt="" width="1382" height="834" />
-  </div>
-
   <div class="pg-header">
+    <p class="pg-kicker">where i&#39;ve been<img class="kick-ink" src="assets/character/icons/sprout.svg" alt=""></p>
     <h1>Experience</h1>
     <a class="btn" href="assets/sydney-nguyen-resume.pdf" target="_blank" rel="noopener noreferrer">Download Resume (PDF) ↗</a>
   </div>
@@ -345,16 +371,16 @@
           <figure class="hand-frame" data-r="9" data-seed="1" style="--w:40px; --ar:1/1;"><img src="assets/icons/logo-szn.webp" alt="szn" /></figure>
           <div class="exp-info">
             <div class="exp-company">Founding Design Intern @ szn</div>
-            <div class="exp-role">August 2026 – Present</div>
+            <div class="exp-role">August 2026 – November 2026</div>
           </div>
           <span class="exp-chevron">⌄</span>
         </div>
         <div class="exp-body">
           <ul class="exp-bullets">
-            <li>Designed the first feature-discovery and upsell flows for a pre-launch AI personal assistant that works through iMessage, and give feedback in product design reviews.</li>
-            <li>Lead pre-launch brand and growth design: Meta ads, social carousels, lifecycle emails, and motion graphics.</li>
+            <li>Designed the first feature-discovery and upsell flows for a pre-launch AI personal assistant that works through iMessage, and gave feedback in product design reviews.</li>
+            <li>Led pre-launch brand and growth design: Meta ads, social carousels, lifecycle emails, and motion graphics.</li>
             <li>Grew the X account from about 100 to 885 followers, in part by briefing a large creator whose post introduced szn.</li>
-            <li>Run the UGC creator program, from outreach to editing and posting creator content.</li>
+            <li>Ran the UGC creator program, from outreach to editing and posting creator content.</li>
           </ul>
         </div>
       </div>

@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play — Sydney Nguyen</title>
+  <meta name="description" content="Product designer and design engineer finishing a Master of Design at SJSU. I design interfaces and build them in code." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sydneyknguyen.com/play" />
+  <meta property="og:title" content="Sydney Nguyen — Product Designer &amp; Design Engineer" />
+  <meta property="og:description" content="Product designer and design engineer finishing a Master of Design at SJSU. I design interfaces and build them in code." />
+  <meta property="og:image" content="https://sydneyknguyen.com/assets/og-home.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo/sn.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/sn-32.png" />
+  <link rel="apple-touch-icon" href="assets/logo/sn-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Mynerve&family=Figtree:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=137" />
+  <script src="nav.js?v=75"></script>
+  <script src="doodles.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#play">Skip to content</a>
+
+<!-- ══════════════════════════════════════════════════════════
+     PHONE HEADER  (shown at 768px and below)
+     Phones get the same page as desktop (#desktop-canvas, made narrow in style.css);
+     this is only the top bar and menu that stand in for the desktop nav there.
+     ══════════════════════════════════════════════════════════ -->
+<div id="mobile-view">
+
+  <!-- Top bar — mirrors the desktop nav brand (hand-drawn house + lowercase name) -->
+  <div class="mob-bar">
+    <a class="mob-bar-brand" href="index.html" aria-label="Home — Sydney Nguyen">
+      <img class="mob-bar-logo" src="assets/character/syd.svg" alt="" aria-hidden="true" width="28" height="26" />
+      <span class="mob-bar-title">sydney nguyen</span>
+    </a>
+    <button class="mob-hamburger" onclick="mobDrawerOpen()" aria-label="Menu" aria-expanded="false" aria-controls="mob-drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Drawer backdrop -->
+  <div class="mob-drawer-backdrop" id="mob-drawer-backdrop" onclick="mobDrawerClose()"></div>
+
+  <!-- Sidebar drawer -->
+  <div class="mob-drawer" id="mob-drawer" inert aria-hidden="true">
+    <div class="mob-drawer-header">
+      <div class="mob-drawer-identity">
+        <img src="assets/profile pictures/pfp 1.webp" class="mob-drawer-avatar" alt="" />
+        <div>
+          <div class="mob-drawer-name">Sydney Nguyen</div>
+          <div class="mob-drawer-role">Product Designer &amp; Design Engineer</div>
+        </div>
+      </div>
+      <button class="mob-drawer-close" onclick="mobDrawerClose()" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="mob-drawer-section-label">Navigate</div>
+    <nav class="mob-drawer-nav">
+      <a href="/#work" class="mob-drawer-link" onclick="mobDrawerClose()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg>
+        Work
+      </a>
+      <a href="play" class="mob-drawer-link" onclick="mobDrawerClose()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Play
+      </a>
+      <a href="about" class="mob-drawer-link" onclick="mobDrawerClose()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        About
+      </a>
+      <a href="resume" class="mob-drawer-link" onclick="mobDrawerClose()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        Experience
+      </a>
+    </nav>
+
+    <div class="mob-drawer-section-label">Contact</div>
+    <div class="mob-drawer-contact">
+      <a href="mailto:sydneynguyyen@gmail.com" class="mob-drawer-contact-link">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        sydneynguyyen@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/sydneyknguyen" target="_blank" class="mob-drawer-contact-link">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn ↗
+      </a>
+      <a href="https://github.com/sydneynguyyen-pixel" target="_blank" rel="noopener" class="mob-drawer-contact-link">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        GitHub ↗
+      </a>
+      <a href="assets/sydney-nguyen-resume.pdf" target="_blank" class="mob-drawer-contact-link">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Resume ↗
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── DESKTOP CANVAS — now a normal scrolling page ─────── -->
+<div id="desktop-canvas">
+
+  <!-- Background (fixed, fills viewport while scrolling) -->
+  <div class="desktop-bg"></div>
+
+  <!-- ── Top nav is injected by the shared nav.js (single implementation) ── -->
+  <!-- ══════════════════════════════════════════════════════
+       HERO — first viewport. Animated art ring wrapping a large
+       profile photo + name. CD player + sticker are playful
+       accents (wrapped in .hero-accents so they're easy to delete).
+       ══════════════════════════════════════════════════════ -->
+  <main id="main">
+  <!-- ══════════════════════════════════════════════════════
+       PLAY — everything that isn't a full case study: apps and products, small experiments, and art.
+       The home page stays short (hero + the three case studies) and its last panel sends people here.
+       Other work and fun experiments are built by initMoreWork(), the playground by initFeed() (script.js).
+       ══════════════════════════════════════════════════════ -->
+  <section class="page-section play-hero" id="play">
+    <div class="section-inner"><div class="play-head">
+      <p class="play-kicker">play<img class="kick-ink" src="assets/character/icons/star.svg" alt=""></p>
+      <h1 class="play-title">Everything else I make.</h1>
+      <p class="play-lede">Art, photos, graphic design and small experiments. My product work is <a href="/#work">on the home page</a>.</p>
+    </div></div>
+  </section>
+  <section class="page-section" id="work-more">
+    <div class="section-inner">
+      <div class="more-work" id="more-work"></div>
+    </div>
+  </section>
+  <section class="page-section" id="playground">
+    <div class="section-inner">
+      <div class="arch">
+        <div class="arch-head">
+          <h2 class="sr-only">Gallery</h2>
+          <button class="pg-motion-toggle" type="button" aria-pressed="false" hidden>Pause videos</button>
+        </div>
+        <div class="pg-feed" data-feed></div>
+      </div>
+    </div>
+  </section>
+  </main>
+</div><!-- /desktop-canvas -->
+
+<!-- ── RING LIGHTBOX ──────────────────────────────────────── -->
+<div class="ring-lightbox" id="ring-lightbox" onclick="closeRingLightbox(event)">
+  <button class="ring-lb-close" onclick="closeRingLightbox()">✕</button>
+  <img id="ring-lb-img" src="" alt="" />
+  <div class="ring-lb-info">
+    <div class="ring-lb-title" id="ring-lb-title"></div>
+    <div class="ring-lb-meta" id="ring-lb-meta"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- OVERLAYS                                               -->
+<!-- ══════════════════════════════════════════════════════ -->
+
+<div class="overlay-backdrop" id="backdrop" onclick="closeAllOverlays()"></div>
+
+
+<!-- ── CREATIVE OVERLAY ───────────────────────────────── -->
+<div class="overlay-window cr-overlay" id="overlay-creative">
+
+  <!-- Left sidebar: Favorites + tabs -->
+  <div class="cr-left">
+    <div class="cr-tl-row">
+      <div class="traffic-lights-wrap" onclick="closeOverlay('creative')">
+        <span class="tl-dot tl-red"></span>
+        <span class="tl-dot tl-yellow"></span>
+        <span class="tl-dot tl-green"></span>
+      </div>
+    </div>
+    <div class="cr-fav-label">Favorites</div>
+    <div class="cr-tabs">
+      <div class="cr-tab cr-tab-active" id="tab-graphic" onclick="switchCreativeTab('graphic')">Graphic Design</div>
+      <div class="cr-tab" id="tab-artwork" onclick="switchCreativeTab('artwork')">Artwork</div>
+      <div class="cr-tab" id="tab-photo" onclick="switchCreativeTab('photo')">Photography</div>
+    </div>
+  </div>
+
+  <!-- Right area: chrome bar + content -->
+  <div class="cr-right">
+
+    <!-- Chrome bar -->
+    <div class="cr-chrome">
+      <div class="cr-nav">
+        <span class="cr-arrow cr-arrow-inactive">&#8249;</span>
+        <span class="cr-arrow cr-arrow-inactive">&#8250;</span>
+      </div>
+      <div class="cr-chrome-title" id="creative-title">Graphic Design</div>
+    </div>
+
+    <!-- File list + preview -->
+    <div class="cr-body">
+      <div class="cr-file-list" id="creative-files"><!-- JS --></div>
+      <div class="cr-preview" id="creative-preview"><!-- JS --></div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     MARKETING & BRAND — modal portal (body-level, NOT in the grid)
+     Panels live in #mkw-panels (display:none) so the bento never
+     reserves space for them. On open, script.js moves the matching
+     panel into .mkw-modal-scroll. One shared frosted scrim.
+     ═══════════════════════════════════════════════════════════ -->
+<div id="mkw-panels" hidden>
+  <div class="mkw-panel" id="panel-lwb">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <span class="mkw-panel-logo"><img src="assets/little wins bakehouse/logo-badge-tan.webp" alt="Little Wins Bakehouse" /></span>
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">Little Wins Bakehouse</div>
+          <div class="mkw-panel-role">Brand Designer &amp; Photographer</div>
+          <div class="mkw-panel-dates">Apr 2026 – Present</div>
+        </div>
+      </div>
+      <p class="mkw-panel-blurb">Designed the full brand identity for a San Francisco micro-bakery — logo system, stickers, business cards, and packaging. Created social media content including new flavor announcements and digital menus, and shot product photography for Instagram.</p>
+      <div class="lwb-gallery">
+        <div class="lwb-section">
+          <div class="lwb-section-label">Print &amp; Packaging</div>
+          <div class="lwb-row">
+            <div class="ig-cell sq img-cell"><img src="assets/little wins bakehouse/physical and print/business-card.webp" alt="Business card" loading="lazy" /></div>
+            <div class="ig-cell sq img-cell"><img src="assets/little wins bakehouse/physical and print/menu.webp" alt="Printed menu" loading="lazy" /></div>
+            <div class="ig-cell sq img-cell"><img src="assets/little wins bakehouse/physical and print/sticker.webp" alt="Sticker design" loading="lazy" /></div>
+          </div>
+        </div>
+        <div class="lwb-section">
+          <div class="lwb-section-label">Social Media</div>
+          <div class="lwb-row">
+            <div class="ig-cell sq img-cell"><img src="assets/little wins bakehouse/new flavor announcements/1.webp" alt="New flavor announcement" loading="lazy" /></div>
+            <div class="ig-cell sq img-cell"><img src="assets/little wins bakehouse/new flavor announcements/5.webp" alt="New flavor announcement" loading="lazy" /></div>
+            <div class="ig-cell sq img-cell"><img src="assets/little wins bakehouse/new flavor announcements/7.webp" alt="New flavor announcement" loading="lazy" /></div>
+          </div>
+        </div>
+        <div class="lwb-section">
+          <div class="lwb-section-label">Photography</div>
+          <div class="lwb-row">
+            <div class="ig-cell sq img-cell"><img src="assets/little wins bakehouse/bakehouse photogrpahy/cookie-stack-hand.webp" alt="Cookie stack" style="object-position: center 60%;" loading="lazy" /></div>
+            <div class="ig-cell sq img-cell"><img src="assets/little wins bakehouse/bakehouse photogrpahy/flatlay-four-plates.webp" alt="Flatlay cookies" loading="lazy" /></div>
+            <div class="ig-cell sq img-cell"><img src="assets/little wins bakehouse/bakehouse photogrpahy/matcha-cookies-tea.webp" alt="Matcha cookies with tea" loading="lazy" /></div>
+          </div>
+        </div>
+      </div>
+      <div class="role-links">
+        <a href="https://www.littlewinsbakehouse.com/" target="_blank" rel="noopener" class="role-link-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          littlewinsbakehouse.com
+        </a>
+        <a href="https://www.instagram.com/littlewinsbakehouse/" target="_blank" rel="noopener" class="role-link-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          @littlewinsbakehouse
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nora AI -->
+  <div class="mkw-panel" id="panel-nora">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <span class="mkw-panel-logo"><img src="assets/icons/logo-nora-ai.webp" alt="Nora AI" /></span>
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">Nora AI <span style="font-weight:400;color:#aaa;font-size:12px;">formerly InternGuys</span></div>
+          <div class="mkw-panel-role">UX/UI &amp; Marketing Intern</div>
+          <div class="mkw-panel-dates">Jun 2024 – Nov 2024</div>
+        </div>
+      </div>
+      <p class="mkw-panel-blurb">Interned at Nora AI (formerly InternGuys) producing content across video, social, and events. Shot and edited a candidate tutorial video for YouTube, designed slide decks and social assets, and hosted a UCR collaboration workshop — reaching both student job-seekers and university audiences.</p>
+      <div class="yt-embed">
+        <iframe src="https://www.youtube.com/embed/dS3S4kLVpRo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="ig-grid">
+        <div class="ig-cell ld img-cell"><img src="assets/thumbs/nora ai slidedeck (1).webp" alt="Nora AI slide deck" loading="lazy" /></div>
+        <div class="ig-cell ld img-cell"><img src="assets/thumbs/nora ai slidedeck (2).webp" alt="Nora AI slide deck" loading="lazy" /></div>
+        <div class="ig-cell ld img-cell"><img src="assets/thumbs/nora ai slidedeck (3).webp" alt="Nora AI slide deck" loading="lazy" /></div>
+        <div class="ig-cell ld img-cell"><img src="assets/thumbs/nora ai slidedeck (4).webp" alt="Nora AI slide deck" loading="lazy" /></div>
+        <div class="ig-cell pt img-cell"><img src="assets/thumbs/Nora Story Post.webp" alt="Nora AI story post" loading="lazy" /></div>
+      </div>
+      <div class="li-embed-row">
+        <div class="li-embed">
+          <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7225650999854579713" height="500" allowfullscreen loading="lazy" title="Nora AI LinkedIn post"></iframe>
+        </div>
+        <div class="li-embed">
+          <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7290913553295806464" height="500" allowfullscreen loading="lazy" title="Nora AI UCR Workshop post"></iframe>
+        </div>
+      </div>
+      <div class="role-links">
+        <a href="https://www.youtube.com/watch?v=dS3S4kLVpRo" target="_blank" rel="noopener" class="role-link-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96C1 8.12 1 12 1 12s0 3.88.46 5.58a2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96C23 15.88 23 12 23 12s0-3.88-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/></svg>
+          Watch Video
+        </a>
+        <a href="https://www.norahq.com/" target="_blank" rel="noopener" class="role-link-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          norahq.com
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALIENE / Next Step Management -->
+  <div class="mkw-panel" id="panel-haliene">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <span class="mkw-panel-logo"><img src="assets/thumbs/haliene icon.webp" alt="HALIENE" /></span>
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">HALIENE · Next Step Management</div>
+          <div class="mkw-panel-role">Social Media &amp; Merch Designer · Content Creator</div>
+          <div class="mkw-panel-dates">Sep 2023 – Dec 2024</div>
+        </div>
+      </div>
+      <p class="mkw-panel-blurb">Edited social media content and captured live footage at concerts and festivals across California. Designed custom merch — a jersey and pashmina — and traveled with the artist to document shows and behind-the-scenes moments.</p>
+      <div class="img-section">
+        <div class="ig-grid">
+          <div class="ig-cell pt img-cell"><img src="assets/thumbs/haliene jersey.webp" alt="HALIENE jersey design" loading="lazy" /></div>
+          <div class="ig-cell pt"><iframe src="https://www.instagram.com/reel/CxI-gwzLzj7/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+          <div class="ig-cell pt"><iframe src="https://www.instagram.com/reel/Cx_HXEXLHRY/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+        </div>
+      </div>
+      <div class="role-links">
+        <a href="https://www.instagram.com/haliene/" target="_blank" rel="noopener" class="role-link-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          @haliene
+        </a>
+        <a href="https://www.haliene.com/" target="_blank" rel="noopener" class="role-link-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          haliene.com
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Designer Drains -->
+  <div class="mkw-panel" id="panel-designer-drains">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <span class="mkw-panel-logo"><img src="assets/icons/logo-designer-drains.webp" alt="Designer Drains" /></span>
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">Designer Drains</div>
+          <div class="mkw-panel-role">Visual Design &amp; Marketing Intern</div>
+          <div class="mkw-panel-dates">Apr 2024 – Jun 2025</div>
+        </div>
+      </div>
+      <p class="mkw-panel-blurb">Designed marketing graphics, product photography, and brand assets. Rebuilt Amazon storefront UI and sent out monthly Mailchimp newsletters, driving a 20% increase in engagement.</p>
+      <div class="ig-slideshow" id="ss-dd">
+        <div class="ss-slide active">
+          <div class="ig-cell pt"><iframe src="https://www.instagram.com/p/C7wmzmPSghd/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+          <div class="ig-cell pt"><iframe src="https://www.instagram.com/p/C8M7vSuuXKt/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+          <div class="ig-cell pt"><iframe src="https://www.instagram.com/p/C7hX05svmIU/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+        </div>
+        <div class="ss-slide">
+          <div class="ig-cell pt"><iframe src="https://www.instagram.com/p/DJuNju2yUb6/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+          <div class="ig-cell pt"><iframe src="https://www.instagram.com/p/DJmfiLxq--p/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+          <div class="ig-cell pt"><iframe src="https://www.instagram.com/p/DIg9paJzV2l/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+        </div>
+        <div class="ss-slide">
+          <div class="ig-cell pt"><iframe src="https://www.instagram.com/p/DHglwPJPImh/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+          <div class="ig-cell pt"><iframe src="https://www.instagram.com/p/DHL_eY7N2wd/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+          <div class="ig-cell pt"><iframe src="https://www.instagram.com/p/DIUF5DYM4FA/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+        </div>
+        <div class="ss-slide">
+          <div class="ig-cell pt"><iframe src="https://www.instagram.com/p/DHG18xHtuFQ/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+          <div class="ig-cell pt img-cell"><img src="assets/thumbs/designer drains mailchimp email.webp" alt="Mailchimp email template" /></div>
+          <div class="ig-cell pt img-cell"><img src="assets/thumbs/designer drains amazon storefront.webp" alt="Amazon storefront" /></div>
+        </div>
+        <div class="ss-controls">
+          <button onclick="prevSlide('ss-dd')" class="ss-btn">&#8249;</button>
+          <div class="ss-dots">
+            <span class="ss-dot active"></span>
+            <span class="ss-dot"></span>
+            <span class="ss-dot"></span>
+            <span class="ss-dot"></span>
+          </div>
+          <button onclick="nextSlide('ss-dd')" class="ss-btn">&#8250;</button>
+        </div>
+      </div>
+      <div class="role-links">
+        <a href="https://www.instagram.com/designer_drains/" target="_blank" rel="noopener" class="role-link-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          @designer_drains
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Graduation Photography -->
+  <div class="mkw-panel" id="panel-photography">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <span class="mkw-panel-logo"><img src="assets/little wins bakehouse/visualsbyskn icon.webp" alt="visualsbyskn" /></span>
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">Freelance Photography</div>
+          <div class="mkw-panel-role">Graduation Photographer · @visualsbyskn</div>
+          <div class="mkw-panel-dates">May 2021 – Jun 2025</div>
+        </div>
+      </div>
+      <p class="mkw-panel-blurb">Built a client base of 150+ across California over 5 years, averaging 20–30 shoots per year through self-run Instagram marketing and word-of-mouth. Specializing in graduation and portrait photography with additional work in event and concert coverage — and grew a community of fellow photographers along the way.</p>
+      <div class="ig-slideshow" id="ss-photo">
+        <div class="ss-slide active">
+          <div class="ig-cell sq"><iframe src="https://www.instagram.com/p/DZdms-xgQjU/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+          <div class="ig-cell sq"><iframe src="https://www.instagram.com/p/DKx9OIhSVrS/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+          <div class="ig-cell sq"><iframe src="https://www.instagram.com/p/CwMEmSAxj8w/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+        </div>
+        <div class="ss-slide">
+          <div class="ig-cell sq"><iframe src="https://www.instagram.com/p/DKx87f1SJEq/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+          <div class="ig-cell sq"><iframe src="https://www.instagram.com/p/DJVuzTiukIu/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+          <div class="ig-cell sq"><iframe src="https://www.instagram.com/p/DHj7Ck7yxmc/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+        </div>
+        <div class="ss-slide">
+          <div class="ig-cell sq"><iframe src="https://www.instagram.com/p/DET6o4PxGiv/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+          <div class="ig-cell sq"><iframe src="https://www.instagram.com/p/C8vUgJMvixd/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+          <div class="ig-cell sq"><iframe src="https://www.instagram.com/p/C8vUWRkvY49/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+        </div>
+        <div class="ss-slide">
+          <div class="ig-cell sq"><iframe src="https://www.instagram.com/p/C8XhV_sJ2q0/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+          <div class="ig-cell sq"><iframe src="https://www.instagram.com/p/C7H-2xyyTb6/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+          <div class="ig-cell sq"><iframe src="https://www.instagram.com/p/CRiHfgJNke7/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+        </div>
+        <div class="ss-controls">
+          <button onclick="prevSlide('ss-photo')" class="ss-btn">&#8249;</button>
+          <div class="ss-dots">
+            <span class="ss-dot active"></span>
+            <span class="ss-dot"></span>
+            <span class="ss-dot"></span>
+            <span class="ss-dot"></span>
+          </div>
+          <button onclick="nextSlide('ss-photo')" class="ss-btn">&#8250;</button>
+        </div>
+      </div>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">"Sydney did an amazing job taking grad photos for me and my boyfriend! She made us feel very comfortable and showed our awkward selves how to pose. She knew the best spots on campus and what lighting would look best. Would definitely recommend her for any future shoots!"</div>
+        <div class="testimonial-card">"Sydney was such an amazing photographer! She offered a lot of creative freedom while still giving insight and direction in order to get the perfect shot! She made me so comfortable and we shared a lot of laughs! The shoot turned out perfect and the photos looked natural and effortless!"</div>
+        <div class="testimonial-card">"Sydney goes above and beyond with guiding, inspiring, and creating perfect photo shots. Super friendly, super down to earth, and superb with the camera — I recommend nobody but her!"</div>
+        <div class="testimonial-card">"oh my goshhhh, these pictures are so beautiful!! thank you so much for your services and for making me feel so, so, so comfortable during the shoot! i truly enjoyed it!"</div>
+      </div>
+      <div class="role-links">
+        <a href="https://www.instagram.com/visualsbyskn" target="_blank" rel="noopener" class="role-link-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          @visualsbyskn
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alpha Phi Omega -->
+  <div class="mkw-panel" id="panel-apo">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <span class="mkw-panel-logo"><img src="assets/icons/logo-alpha-phi-omega.webp" alt="Alpha Phi Omega" /></span>
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">Alpha Phi Omega</div>
+          <div class="mkw-panel-role">Historian / New Member Educator</div>
+          <div class="mkw-panel-dates">Sep 2022 – Dec 2023</div>
+        </div>
+      </div>
+      <p class="mkw-panel-blurb">Served as chapter Historian for UCR's Alpha Phi Omega chapter — designed rush flyers, social media graphics, and event photography and videography. Created rush t-shirt designs for Spring and Fall 2023 and documented chapter life to grow our community presence on Instagram.</p>
+      <div class="li-embed-row">
+        <div class="yt-embed" style="flex:1;min-width:0;margin-top:0;">
+          <iframe src="https://www.youtube.com/embed/EPvWZpcKZ8s" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="yt-embed" style="flex:1;min-width:0;margin-top:0;">
+          <iframe src="https://www.youtube.com/embed/yoV1roI498Q" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="ig-slideshow" id="ss-apo">
+        <div class="ss-slide active">
+          <div class="ig-cell sq"><iframe src="https://www.instagram.com/p/CyJ71I7PvyD/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+          <div class="ig-cell sq"><iframe src="https://www.instagram.com/p/CtKycc6vvq2/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+          <div class="ig-cell sq"><iframe src="https://www.instagram.com/p/CnVArS1yHrF/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+        </div>
+        <div class="ss-slide">
+          <div class="ig-cell sq"><iframe src="https://www.instagram.com/p/Cq4LSQVI-dn/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+          <div class="ig-cell sq"><iframe src="https://www.instagram.com/p/CzMbqOFPWEj/embed/" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+        </div>
+        <div class="ss-controls">
+          <button onclick="prevSlide('ss-apo')" class="ss-btn">&#8249;</button>
+          <div class="ss-dots">
+            <span class="ss-dot active"></span>
+            <span class="ss-dot"></span>
+          </div>
+          <button onclick="nextSlide('ss-apo')" class="ss-btn">&#8250;</button>
+        </div>
+      </div>
+      <div class="role-links">
+        <a href="https://www.instagram.com/apoucr/" target="_blank" rel="noopener" class="role-link-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          @apoucr
+        </a>
+      </div>
+    </div>
+  </div>
+  <!-- Photo & Video stack items (migrated from the hero arc) — placeholder modals -->
+  <div class="mkw-panel" id="panel-pv-01">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">Sunset</div>
+          <div class="mkw-panel-role">Nikon Z7, Lightroom · 2022</div>
+        </div>
+      </div>
+      <img class="stack-modal-hero" src="assets/stacks/photo-video/ph-sunset.webp" alt="" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block;" />
+    </div>
+  </div>
+  <div class="mkw-panel" id="panel-pv-02">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">Confetti</div>
+          <div class="mkw-panel-role">iPhone, Lightroom · 2023</div>
+        </div>
+      </div>
+      <img class="stack-modal-hero" src="assets/stacks/photo-video/ph-confetti.webp" alt="" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block;" />
+    </div>
+  </div>
+  <div class="mkw-panel" id="panel-pv-03">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">Koi</div>
+          <div class="mkw-panel-role">Nikon Z7, Lightroom · 2025</div>
+        </div>
+      </div>
+      <img class="stack-modal-hero" src="assets/stacks/photo-video/ph-koi.webp" alt="" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block;" />
+    </div>
+  </div>
+  <div class="mkw-panel" id="panel-pv-04">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">Bryant</div>
+          <div class="mkw-panel-role">iPhone, Lightroom · 2025</div>
+        </div>
+      </div>
+      <img class="stack-modal-hero" src="assets/stacks/photo-video/ph-bryant.webp" alt="" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block;" />
+    </div>
+  </div>
+  <div class="mkw-panel" id="panel-pv-05">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">Joshua</div>
+          <div class="mkw-panel-role">Canon, Lightroom · 2021</div>
+        </div>
+      </div>
+      <img class="stack-modal-hero" src="assets/stacks/photo-video/ph-joshua.webp" alt="" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block;" />
+    </div>
+  </div>
+  <div class="mkw-panel" id="panel-pv-06">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">Temple</div>
+          <div class="mkw-panel-role">Nikon Z7, Lightroom · 2025</div>
+        </div>
+      </div>
+      <img class="stack-modal-hero" src="assets/stacks/photo-video/ph-temple.webp" alt="" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block;" />
+    </div>
+  </div>
+  <div class="mkw-panel" id="panel-pv-07">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">Space Needle</div>
+          <div class="mkw-panel-role">Nikon Z7, Lightroom · 2024</div>
+        </div>
+      </div>
+      <img class="stack-modal-hero" src="assets/stacks/photo-video/ph-space-needle.webp" alt="" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block;" />
+    </div>
+  </div>
+  <div class="mkw-panel" id="panel-pv-08">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">Vendor</div>
+          <div class="mkw-panel-role">Nikon Z7, Lightroom · 2025</div>
+        </div>
+      </div>
+      <img class="stack-modal-hero" src="assets/stacks/photo-video/ph-vendor.webp" alt="" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block;" />
+    </div>
+  </div>
+  <div class="mkw-panel" id="panel-pv-10">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">Friends</div>
+          <div class="mkw-panel-role">Nikon Z7, Lightroom · 2025</div>
+        </div>
+      </div>
+      <img class="stack-modal-hero" src="assets/stacks/photo-video/ph-friends.webp" alt="" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block;" />
+    </div>
+  </div>
+  <div class="mkw-panel" id="panel-pv-11">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">Glitter</div>
+          <div class="mkw-panel-role">Nikon Z7, Lightroom · 2023</div>
+        </div>
+      </div>
+      <img class="stack-modal-hero" src="assets/stacks/photo-video/ph-glitter.webp" alt="" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block;" />
+    </div>
+  </div>
+  <div class="mkw-panel" id="panel-pv-12">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">Flowers</div>
+          <div class="mkw-panel-role">Nikon Z7, Lightroom · 2024</div>
+        </div>
+      </div>
+      <img class="stack-modal-hero" src="assets/stacks/photo-video/ph-flowers.webp" alt="" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block;" />
+    </div>
+  </div>
+  <div class="mkw-panel" id="panel-pv-13">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">Champagne</div>
+          <div class="mkw-panel-role">Nikon Z7, Lightroom · 2022</div>
+        </div>
+      </div>
+      <img class="stack-modal-hero" src="assets/stacks/photo-video/ph-champagne.webp" alt="" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block;" />
+    </div>
+  </div>
+  <div class="mkw-panel" id="panel-pv-14">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">Celebrate</div>
+          <div class="mkw-panel-role">Nikon Z7, Lightroom · 2022</div>
+        </div>
+      </div>
+      <img class="stack-modal-hero" src="assets/stacks/photo-video/ph-grad-conf.webp" alt="" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block;" />
+    </div>
+  </div>
+  <div class="mkw-panel" id="panel-pv-15">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">Bffs</div>
+          <div class="mkw-panel-role">Nikon Z7, Lightroom · 2023</div>
+        </div>
+      </div>
+      <img class="stack-modal-hero" src="assets/stacks/photo-video/ph-bffs.webp" alt="" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block;" />
+    </div>
+  </div>
+  <div class="mkw-panel" id="panel-pv-16">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">Hugs</div>
+          <div class="mkw-panel-role">Nikon Z7, Lightroom · 2021</div>
+        </div>
+      </div>
+      <img class="stack-modal-hero" src="assets/stacks/photo-video/ph-hugs.webp" alt="" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block;" />
+    </div>
+  </div>
+  <!-- Art & Graphic Design stack items (migrated from the hero arc) — placeholder modals -->
+  <div class="mkw-panel" id="panel-ag-01">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">UCR Alpha Phi Omega Rush Flyer</div>
+          <div class="mkw-panel-role">Canva, Procreate, Photoshop · 2023</div>
+        </div>
+      </div>
+      <img class="stack-modal-hero" src="assets/stacks/art/gd-fall-rush.webp" alt="" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block;" />
+    </div>
+  </div>
+  <div class="mkw-panel" id="panel-ag-02">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">Designer Drains Product Brochure</div>
+          <div class="mkw-panel-role">Canva, Photoshop · 2025</div>
+        </div>
+      </div>
+      <img class="stack-modal-hero" src="assets/stacks/art/gd-brochure.webp" alt="" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block;" />
+    </div>
+  </div>
+  <div class="mkw-panel" id="panel-ag-03">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">UCR Alpha Phi Omega Rush Flyer</div>
+          <div class="mkw-panel-role">Canva, Medibang Paint Pro · 2022</div>
+        </div>
+      </div>
+      <img class="stack-modal-hero" src="assets/stacks/art/gd-spring-rush.webp" alt="" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block;" />
+    </div>
+  </div>
+  <div class="mkw-panel" id="panel-ag-04">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">UCR ASPB Spring Quarter Campaign</div>
+          <div class="mkw-panel-role">Photoshop · 2022</div>
+        </div>
+      </div>
+      <img class="stack-modal-hero" src="assets/stacks/art/gd-aspb.webp" alt="" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block;" />
+    </div>
+  </div>
+  <div class="mkw-panel" id="panel-ag-05">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">UCR ASPB Mock Concert Flyer</div>
+          <div class="mkw-panel-role">Illustrator · 2022</div>
+        </div>
+      </div>
+      <img class="stack-modal-hero" src="assets/stacks/art/gd-concert.webp" alt="" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block;" />
+    </div>
+  </div>
+  <div class="mkw-panel" id="panel-ag-06">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">Adobe Ambassador Flyer</div>
+          <div class="mkw-panel-role">Illustrator, Canva · 2025</div>
+        </div>
+      </div>
+      <img class="stack-modal-hero" src="assets/stacks/art/adobe ambassador flyer.webp" alt="" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block;" />
+    </div>
+  </div>
+  <div class="mkw-panel" id="panel-ag-07">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">Fruit Plate Illustration</div>
+          <div class="mkw-panel-role">Procreate · 2026</div>
+        </div>
+      </div>
+      <img class="stack-modal-hero" src="assets/stacks/art/fruit plate illustration.webp" alt="" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block;" />
+    </div>
+  </div>
+  <div class="mkw-panel" id="panel-ag-08">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">Music Album Illustration</div>
+          <div class="mkw-panel-role">Medibang Paint Pro · 2022</div>
+        </div>
+      </div>
+      <img class="stack-modal-hero" src="assets/stacks/art/art-music-album.webp" alt="" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block;" />
+    </div>
+  </div>
+  <div class="mkw-panel" id="panel-ag-09">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">Official Jersey for HALIENE Water EP</div>
+          <div class="mkw-panel-role">Procreate, Photoshop · 2025</div>
+        </div>
+      </div>
+      <img class="stack-modal-hero" src="assets/stacks/art/art-haliene.webp" alt="" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block;" />
+    </div>
+  </div>
+  <div class="mkw-panel" id="panel-ag-10">
+    <div class="mkw-panel-inner">
+      <div class="mkw-panel-head">
+        <div class="mkw-panel-titles">
+          <div class="mkw-panel-name">Tree Illustration</div>
+          <div class="mkw-panel-role">Procreate · 2025</div>
+        </div>
+      </div>
+      <img class="stack-modal-hero" src="assets/stacks/art/art-tree.webp" alt="" style="width:100%;border-radius:12px;margin:6px 0 14px;display:block;" />
+    </div>
+  </div>
+</div>
+
+<div class="mkw-modal-overlay" id="mkw-modal-overlay" hidden>
+  <div class="site-scrim" data-modal-dismiss></div>
+  <div class="mkw-modal" role="dialog" aria-modal="true" tabindex="-1">
+    <button class="mkw-modal-close" type="button" aria-label="Close">&times;</button>
+    <div class="mkw-modal-scroll" id="mkw-modal-scroll"><!-- panel moved here on open --></div>
+  </div>
+</div>
+
+<script src="script.js?v=118"></script>
+</body>
+</html>

@@ -683,7 +683,7 @@ function initCreativeOverlay() {
   // Case study inline cards
   const csGrid = document.getElementById('cs-inline-grid');
   if (csGrid) {
-    const cards = [
+    const csAll = [
       { key:'shoal',     page:'shoal', title:'Shoal', logo:'assets/case studies/shoal/cover/app-icon.png', meta:'Team · Fall 2026', done:'Fall 2026', tags:['Healthcare','Hardware + App','Research'], tagColor:{bg:'#e6eefb',text:'#1d3f7a'}, thumbs:['assets/case studies/shoal/shoal-thumb.jpg', null, null], desc:'A kit and app that helps a family share the work of end-of-life care.', tint:'52, 118, 240', accent:'74, 125, 214',
         // The cover is four tiles that fit together with even gaps: the kit, the "Refill Dad's prescription" task, the
         // family jars, and the app on a navy tile playing the "hand it off" recording. When the card lands, the tiles
@@ -756,6 +756,49 @@ function initCreativeOverlay() {
           <div class="pt r2-spread"><div class="r2-row"><span class="r2-card"><img src="assets/case studies/room2talk/cover/parent.jpg" alt=""><b>Parent</b><small>Cha/Mẹ</small></span><span class="r2-card"><img src="assets/case studies/room2talk/cover/dining-table.jpg" alt=""><b>Dining Table</b><small>Bàn ăn</small></span><span class="r2-card"><img src="assets/case studies/room2talk/cover/quiet-presence.jpg" alt=""><b>Quiet Presence</b><small>Hiện diện im lặng</small></span></div><p class="r2-who"><em class="r2-s">Sydney</em>Individual · 4 cards</p></div>
           <div class="pt r2-sup"><p class="r2-head">Supporter</p><div class="r2-body"><div class="r2-l"><p class="r2-q">When someone comes to me with something difficult, what I do first — before offering advice — is...</p><p class="pm r2-vi">Khi ai đó tìm đến tôi với điều gì đó khó khăn, điều đầu tiên tôi làm — trước khi đưa ra lời khuyên — là...</p></div><div class="r2-r"><p class="r2-who"><em>Mom</em>Supporter · 5 cards</p><div class="r2-picks"><span class="r2-flip"><span class="r2-back"><img src="assets/case studies/room2talk/logo-rings.svg" alt=""></span><span class="r2-card"><img src="assets/case studies/room2talk/cover/kitchen.jpg" alt=""><b>Kitchen</b><small>Nhà bếp</small></span></span><span class="r2-flip"><span class="r2-back"><img src="assets/case studies/room2talk/logo-rings.svg" alt=""></span><span class="r2-card"><img src="assets/case studies/room2talk/cover/grocery-store.jpg" alt=""><b>Grocery Store</b><small>Cửa hàng tạp hóa</small></span></span><span class="r2-flip"><span class="r2-back"><img src="assets/case studies/room2talk/logo-rings.svg" alt=""></span><span class="r2-card"><img src="assets/case studies/room2talk/cover/sharing-food.jpg" alt=""><b>Sharing Food</b><small>Chia sẻ đồ ăn</small></span></span></div></div></div></div>` },
     ];
+    // hem, the thesis in progress. Its case study isn't written up yet, so the card says so and doesn't open anything.
+    csAll.push({ key:'hem', title:'hem', meta:'Thesis · 2026–2027', done:'In progress', soon:true,
+      tags:['Thesis','iOS + Web','Mental Health'], thumbs:['assets/case studies/hem/cover/cover.jpg'],
+      panelBg:'#eef1f8', tint:'0, 72, 255', accent:'0, 72, 255',
+      desc:'An anonymous space where Vietnamese American young adults reflect on family, through journaling and small games.' });
+    // The deck holds only the full case studies. Tour Finder and iterait are under "Other work" (initMoreWork).
+    // Placeholders for case studies still to come: same card, empty cover, nothing to open.
+    [['ph-1', 'Case study 04'], ['ph-2', 'Case study 05']].forEach(([key, title]) => csAll.push({ key, title, placeholder: true, soon: true,
+      meta: 'Coming soon', done: 'Coming soon', tags: ['Placeholder'], thumbs: [], panelBg: '#f4f3f1', accent: '120, 120, 120',
+      desc: 'Placeholder for a new case study. Title, cover and one-line summary go here.' }));
+    // The rest of the product work sits in the same row, with its own pill (App / Project) instead of "Case study".
+    // Trellis opens its live site; Tour Finder and iterait open their write-ups; freeweek and DewPath don't open yet.
+    {
+      const PG = 'assets/playground/', CS = 'assets/case studies/';
+      const grey = '120, 120, 120';
+      csAll.push(
+        { key:'trellis', kind:'Project', title:'Trellis', meta:'Team', url:'https://trellisapp.vercel.app/welcome', accent:grey, panelBg:'#f1efec',
+          thumbs:[PG + 'trellis.jpg'], hoverVideo: PG + 'trellis.mp4', tags:['Figma','Lovable','Claude Code'],
+          hackathon:{ place:'Top 5', name:'Fig AI Design Makeathon' },
+          desc:'A planning app for transfer students. Its agent, Sprout, prepares the work; the student decides.' },
+        { key:'iterait', kind:'Project', title:'iterait', meta:'Team', page:'iterait', accent:grey, panelBg:'#eef6f7',
+          thumbs:[CS + 'iterait/cover/actions.jpg'], hoverVideo: CS + 'iterait/cover/actions.mp4', tags:['AI','Hackathon'],
+          hackathon:{ place:'Top 3 track finalist', name:'SJHacks 2026' },
+          desc:'Track, compare and reuse iterations in AI design workflows.' },
+        { key:'tour-finder', kind:'Project', title:'Tour Finder', meta:'Solo', page:'tour-finder', accent:grey, panelBg:'#f1efec',
+          thumbs:[CS + 'tour-finder/cover/scan.jpg'], hoverVideo: CS + 'tour-finder/cover/scan.mp4', tags:['Data','Dashboard'],
+          desc:'A dashboard that spots artists likely to tour, before anyone else notices.' },
+        { key:'freeweek', kind:'App', soon:true, title:'freeweek', meta:'Solo', accent:grey, brand:{ bg:'#3B4EFF', ink:'#ffffff' },
+          tags:['SwiftUI','iOS 17'], desc:'An iOS app that takes plans with friends from “we should” to “it’s on.”' },
+        { key:'dewpath', kind:'App', soon:true, title:'DewPath', meta:'Solo', accent:grey, brand:{ bg:'#eaf4ef', ink:'#1a1a1a', mark:'assets/dewpath/mark.svg' },
+          tags:['SwiftUI','WidgetKit'], desc:'My job-search tracker for iPhone. It reads a live Google Sheet and keeps a home screen widget current.' },
+        { key:'bedside', page:'bedside', title:'Bedside', meta:'Team · Hackathon', accent:grey, panelBg:'#f1efec',
+          thumbs:[CS + 'bedside/cover.png'], tags:['Healthcare','Voice','Hackathon'],
+          hackathon:{ place:'2nd place overall', name:'AI for Social Good' },
+          desc:'A voice-first, privacy-first way to hand off hospice care between shifts.' },
+        { key:'soundbite', page:'soundbite', title:'soundbite', meta:'Solo · Concept', accent:grey, panelBg:'#f1efec',
+          thumbs:[CS + 'soundbite/soundbite-thumb.webp'], hoverVideo: CS + 'soundbite/soundbite screens - scanning qr code.mp4', tags:['Concept','Packaging','Audio'],
+          desc:'Snacks that come with a soundscape: scan the wrapper and a mood-matched 3D audio track plays.' }
+      );
+    }
+    // Only work that's built shows. freeweek, DewPath, hem and the placeholders are hidden until their pages exist.
+    const DECK = ['shoal', 'voqa', 'room2talk', 'iterait', 'tour-finder', 'bedside', 'soundbite', 'trellis'];
+    const cards = DECK.map(k => csAll.find(c => c.key === k));
     // Hackathon indicator — a hand-drawn crown badge (bottom-right of the card
     // image) that flags a hackathon project. On card hover, a speech bubble
     // (same hand-drawn style as the avatar's) pops up with the placement + event.
@@ -768,9 +811,11 @@ function initCreativeOverlay() {
 
     // The deck: on desktop, with motion allowed, the cards stack and are dealt in as you scroll (see the end of this block).
     const csZone = csGrid.closest('.cs-zone');
-    // phones get the plain list: the pinned deck needs the width for the list beside the pile
-    const stackMode = !!csZone && !window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 768px)').matches;
-    if (csZone) csZone.classList.add(stackMode ? 'is-stack' : 'is-list');
+    // The exhibit (wide screens, motion allowed): the case studies sit on one sideways track that the page's scroll
+    // moves along. Phones and reduced motion get the plain list. The old stacked deck (stackMode) is kept below but off.
+    const exhibitMode = !!csZone && !window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 768px)').matches;
+    const stackMode = false;
+    if (csZone) csZone.classList.add(exhibitMode ? 'is-exhibit' : 'is-list');
 
     csGrid.innerHTML = cards.map((c, i) => {
       const [r, g, b] = c.accent.split(',').map(s => s.trim());
@@ -780,11 +825,12 @@ function initCreativeOverlay() {
       const t0 = (c.thumbs || [])[0];
       const nav = c.page ? `data-page="${c.page}"` : c.url ? `data-url="${c.url}"` : '';
       const hoverMediaAttr = c.hoverVideo ? `data-hover-video="${c.hoverVideo}"` : '';
-      const reveal = stackMode ? '' : `data-reveal data-reveal-delay="${(i * 0.08).toFixed(2)}"`;
-      return `<div class="cs-card" data-idx="${i}" style="left:0px;top:0px" ${reveal} ${nav} role="link" tabindex="0" aria-label="${esc(c.title)}: ${esc(c.desc)}">
+      const reveal = (stackMode || exhibitMode) ? '' : `data-reveal data-reveal-delay="${(i * 0.08).toFixed(2)}"`;
+      const linkAttrs = c.soon ? `role="article"` : `role="link" tabindex="0"`;
+      return `<div class="cs-card${c.soon ? ' is-soon' : ''}${c.placeholder ? ' is-placeholder' : ''}" data-idx="${i}" style="left:0px;top:0px" ${reveal} ${nav} ${linkAttrs} aria-label="${esc(c.title)}${c.soon && !c.kind ? ' (case study coming soon)' : ''}: ${esc(c.desc)}">
         <div class="csc-top">
           <div class="csc-header-row">
-            <div class="csc-tags">${(c.tags||[]).map(t=>`<span class="csc-badge" style="background:#f0ede8;color:#666">${t}</span>`).join('')}</div>
+            <div class="csc-tags"><span class="kind-pill${c.soon ? ' is-soon' : ''}${c.kind ? ' is-other' : ''}">${c.kind || (c.placeholder ? 'Coming soon' : c.soon ? 'In progress' : 'Case study')}</span>${(c.tags||[]).map(t=>`<span class="csc-badge" style="background:#f0ede8;color:#666">${t}</span>`).join('')}</div>
             <span class="csc-meta">${c.meta.split('·')[0].trim()}</span>
           </div>
           <div class="csc-title">${c.title}</div>
@@ -794,6 +840,7 @@ function initCreativeOverlay() {
         <div class="csc-media${c.pop ? ' has-pop' : ''}">
         <div class="csc-img-panel" style="background:${c.panelBg || `rgba(${r},${g},${b},0.18)`}" ${hoverMediaAttr}>
           ${t0 && !c.layered ? `<img class="csc-static" src="${t0}" alt="${c.title}" loading="lazy" />` : ''}
+          ${c.brand ? `<div class="ow-brand" style="background:${c.brand.bg};color:${c.brand.ink}">${c.brand.mark ? `<img class="ow-brand-mark" src="${c.brand.mark}" alt="">` : ''}<span>${esc(c.title)}</span></div>` : ''}
           ${c.hoverVideo ? (c.videoFit === 'contain'
             ? `<video class="csc-vid csc-vid-contain" src="${c.hoverVideo}" muted playsinline loop preload="none"></video>`
             : `<video class="csc-vid" src="${c.hoverVideo}" muted playsinline loop preload="none" style="object-fit:${c.videoFit || 'cover'};${c.videoScale ? `transform:scale(${c.videoScale});` : ''}"></video>`) : ''}
@@ -887,11 +934,11 @@ function initCreativeOverlay() {
       if (on) v.play().catch(() => {}); else v.pause();
     });
     // In the plain list the pieces come out on hover.
-    if (!stackMode) csCards.forEach(card => {
+    if (!stackMode && !exhibitMode) csCards.forEach(card => {
       card.addEventListener('mouseenter', () => { card.classList.add('is-popped'); popVid(card, true); });
       card.addEventListener('mouseleave', () => { card.classList.remove('is-popped'); popVid(card, false); });
     });
-    if (!stackMode) csGrid.querySelectorAll('.csc-img-panel[data-hover-video]').forEach(panel => {
+    if (!stackMode && !exhibitMode) csGrid.querySelectorAll('.csc-img-panel[data-hover-video]').forEach(panel => {
       const vid = panel.querySelector('.csc-vid');
       panel.closest('.cs-card').addEventListener('mouseenter', () => {
         vid.currentTime = 0;
@@ -920,7 +967,7 @@ function initCreativeOverlay() {
           ${c.hackathon ? `<span class="csi-award">${crownSVG}<span><b>${esc(c.hackathon.place.charAt(0).toUpperCase() + c.hackathon.place.slice(1))}</b> ${esc(c.hackathon.name)}</span></span>` : ''}
           <span class="csi-tags">${(c.tags || []).map(t => `<span class="csi-tag">${esc(t)}</span>`).join('')}</span>
           <span class="csi-d">${esc(c.desc)}</span>
-          <span class="csi-go">View case study <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.6 9.6C4.4 7.9 6.6 5.4 9.3 2.7M4.7 2.5C6.3 2.9 7.9 2.6 9.4 2.5C9.2 4.1 9.4 5.7 9.7 7.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="csi-go${c.soon ? ' is-soon' : ''}">${c.soon ? 'Case study coming soon' : 'View case study'} <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.6 9.6C4.4 7.9 6.6 5.4 9.3 2.7M4.7 2.5C6.3 2.9 7.9 2.6 9.4 2.5C9.2 4.1 9.4 5.7 9.7 7.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </span></span>
       </button></li>`).join('');
       // The open item's button is drawn by hand: an uneven, slightly tilted solid shape (no pill underneath) and a
@@ -1073,8 +1120,113 @@ function initCreativeOverlay() {
       }));
       // On wide screens the list lives in the side menu, under "Work".
       if (csIndex && window.siteRail) window.siteRail.dock(csIndex);
-    } else if (csIndex) {
-      csIndex.hidden = true;   // reduced motion: the cards show as a plain list, so the side list isn't needed
+    } else if (csIndex && !exhibitMode) {
+      csIndex.hidden = true;   // the plain list doesn't use the side list
+    }
+
+    // ── The exhibit ──────────────────────────────────────────
+    // The stage pins while the zone scrolls past, and the scroll moves the track sideways, one piece at a time, like
+    // walking along a gallery wall. The piece in the middle is lit: full size, its caption shows, its cover's pieces
+    // come out and its recording plays. The others wait at the sides, a little smaller and faded. The track eases
+    // after the scroll (it never takes over the wheel), so it glides instead of jumping.
+    if (exhibitMode) {
+      // The row: the cards sit on one line in the normal page flow and drift slowly to the left on their own,
+      // looping. Hovering pauses it. The arrow buttons, the left/right keys or a sideways swipe move it;
+      // the up/down wheel always scrolls the page.
+      const stage = csZone.querySelector('.cs-stage');
+      // The stage spans from the side menu's right edge (or the window's left edge, without the menu) to the
+      // window's right edge, so cards slide out of sight at the menu instead of passing behind it.
+      const fitStage = () => {
+        const nav = document.getElementById('site-nav');
+        const railR = document.documentElement.classList.contains('has-rail') && nav ? nav.getBoundingClientRect().right : 0;
+        stage.style.marginLeft = '0px';
+        const left = stage.parentElement.getBoundingClientRect().left;
+        stage.style.marginLeft = (railR - left) + 'px';
+        stage.style.width = (document.documentElement.clientWidth - railR) + 'px';
+        if (stage._arrows) { stage._arrows.style.left = stage.style.marginLeft; stage._arrows.style.width = stage.style.width; }
+      };
+      fitStage();
+      addEventListener('resize', fitStage);
+      addEventListener('load', fitStage);
+      if ('ResizeObserver' in window) { const navEl = document.getElementById('site-nav'); if (navEl) new ResizeObserver(() => requestAnimationFrame(fitStage)).observe(navEl); }
+      if (window.siteRail) window.siteRail.onChange(() => requestAnimationFrame(fitStage));
+      // Arriving from another page, the menu and page padding settle a beat after this runs, which left the
+      // row sitting under the menu. Refit when the row's own box changes, when the page is shown again
+      // (back button), once fonts load, and on a couple of short timers as a backstop.
+      if ('ResizeObserver' in window) { new ResizeObserver(() => requestAnimationFrame(fitStage)).observe(stage.parentElement); new ResizeObserver(() => requestAnimationFrame(fitStage)).observe(document.body); }
+      addEventListener('pageshow', () => requestAnimationFrame(fitStage));
+      if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(fitStage));
+      [120, 400, 1000].forEach((ms) => setTimeout(fitStage, ms));
+      const head = document.createElement('h2');
+      head.className = 'sr-only'; head.textContent = 'Selected work';
+      stage.prepend(head);
+      if (csIndex) csIndex.hidden = true;
+
+      // one copy of every card after the originals, so the loop never shows a gap
+      const originals = [...csGrid.children];
+      originals.forEach(el => {
+        const c = el.cloneNode(true);
+        c.classList.add('is-clone'); c.setAttribute('aria-hidden', 'true'); c.setAttribute('tabindex', '-1');
+        c.querySelectorAll('a, [tabindex]').forEach(x => x.setAttribute('tabindex', '-1'));
+        csGrid.appendChild(c);
+      });
+      // a copy opens what its original opens
+      csGrid.addEventListener('click', e => {
+        const c = e.target.closest('.cs-card.is-clone'); if (!c) return;
+        const o = originals[+c.dataset.idx]; if (o) o.click();
+      });
+      // hover: the cover's pieces come out and its recording plays
+      csGrid.querySelectorAll('.cs-card').forEach(card => {
+        let t = 0;
+        card.addEventListener('mouseenter', () => { card.classList.add('is-on', 'is-popped'); popVid(card, true); t = setTimeout(() => playVid(card, true), 500); });
+        card.addEventListener('mouseleave', () => { clearTimeout(t); card.classList.remove('is-on', 'is-popped'); popVid(card, false); playVid(card, false); });
+      });
+      document.documentElement.classList.remove('exhibit-on', 'deck-on');
+
+      const loopW = () => csGrid.children[originals.length].offsetLeft - csGrid.children[0].offsetLeft;
+      const SPEED = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 24;   // px per second
+      let x = 0, pending = 0, last = 0, raf = 0, visible = false, hover = false;
+      const frame = t => {
+        raf = 0;
+        const dt = Math.min(.05, last ? (t - last) / 1000 : 0); last = t;
+        if (!hover) x += SPEED * dt;
+        const m = pending * Math.min(1, dt * 12); x += m; pending -= m;
+        const w = loopW(); if (w > 0) x = ((x % w) + w) % w;
+        csGrid.style.transform = `translate3d(${(-x).toFixed(2)}px, 0, 0)`;
+        if (visible) raf = requestAnimationFrame(frame);
+      };
+      const go = () => { if (!raf && visible) { last = 0; raf = requestAnimationFrame(frame); } };
+      new IntersectionObserver(([en]) => { visible = en.isIntersecting; go(); }).observe(stage);
+      document.addEventListener('visibilitychange', () => { visible = !document.hidden && stage.getBoundingClientRect().bottom > 0; go(); });
+
+      // a real pointer move counts as hovering (the row sliding under a still pointer doesn't)
+      stage.addEventListener('pointermove', e => { if (!hover && (e.movementX || e.movementY)) hover = true; });
+      stage.addEventListener('pointerleave', () => { hover = false; });
+      // a sideways swipe moves the row; the normal up/down wheel always scrolls the page
+      stage.addEventListener('wheel', e => {
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+        e.preventDefault();
+        pending += e.deltaX;
+      }, { passive: false });
+      // arrows: the buttons under the row, and the left/right keys while the row is on screen
+      const step = () => (csGrid.children[1] ? csGrid.children[1].offsetLeft - csGrid.children[0].offsetLeft : 360);
+      const nudge = dir => { pending += dir * step(); go(); };
+      const arrows = document.createElement('div');
+      arrows.className = 'cs-arrows';
+      arrows.innerHTML = '<button type="button" class="cs-arrow" data-dir="-1" aria-label="Previous case studies">\u2190</button>' +
+                         '<button type="button" class="cs-arrow" data-dir="1" aria-label="Next case studies">\u2192</button>';
+      stage.after(arrows);
+      stage._arrows = arrows; fitStage();
+      arrows.addEventListener('click', e => { const b = e.target.closest('.cs-arrow'); if (b) nudge(+b.dataset.dir); });
+      document.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        if (e.altKey || e.metaKey || e.ctrlKey || !visible) return;
+        if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+        e.preventDefault();
+        nudge(e.key === 'ArrowRight' ? 1 : -1);
+      });
+      // tabbing to a card brings it into view
+      originals.forEach(el => el.addEventListener('focus', () => { x = Math.max(0, el.offsetLeft - 40); pending = 0; go(); }));
     }
   }
 
@@ -1460,120 +1612,6 @@ function buildCalendar() {
 buildCalendar();
 
 
-// ── CD PLAYER ────────────────────────────────────────────────
-const CDP_TRACKS = [
-  { num:'01', title:'悲しい夢',     artist:'tavc city pop',       src:'assets/music/tavc city pop - 悲しい夢.mp3',      art:'assets/music/song 5 cover.webp', color:'#302010' },
-  { num:'02', title:'glitch',      artist:'alex morgan',        src:'assets/music/alex morgan - glitch.mp3',          art:'assets/music/song 1 cover.webp', color:'#2e4d36' },
-  { num:'03', title:'backyard',    artist:'lofium',              src:'assets/music/lofium - backyard.mp3',             art:'assets/music/song 2 cover.webp', color:'#1e3050' },
-  { num:'04', title:'city tour',   artist:'salaidawtsang11',     src:'assets/music/salaidawtsang11 - city tour.mp3',   art:'assets/music/song 3 cover.webp', color:'#4a1e30' },
-  { num:'05', title:'jazzy love',  artist:'sonican',             src:'assets/music/sonican - jazzy love.mp3',          art:'assets/music/song 4 cover.webp', color:'#2a3a18' },
-];
-
-const bgAudio = new Audio(CDP_TRACKS[0].src);
-bgAudio.loop = false;
-let musicPlaying = false;
-let cdpCurrentTrack = 0;
-
-function fmt(s) {
-  if (!isFinite(s)) return '0:00';
-  const m = Math.floor(s/60), sec = Math.floor(s%60);
-  return `${m}:${sec.toString().padStart(2,'0')}`;
-}
-
-bgAudio.addEventListener('timeupdate', () => {
-  const cur = bgAudio.currentTime, dur = bgAudio.duration || 0;
-  const timeCur = document.getElementById('cdp-time-cur');
-  const timeTotal = document.getElementById('cdp-time-total');
-  const fill = document.getElementById('cdp-progress-fill');
-  if (timeCur) timeCur.textContent = fmt(cur);
-  if (timeTotal) timeTotal.textContent = fmt(dur);
-  if (fill && dur > 0) fill.style.width = `${(cur / dur) * 100}%`;
-});
-
-bgAudio.addEventListener('ended', () => {
-  musicPlaying = false;
-  const btn = document.getElementById('cdp-play-btn');
-  if (btn) btn.innerHTML = '<svg class="cdp-icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
-  document.getElementById('cdp-disc')?.classList.remove('spinning');
-  document.getElementById('cdp-waveform')?.classList.remove('playing');
-  document.getElementById('cdp-tonearm')?.classList.remove('playing');
-  const fill = document.getElementById('cdp-progress-fill');
-  if (fill) fill.style.width = '0%';
-});
-
-function cdpSelectTrack(i) {
-  cdpCurrentTrack = i;
-  const t = CDP_TRACKS[i];
-  // Update track dots
-  document.querySelectorAll('.cdp-td').forEach((el, idx) => el.classList.toggle('active', idx === i));
-  // Update disc art
-  const art = document.getElementById('cdp-disc-art');
-  const col = document.getElementById('cdp-disc-color');
-  if (t.art) {
-    art.src = t.art;
-    art.style.display = 'block';
-  } else {
-    art.style.display = 'none';
-  }
-  if (col) col.style.background = t.color;
-  // Update info
-  document.getElementById('cdp-track-name').textContent  = t.title;
-  document.getElementById('cdp-track-artist').textContent = t.artist;
-  // Reset progress
-  const fill2 = document.getElementById('cdp-progress-fill');
-  const timeCur2 = document.getElementById('cdp-time-cur');
-  if (fill2) fill2.style.width = '0%';
-  if (timeCur2) timeCur2.textContent = '0:00';
-  // Swap audio
-  const wasPlaying = musicPlaying;
-  bgAudio.pause();
-  musicPlaying = false;
-  document.getElementById('cdp-disc')?.classList.remove('spinning');
-  document.getElementById('cdp-waveform')?.classList.remove('playing');
-  document.getElementById('cdp-tonearm')?.classList.remove('playing');
-  document.getElementById('cdp-play-btn').textContent = '▶';
-  if (t.src) {
-    bgAudio.src = t.src;
-    bgAudio.load();
-    if (wasPlaying) cdpTogglePlay();
-  } else {
-    bgAudio.src = '';
-  }
-}
-
-function cdpTogglePlay() {
-  const t = CDP_TRACKS[cdpCurrentTrack];
-  if (!t.src) return; // no audio for this slot
-  musicPlaying = !musicPlaying;
-  const btn  = document.getElementById('cdp-play-btn');
-  const disc = document.getElementById('cdp-disc');
-  const waveform = document.getElementById('cdp-waveform');
-  const tonearm = document.getElementById('cdp-tonearm');
-  if (musicPlaying) {
-    bgAudio.play().catch(() => { musicPlaying = false; disc?.classList.remove('spinning'); waveform?.classList.remove('playing'); tonearm?.classList.remove('playing'); window.railNpSync?.(); });
-    if (btn) btn.innerHTML = '<svg class="cdp-icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
-    disc?.classList.add('spinning');
-    waveform?.classList.add('playing');
-    tonearm?.classList.add('playing');
-  } else {
-    bgAudio.pause();
-    if (btn) btn.innerHTML = '<svg class="cdp-icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
-    disc?.classList.remove('spinning');
-    waveform?.classList.remove('playing');
-    tonearm?.classList.remove('playing');
-  }
-}
-
-function cdpNext() {
-  cdpSelectTrack((cdpCurrentTrack + 1) % CDP_TRACKS.length);
-}
-function cdpPrev() {
-  cdpSelectTrack((cdpCurrentTrack - 1 + CDP_TRACKS.length) % CDP_TRACKS.length);
-}
-// Keep old name as alias so any leftover references don't break
-function toggleMusicPlayer() { cdpTogglePlay(); }
-
-
 // ── Draggable — positions saved to localStorage automatically ─
 const LAYOUT_KEY = 'sydney_desktop_layout';
 const LAYOUT_VERSION = '16'; // bump to push new default positions to all visitors
@@ -1667,155 +1705,17 @@ function makeDraggable(el) {
 document.querySelectorAll('.draggable').forEach(makeDraggable);
 
 
-// ── Sticker Sheet ────────────────────────────────────────────
-// Individual sticker files — mapped to grid positions on the sheet
-// Sheet is 5 cols × 4 rows; stickers read left→right, top→bottom
-const STICKER_MAP = [
-  // row 0
-  'cat standing.webp',
-  'yellow music note.webp',
-  'blue guy.webp',
-  'cat wave.webp',
-  'purple heart.webp',
-  // row 1
-  'pink start.webp',
-  'cat question.webp',
-  'cat thinking.webp',
-  'cat in box.webp',
-  'pink guy.webp',
-  // row 2
-  'speech bubble.webp',
-  'green guy.webp',
-  'cat search.webp',
-  'orange guy.webp',
-  'green music note.webp',
-  // row 3 (4 stickers)
-  'cat sitting.webp',
-  'cat pencil.webp',
-  'orange sparkle.webp',
-  'wide aqua guy.webp',
-];
-
-const SHEET_COLS = 5, SHEET_ROWS = 4;
-let stickerWindowOpen = false;
-
-function toggleStickerWindow() {
-  const overlay  = document.getElementById('sticker-overlay');
-  const backdrop = document.getElementById('backdrop');
-  stickerWindowOpen = !stickerWindowOpen;
-  if (stickerWindowOpen) {
-    buildStickerGrid();
-    overlay.classList.add('open');
-    if (backdrop) { backdrop.classList.add('active'); backdrop.onclick = toggleStickerWindow; }
-  } else {
-    overlay.classList.remove('open');
-    if (backdrop) backdrop.classList.remove('active');
-  }
-}
-
-function buildStickerGrid() {
-  const grid = document.getElementById('sticker-grid');
-  if (!grid || grid.children.length) return; // only build once
-  STICKER_MAP.forEach(file => {
-    const cell = document.createElement('div');
-    cell.className = 'sticker-thumb';
-    cell.title = file.replace('.png','');
-    const img = document.createElement('img');
-    img.src = 'assets/stickers/' + file;
-    img.alt = file;
-    cell.appendChild(img);
-    cell.addEventListener('click', () => {
-      // stickers land somewhere in the visible part of the hero, clear of the side menu
-      const hero = document.getElementById('home'), nav = document.getElementById('site-nav');
-      const minX = document.documentElement.classList.contains('has-rail') && nav ? nav.getBoundingClientRect().right + 20 : 60;
-      const maxY = hero ? Math.min(innerHeight, hero.getBoundingClientRect().bottom) : innerHeight;
-      const px = minX + Math.random() * Math.max(40, innerWidth - minX - 180);
-      const py = 80 + Math.random() * Math.max(40, maxY - 240);
-      placeSticker(file, px, py);
-      // tiny pop on the thumbnail
-      cell.style.transform = 'scale(0.88)';
-      setTimeout(() => cell.style.transform = '', 150);
-    });
-    grid.appendChild(cell);
-  });
-}
-
-// Stickers live in the hero only: they're placed inside it (so they scroll away with it and never sit on the case
-// studies), and can't be dragged under the side menu, where they'd be stuck. x, y are screen coordinates.
-function placeSticker(file, x, y) {
-  const host = document.getElementById('home') || document.body;
-  const inHero = host !== document.body;
-  const el = document.createElement('div');
-  el.className = 'desktop-sticker-placed' + (inHero ? ' in-hero' : '');
-  const bounds = () => {
-    const r = host.getBoundingClientRect(), nav = document.getElementById('site-nav');
-    const railRight = document.documentElement.classList.contains('has-rail') && nav ? nav.getBoundingClientRect().right : 0;
-    return { r, minX: Math.max(0, railRight - r.left), maxX: host.clientWidth - 76, maxY: host.clientHeight - 80 };
-  };
-  const put = (cx, cy) => {        // cx, cy: screen coordinates of the sticker's top left
-    if (!inHero) { el.style.left = Math.round(cx) + 'px'; el.style.top = Math.round(cy) + 'px'; return; }
-    const b = bounds();
-    el.style.left = Math.round(Math.min(Math.max(cx - b.r.left, b.minX), b.maxX)) + 'px';
-    el.style.top  = Math.round(Math.min(Math.max(cy - b.r.top, 0), b.maxY)) + 'px';
-  };
-  put(x, y);
-
-  const sImg = document.createElement('img');
-  sImg.src = 'assets/stickers/' + file;
-  sImg.draggable = false;
-  el.appendChild(sImg);
-
-  el.addEventListener('dblclick', () => el.remove());
-
-  let dx=0, dy=0, dragging=false;
-  el.addEventListener('mousedown', ev => {
-    if (ev.button !== 0) return;
-    dragging = true;
-    const er = el.getBoundingClientRect();
-    dx = ev.clientX - er.left;
-    dy = ev.clientY - er.top;
-    el.classList.add('dragging');
-    ev.preventDefault();
-    ev.stopPropagation();          // don't spin the photo ring underneath
-  });
-  document.addEventListener('mousemove', ev => {
-    if (!dragging) return;
-    put(ev.clientX - dx, ev.clientY - dy);
-  });
-  document.addEventListener('mouseup', () => {
-    if (dragging) { dragging = false; el.classList.remove('dragging'); }
-  });
-
-  host.appendChild(el);
-
-  el.style.transform = 'scale(0) rotate(-12deg)';
-  el.style.transition = 'transform 0.3s cubic-bezier(0.34,1.56,0.64,1)';
-  requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transform = ''; el.style.transition = ''; }));
-}
-
-// The sticker button only shows while the hero is on screen; past it the sheet closes.
-(function stickerHeroOnly() {
-  const hero = document.getElementById('home');
-  if (!hero || !document.getElementById('sticker-peeker')) return;
-  const check = () => {
-    const past = hero.getBoundingClientRect().bottom < innerHeight * 0.35;
-    document.documentElement.classList.toggle('past-hero', past);
-    if (past && stickerWindowOpen) toggleStickerWindow();
-  };
-  addEventListener('scroll', check, { passive: true });
-  check();
-})();
-
-
 // ── Custom Cursor ────────────────────────────────────────────
 (function() {
   const dot  = document.getElementById('cursor-dot');
   const ring = document.getElementById('cursor-ring');
-  if (!dot || !ring) return;
+  // Pages without the dot and ring still get the pill that follows the cursor over gallery pieces.
+  const pillOnly = !dot || !ring;
+  if (pillOnly && !document.querySelector('[data-feed]')) return;
 
   let ringX = 0, ringY = 0;
 
-  document.addEventListener('mousemove', e => {
+  if (!pillOnly) document.addEventListener('mousemove', e => {
     // Inside #home the photo trail takes over (unless reduced-motion disabled
     // it, in which case __heroTrailActive is unset and the dot/ring stay live).
     if (window.__heroTrailActive && e.target.closest('#home')) return;
@@ -1829,7 +1729,7 @@ function placeSticker(file, x, y) {
   });
 
   // Expand ring on hover over interactive elements
-  const HOVER_SEL = 'a, button, .dock-icon, [onclick], .draggable, .cr-tab, .cs-file, .sticker-thumb, #sticker-peeker, .desktop-icon';
+  const HOVER_SEL = 'a, button, .dock-icon, [onclick], .draggable, .cr-tab, .cs-file, .desktop-icon';
   document.addEventListener('mouseover', e => {
     if (e.target.closest(HOVER_SEL)) document.body.classList.add('cursor-hover');
   });
@@ -1842,7 +1742,7 @@ function placeSticker(file, x, y) {
   view.className = 'cursor-view'; view.setAttribute('aria-hidden', 'true');
   view.innerHTML = '<span class="cv-in">View case study <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 9l6-6M4.5 3H9v4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
   document.body.appendChild(view);
-  const VIEW_SEL = '.cs-zone.is-list .cs-card, .cs-card.is-top';
+  const VIEW_SEL = '.cs-zone.is-list .cs-card:not(.is-soon), .cs-card.is-top, .cs-zone.is-exhibit .cs-card.is-on:not(.is-soon)';
   const viewIn = view.querySelector('.cv-in');
   const caseLabel = viewIn.innerHTML;
   // The label is a hand-drawn bubble with a small arrow from its corner back to the cursor, like the nav's
@@ -1850,7 +1750,8 @@ function placeSticker(file, x, y) {
   const CV_ARROW = 'M12 3 C6 -2 0 -5 -7 -8 M-7 -8 L1 -9.5 M-7 -8 L-2 -1.5';
   const drawView = () => {
     let seed = 7; for (const ch of viewIn.textContent) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
-    drawWobbly(view, 'cv-ink', view.classList.contains('is-piece') ? 12 : 18, seed % 9973, CV_ARROW);
+    // plain pill now (no drawn outline): digital UI stays clean black and white
+    void seed; void CV_ARROW;
   };
   const setView = (html) => { viewIn.innerHTML = html; drawView(); };
   drawView();
@@ -1879,70 +1780,13 @@ function placeSticker(file, x, y) {
     }
     if (pg) lastPiece = pg; else if (!swapT) lastPiece = null;
     view.classList.toggle('is-piece', !!pg || !!swapT);
-    document.body.classList.toggle('cursor-view-on', !!(t && (pg || t.closest(VIEW_SEL))));
+    document.body.classList.toggle('cursor-view-on', !!(t && (pg || (!pillOnly && t.closest(VIEW_SEL)))));
   });
   document.addEventListener('mouseleave', () => document.body.classList.remove('cursor-view-on'));
 
   // Click flash
   document.addEventListener('mousedown', () => document.body.classList.add('cursor-click'));
   document.addEventListener('mouseup',   () => document.body.classList.remove('cursor-click'));
-})();
-
-
-// ── Cursor Sparkle ───────────────────────────────────────────
-(function() {
-  const COLORS  = ['#f5afbc','#80d5cf','#ffd166','#c3b1e1','#ff8c69','#87ceeb','#b8f0b8','#ffb347','#a8d8ea','#f6c6ea'];
-  const SHAPES  = ['✦','✧','★','◆','✿','⬥','✺','⟡','✵','❋'];
-
-  // Subtle hand-drawn edge: displace each filled glyph over fractal noise so its
-  // outline wobbles like the arc frames — an imperfect edge on the same solid
-  // shape (fill/colour/size untouched), not a re-drawn object. Injected once so
-  // it's available to `.cursor-sparkle` on every page that loads this script.
-  if (!document.getElementById('sparkle-wobble')) {
-    const holder = document.createElement('div');
-    holder.setAttribute('aria-hidden', 'true');
-    holder.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
-    holder.innerHTML =
-      '<svg xmlns="http://www.w3.org/2000/svg">' +
-        '<filter id="sparkle-wobble" x="-40%" y="-40%" width="180%" height="180%">' +
-          '<feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="1" seed="4" result="n"/>' +
-          '<feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G"/>' +
-        '</filter>' +
-      '</svg>';
-    (document.body || document.documentElement).appendChild(holder);
-  }
-
-  let lastTime = 0;
-
-  document.addEventListener('mousemove', e => {
-    // Suppress sparkles inside #home while the photo trail is active.
-    if (window.__heroTrailActive && e.target.closest('#home')) return;
-    const now = Date.now();
-    if (now - lastTime < 30) return; // max ~33 sparkles/sec
-    lastTime = now;
-    if (Math.random() > 0.55) return; // ~45% spawn rate
-
-    const el = document.createElement('span');
-    el.className = 'cursor-sparkle';
-    el.textContent = SHAPES[Math.floor(Math.random() * SHAPES.length)];
-
-    const tx = (Math.random() - 0.5) * 36;
-    const ty = -(Math.random() * 28 + 10);
-    const size = Math.random() * 14 + 9;
-    const dur  = Math.random() * 300 + 500;
-
-    el.style.cssText = `
-      left:${e.clientX}px;
-      top:${e.clientY}px;
-      color:${COLORS[Math.floor(Math.random() * COLORS.length)]};
-      font-size:${size}px;
-      --tx:${tx}px;
-      --ty:${ty}px;
-      animation-duration:${dur}ms;
-    `;
-    document.body.appendChild(el);
-    el.addEventListener('animationend', () => el.remove(), { once: true });
-  });
 })();
 
 
@@ -1953,6 +1797,9 @@ function placeSticker(file, x, y) {
 // prefers-reduced-motion the trail is disabled and never sets that flag, so
 // the normal dot/ring + sparkle keep working in the hero too.
 (function() {
+  // Turned off 2026-12-04: she wants no cursor trail. Returning here also
+  // leaves __heroTrailActive unset, so the normal cursor works over the hero.
+  return;
   const hero = document.getElementById('home');
   if (!hero) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1969,7 +1816,7 @@ function placeSticker(file, x, y) {
     'soda-bottles.jpg', 'file-icons-sky.jpg', 'moss-pixel.jpg', 'orchid-pastel.jpg',
   ];
   const BASE = 'assets/cursor-trail/';
-  const MOVE_THRESHOLD = 42;   // px the pointer must travel before another spawn
+  const MOVE_THRESHOLD = 32;   // px the pointer must travel before another spawn
   const MAX_TRAILS = 22;       // hard cap on concurrent trail photos
   let lastX = null, lastY = null, lastIdx = -1, count = 0;
 
@@ -1989,7 +1836,7 @@ function placeSticker(file, x, y) {
     if (POOL.length > 1 && idx === lastIdx) idx = (idx + 1) % POOL.length;
     lastIdx = idx;
 
-    const size = Math.random() * 16 + 30;      // 30–46px
+    const size = Math.random() * 10 + 20;      // 20–30px
     const rot  = (Math.random() - 0.5) * 24;   // ±12deg
     const jx   = (Math.random() - 0.5) * 10;   // ±5px position jitter
     const jy   = (Math.random() - 0.5) * 10;
@@ -2062,16 +1909,41 @@ function mobToggle(bodyId, chevId) {
   if (chev) chev.classList.toggle('open');
 }
 
+// The drawer is `inert` while closed, so its links stay out of the tab order
+// and away from screen readers until the menu is opened.
+function mobDrawerEls() {
+  return {
+    drawer: document.getElementById('mob-drawer'),
+    backdrop: document.getElementById('mob-drawer-backdrop'),
+    toggle: document.querySelector('.mob-hamburger'),
+  };
+}
 function mobDrawerOpen() {
-  document.getElementById('mob-drawer')?.classList.add('open');
-  document.getElementById('mob-drawer-backdrop')?.classList.add('open');
+  const { drawer, backdrop, toggle } = mobDrawerEls();
+  if (!drawer) return;
+  drawer.classList.add('open');
+  backdrop?.classList.add('open');
+  drawer.inert = false;
+  drawer.removeAttribute('aria-hidden');
+  toggle?.setAttribute('aria-expanded', 'true');
   document.body.style.overflow = 'hidden';
+  drawer.querySelector('.mob-drawer-close')?.focus();
 }
 function mobDrawerClose() {
-  document.getElementById('mob-drawer')?.classList.remove('open');
-  document.getElementById('mob-drawer-backdrop')?.classList.remove('open');
+  const { drawer, backdrop, toggle } = mobDrawerEls();
+  if (!drawer) return;
+  const hadFocus = drawer.contains(document.activeElement);
+  drawer.classList.remove('open');
+  backdrop?.classList.remove('open');
+  drawer.inert = true;
+  drawer.setAttribute('aria-hidden', 'true');
+  toggle?.setAttribute('aria-expanded', 'false');
   document.body.style.overflow = '';
+  if (hadFocus) toggle?.focus();
 }
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.getElementById('mob-drawer')?.classList.contains('open')) mobDrawerClose();
+});
 
 (function initMobGallery() {
   const el = document.getElementById('mob-gallery');
@@ -2132,122 +2004,6 @@ function mobDrawerClose() {
   }, { rootMargin: '0px 0px -100px 0px', threshold: 0 });
 
   els.forEach(el => observer.observe(el));
-})();
-
-
-// ── Music player popup — launched from #music-peeker, dismissible ────────
-// #cdplayer is hidden by default (see style.css); this only toggles its
-// `.open` class. The play/pause + track controls inside are untouched.
-// Works with mouse and touch (onclick fires on tap; dismiss uses pointerdown).
-function toggleMusicPopup(e) {
-  if (e) e.stopPropagation();
-  const player = document.getElementById('cdplayer');
-  if (!player) return;
-  const opening = !player.classList.contains('open');
-  player.classList.toggle('open', opening);
-  document.getElementById('music-peeker')
-    ?.setAttribute('aria-expanded', opening ? 'true' : 'false');
-}
-
-function closeMusicPopup() {
-  const player = document.getElementById('cdplayer');
-  if (!player || !player.classList.contains('open')) return;
-  player.classList.remove('open');
-  document.getElementById('music-peeker')?.setAttribute('aria-expanded', 'false');
-}
-
-// Dismiss on outside tap/click (pointerdown covers mouse + touch); ignore taps
-// on the player itself or its launcher button. Escape also closes it.
-document.addEventListener('pointerdown', (e) => {
-  const player = document.getElementById('cdplayer');
-  if (!player || !player.classList.contains('open')) return;
-  if (e.target.closest('#cdplayer') || e.target.closest('#music-peeker') || e.target.closest('.rx-np-art')) return;
-  closeMusicPopup();
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeMusicPopup();
-});
-
-// ── Cross-page persistence — save playback so it resumes on other pages.
-// Shares the 'sydney_music_v1' schema with music-player.js (the shared module
-// on non-homepage pages). Additive: does not change the player's own logic.
-// Robustness mirrors music-player.js: pause-on-leave + bfcache resync +
-// ownership guard so stale/cached page instances can't clobber the live one.
-const MUSIC_STORE_KEY = 'sydney_music_v1';
-const MUSIC_SESSION = Math.random().toString(36).slice(2);
-let _musicLeaving = false;
-let _musicRestoring = false;
-let _lastMusicSave = 0;
-function readMusicState() {
-  try { return JSON.parse(localStorage.getItem(MUSIC_STORE_KEY)); } catch (e) { return null; }
-}
-function saveMusicState() {
-  if (_musicRestoring) return; // suppress transient saves while seeking to restored spot
-  // Only the visible page may write; backgrounded/bfcached instances stay out
-  // (the _musicLeaving exception allows the pagehide handoff save). See
-  // music-player.js for the full rationale.
-  if (document.visibilityState !== 'visible' && !_musicLeaving) return;
-  const playing = !bgAudio.paused;
-  const prev = readMusicState();
-  // Ownership: only the actively-playing page writes; another page owns while
-  // its heartbeat stays fresh (<1.5s). See music-player.js for the rationale.
-  const mayWrite = !prev || !prev.owner || prev.owner === MUSIC_SESSION ||
-                   !prev.playing || (Date.now() - prev.ts) > 1500;
-  if (!mayWrite) return;
-  try {
-    localStorage.setItem(MUSIC_STORE_KEY, JSON.stringify({
-      track: cdpCurrentTrack, time: bgAudio.currentTime || 0, playing: playing,
-      vol: bgAudio.volume, ts: Date.now(),
-      owner: playing ? MUSIC_SESSION : (prev ? prev.owner : MUSIC_SESSION)
-    }));
-  } catch (e) {}
-}
-bgAudio.addEventListener('play', saveMusicState);
-bgAudio.addEventListener('pause', () => { if (!_musicLeaving) saveMusicState(); });
-bgAudio.addEventListener('ended', saveMusicState);
-bgAudio.addEventListener('volumechange', saveMusicState);
-bgAudio.addEventListener('timeupdate', () => {
-  const now = Date.now();
-  if (now - _lastMusicSave > 1000) { _lastMusicSave = now; saveMusicState(); }
-});
-window.addEventListener('pagehide', () => { _musicLeaving = true; if (!bgAudio.paused) saveMusicState(); bgAudio.pause(); });
-window.addEventListener('pageshow', (e) => { if (e.persisted) { _musicLeaving = false; applyMusicState(readMusicState()); } });
-
-function applyMusicState(saved) {
-  if (!saved || typeof saved.track !== 'number' || !CDP_TRACKS[saved.track]) return;
-  _musicRestoring = true;
-  cdpSelectTrack(saved.track);
-  if (typeof saved.vol === 'number') {
-    bgAudio.volume = saved.vol;
-    const vol = document.querySelector('.cdp-vol-slider');
-    if (vol) vol.value = saved.vol;
-  }
-  const seekTo = saved.time || 0;
-  const startResume = () => {
-    if (!saved.playing) return;
-    const tryResume = () => { if (bgAudio.paused) { musicPlaying = false; cdpTogglePlay(); } };
-    tryResume(); // often allowed after the user has already played media here
-    const onGesture = (e) => {          // otherwise resume on first interaction
-      // a press on a play button already toggles playback itself, so resuming here would start and then stop it
-      if (e.target?.closest?.('#cdp-play-btn, .rx-np-play')) { document.removeEventListener('pointerdown', onGesture); document.removeEventListener('keydown', onGesture); return; }
-      tryResume();
-      if (!bgAudio.paused) {
-        document.removeEventListener('pointerdown', onGesture);
-        document.removeEventListener('keydown', onGesture);
-      }
-    };
-    document.addEventListener('pointerdown', onGesture);
-    document.addEventListener('keydown', onGesture);
-  };
-  const seek = () => { try { bgAudio.currentTime = seekTo; } catch (e) {} _musicRestoring = false; startResume(); };
-  if (bgAudio.readyState >= 1) seek();
-  else bgAudio.addEventListener('loadedmetadata', seek, { once: true });
-}
-
-(function () {
-  const run = () => applyMusicState(readMusicState());
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
-  else run();
 })();
 
 
@@ -2450,10 +2206,10 @@ function applyMusicState(saved) {
       desc: 'A week of my listening history mapped onto the places I was in. Every song leaves a colored trail across the city, and zooming all the way in lands you in the floor plan of my room.' },
     { band: 'wide', row: 'aug', video: 'assets/playground/szn-group-chat.mp4?v=2', img: 'assets/playground/szn-group-chat.jpg?v=2', ar: 1080 / 840,
       title: 'szn in the Group Chat', medium: 'Product video · szn',
-      desc: 'A product video for szn, the AI personal assistant that works through iMessage, showing it in a group chat. I lead brand and growth design at szn.' },
-    { band: 'wide', row: 'new', video: 'assets/playground/szn-lanyard.mp4', img: 'assets/playground/szn-lanyard.jpg', ar: 1440 / 1080,
+      desc: 'A product video for szn, the AI personal assistant that works through iMessage, showing it in a group chat. I led brand and growth design at szn.' },
+    { band: 'wide', row: 'aug', video: 'assets/playground/szn-lanyard.mp4', img: 'assets/playground/szn-lanyard.jpg', ar: 1440 / 1080,
       title: 'szn Team Lanyard', medium: 'Brand design · szn',
-      desc: 'The team lanyard I designed for szn, the AI personal assistant that works through iMessage. I lead brand and growth design at szn.' },
+      desc: 'The team lanyard I designed for szn, the AI personal assistant that works through iMessage. I led brand and growth design at szn.' },
     { band: 'wide', row: 'new', video: 'assets/playground/mismatcha.mp4', img: 'assets/playground/mismatcha.jpg', ar: 810 / 1440,
       title: 'mismatcha', medium: 'Data visualization · Web', href: 'https://mismatcha.netlify.app/',
       desc: 'Japan\'s green tea exports from 2016 to 2025, stacked as piles of boxes on a world map. Why the field can\'t keep up with your latte.' },
@@ -2468,6 +2224,8 @@ function applyMusicState(saved) {
       title: 'Cat Photobooth', medium: 'Vibecoding · Fun', href: 'https://sunasojubooth.vercel.app/', go: 'Try the photobooth',
       desc: 'A vibe-coded photo booth. Pick a strip and a frame, strike a pose on the countdown, cover it in stickers, then scan the QR code to take it home.' },
   ];
+  // Trellis and soundbite live in the home row now; every other build sits in the gallery with the art.
+  for (let i = ITEMS.length - 1; i >= 0; i--) if (ITEMS[i].title === 'Trellis' || ITEMS[i].title === 'soundbite') ITEMS.splice(i, 1);
   // every photo in the stack shares one line
   ITEMS.forEach((it) => { if (it.stack) it.stack.forEach((ph) => { ph.desc = ph.desc || 'From my photography. I also do photoshoots as @visualsbyskn.'; }); });
   ITEMS.reverse();
@@ -2747,23 +2505,13 @@ function applyMusicState(saved) {
   function layout() {
     const W = feed.clientWidth;
     const narrow = W <= 640;
-    const n = W > 1000 ? 4 : narrow ? 2 : 3;
-    const k = n + (narrow ? 'n' : 'w') + Math.round(W / 80);
+    const n = narrow ? 2 : 3;
+    const k = n + 'w' + Math.round(W / 80);
     if (k === key) return;
     key = k;
     feed.innerHTML = '';
-    // Walk the feed in date order: wide pieces that share a `row` sit side by side (one per row on
-    // narrow screens), and each run of other pieces becomes its own masonry block.
-    const secs = [];
-    tiles.forEach((t) => {
-      const last = secs[secs.length - 1];
-      if (t.band === 'wide') {
-        if (!narrow && last && last.row === t.row) last.list.push(t);
-        else secs.push({ row: t.row, list: [t] });
-      } else if (last && !last.row) last.list.push(t);
-      else secs.push({ row: null, list: [t] });
-    });
-    secs.forEach((sec) => feed.appendChild(sec.row ? row(sec.list) : masonry(sec.list, Math.min(n, sec.list.length))));
+    // One clean gallery: every piece (art, photos, design, experiments) in a single balanced masonry.
+    feed.appendChild(masonry(tiles, n));
   }
   layout();
   new ResizeObserver(layout).observe(feed);
@@ -2801,14 +2549,245 @@ function applyMusicState(saved) {
     tiles.forEach((t) => dropIO.observe(t.el));
   }
 
-  // Recordings play while they're on screen.
+  // Recordings play while they're on screen, unless the visitor paused them
+  // (WCAG 2.2.2: looping motion needs a way to stop it). Reduced motion starts paused.
   const vids = tiles.map((t) => t.el.querySelector('video')).filter(Boolean);
-  if (!reduceMotion && 'IntersectionObserver' in window) {
+  const onScreen = new Set();
+  let paused = reduceMotion;
+  const toggle = root.querySelector('.pg-motion-toggle');
+  const syncToggle = () => {
+    if (!toggle) return;
+    toggle.setAttribute('aria-pressed', String(paused));
+    toggle.textContent = paused ? 'Play videos' : 'Pause videos';
+  };
+  if (toggle && vids.length) {
+    toggle.hidden = false;
+    syncToggle();
+    toggle.addEventListener('click', () => {
+      paused = !paused;
+      syncToggle();
+      vids.forEach((v) => {
+        if (paused) v.pause();
+        else if (onScreen.has(v)) { v.preload = 'auto'; v.play().catch(() => {}); }
+      });
+    });
+  }
+  if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) { e.target.preload = 'auto'; e.target.play().catch(() => {}); } else e.target.pause();
+      if (e.isIntersecting) {
+        onScreen.add(e.target);
+        if (!paused) { e.target.preload = 'auto'; e.target.play().catch(() => {}); }
+      } else { onScreen.delete(e.target); e.target.pause(); }
     }), { threshold: 0.25 });
     vids.forEach((v) => io.observe(v));
   }
+})();
+
+
+// ── More work: "Other work" (finished apps and products) and "Fun experiments" ──
+// Other work: a sideways scroller of product cards with arrow buttons. The whole card is the link; a small bubble
+// follows the pointer over the picture to say where it goes, and the recording plays while it's hovered or focused.
+// Fun experiments: a grid of small tiles that play their recording on hover or focus.
+(function initMoreWork() {
+  const root = document.getElementById('more-work');
+  if (!root) return;
+  // Product work lives in the home row and experiments joined the Play gallery, so nothing renders here.
+  if (!root.dataset.legacy) { const sec = root.closest('section'); (sec || root).remove(); return; }
+  const esc = (s) => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const PG = 'assets/playground/';
+  const CS = 'assets/case studies/';
+  const arrow = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const OTHER = [
+    { title: 'freeweek', brand: { bg: '#3B4EFF', ink: '#ffffff' },
+      desc: 'An iOS app that takes plans with friends from “we should” to “it’s on.”',
+      tags: ['SwiftUI', 'iOS 17'] },
+    { title: 'Trellis', video: PG + 'trellis.mp4', img: PG + 'trellis.jpg',
+      award: 'Top 5 · Fig AI Design Makeathon',
+      desc: 'A planning app for transfer students. Its agent, Sprout, prepares the work; the student decides.',
+      tags: ['Figma', 'Lovable', 'Claude Code'], href: 'https://trellisapp.vercel.app/welcome', go: 'Try Trellis' },
+    { title: 'DewPath', brand: { bg: '#eaf4ef', ink: '#1a1a1a', mark: 'assets/dewpath/mark.svg' },
+      desc: 'My job-search tracker for iPhone. It reads a live Google Sheet and keeps a home screen widget current.',
+      tags: ['SwiftUI', 'WidgetKit', 'Google Sheets'] },
+    { title: 'Tour Finder', video: CS + 'tour-finder/cover/scan.mp4', img: CS + 'tour-finder/cover/scan.jpg',
+      desc: 'A dashboard that spots artists likely to tour, before anyone else notices.',
+      tags: ['Data', 'Dashboard'], href: 'tour-finder', same: true, go: 'Read more' },
+    { title: 'iterait', video: CS + 'iterait/cover/actions.mp4', img: CS + 'iterait/cover/actions.jpg',
+      award: 'Top 3 track finalist · SJHacks 2026',
+      desc: 'Track, compare and reuse iterations in AI design workflows.',
+      tags: ['AI', 'Hackathon'], href: 'iterait', same: true, go: 'Read more' },
+  ];
+  const FUN = [
+    { title: 'Cat Photobooth', kind: 'Web toy', video: PG + 'cat-photobooth.mp4?v=2', img: PG + 'cat-photobooth.jpg?v=2', href: 'https://sunasojubooth.vercel.app/', line: 'A photo booth with stickers and a QR code' },
+    { title: 'pantry pop', kind: 'Web toy', video: PG + 'pantry-pop.mp4', img: PG + 'pantry-pop-cover.jpg', href: 'https://pantry-pop.netlify.app/', line: 'A food blind box simulator' },
+    { title: 'keeb sim', kind: 'Web toy', video: PG + 'keeb-sim.mp4', img: PG + 'keeb-sim.jpg', href: 'https://keebsim.netlify.app/', line: 'Build a keyboard, then hear it' },
+    { title: 'soundbite', kind: 'Concept', video: CS + 'soundbite/soundbite screens - scanning qr code.mp4', img: CS + 'soundbite/soundbite-thumb.webp', href: 'soundbite', same: true, line: 'Snacks that come with a soundscape' },
+    { title: 'soundtrails', kind: 'Data viz', video: PG + 'soundtrails.mp4', img: PG + 'soundtrails.jpg', href: 'https://soundtrails.netlify.app/', line: 'A week of my listening, mapped to where I heard it' },
+    { title: 'mismatcha', kind: 'Data viz', video: PG + 'mismatcha.mp4', img: PG + 'mismatcha.jpg', href: 'https://mismatcha.netlify.app/', line: 'Japan’s matcha exports as piles of boxes' },
+    { title: 'The Oldest Congress', kind: 'Data viz', video: PG + 'oldest-congress.mp4', img: PG + 'oldest-congress.jpg', line: 'The rising age of Congress, one character per member' },
+  ];
+
+  const linkOpen = (it, cls, extra) => it.href
+    ? `<a class="${cls}" href="${esc(it.href)}"${it.same ? '' : ' target="_blank" rel="noopener"'}${extra || ''}>`
+    : `<div class="${cls} is-static"${extra || ''}>`;
+  const linkClose = (it) => it.href ? '</a>' : '</div>';
+  const mediaInner = (it) => it.img
+    ? `<img src="${esc(it.img)}" alt="" loading="lazy"><video src="${esc(it.video)}" muted loop playsinline preload="none" aria-hidden="true"></video>`
+    : `<div class="ow-brand" style="background:${it.brand.bg};color:${it.brand.ink}">${it.brand.mark ? `<img class="ow-brand-mark" src="${esc(it.brand.mark)}" alt="">` : ''}<span>${esc(it.title)}</span></div>`;
+
+  const other = OTHER.map((it) => `
+    <li class="ow-item">
+      ${linkOpen(it, 'ow-card', it.href ? ` aria-label="${esc(it.title)}: ${esc(it.go)}${it.same ? '' : ' (opens in a new tab)'}"` : '')}
+        <div class="ow-media">
+          <div class="ow-tilt">${mediaInner(it)}</div>
+          ${it.href
+            ? `<span class="ow-go" aria-hidden="true">${arrow}</span><span class="ow-bubble" aria-hidden="true">${esc(it.go)} ${arrow}</span>`
+            : '<span class="ow-sticker">coming soon!</span>'}
+        </div>
+        <div class="ow-body">
+          <h4 class="ow-title">${esc(it.title)}${it.award ? `<span class="ow-award">★ ${esc(it.award)}</span>` : ''}</h4>
+          <p class="ow-desc">${esc(it.desc)}</p>
+          <ul class="ow-tags" aria-label="Built with">${it.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        </div>
+      ${linkClose(it)}
+    </li>`).join('');
+
+  const chev = (d) => `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="${d}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+  const funTiles = FUN.map((it) => `
+    <li class="fx-item">
+      ${linkOpen(it, 'fx-tile', it.href ? '' : ' tabindex="0"')}
+        <span class="fx-media">${mediaInner(it)}<span class="fx-l">${esc(it.line)}</span></span>
+        <span class="fx-meta"><span class="fx-t">${esc(it.title)}</span>${it.href ? `<span class="fx-go" aria-hidden="true">${arrow}</span>` : ''}</span>
+        <span class="fx-kind">${esc(it.kind)}</span>
+        ${it.href && !it.same ? '<span class="sr-only">(opens in a new tab)</span>' : ''}
+      ${linkClose(it)}
+    </li>`).join('');
+
+  root.innerHTML = `
+    <div class="mw-head">
+      <div>
+        <h3 class="mw-heading">Other Work</h3>
+        <p class="mw-sub">Apps and products I designed and built.</p>
+      </div>
+      <div class="ow-nav">
+        <button class="ow-arrow" type="button" data-dir="-1" aria-label="Previous projects" aria-controls="ow-track">${chev('M10 3 5 8l5 5')}</button>
+        <button class="ow-arrow" type="button" data-dir="1" aria-label="Next projects" aria-controls="ow-track">${chev('M6 3l5 5-5 5')}</button>
+      </div>
+    </div>
+    <div class="ow-rail">
+      <ul class="ow-track" id="ow-track" aria-label="Other work">${other}</ul>
+    </div>
+    <div class="ow-dots" aria-hidden="true">${OTHER.map(() => '<span></span>').join('')}</div>
+    <div class="mw-head" id="fun">
+      <div>
+        <h3 class="mw-heading">Fun Experiments</h3>
+        <p class="mw-sub">Small things I made to try out an idea.</p>
+      </div>
+    </div>
+    <ul class="fx-grid">${funTiles}
+    </ul>`;
+
+  // Hover or focus plays a card's recording. On Other work cards the picture also tilts toward the
+  // pointer and a bubble follows it.
+  const wire = (card, media, bubble) => {
+    const v = card.querySelector('video');
+    const on = () => { card.classList.add('is-on'); if (v && !reduce) { v.preload = 'auto'; v.play().catch(() => {}); } };
+    const off = () => { card.classList.remove('is-on'); if (v) v.pause(); if (media) { media.style.removeProperty('--rx'); media.style.removeProperty('--ry'); } };
+    card.addEventListener('pointerenter', on); card.addEventListener('pointerleave', off);
+    card.addEventListener('focusin', on); card.addEventListener('focusout', off);
+    if (reduce || !media) return;
+    media.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = media.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      media.style.setProperty('--ry', ((x - 0.5) * 6).toFixed(2) + 'deg');
+      media.style.setProperty('--rx', ((0.5 - y) * 6).toFixed(2) + 'deg');
+      if (bubble) { bubble.style.left = (e.clientX - r.left) + 'px'; bubble.style.top = (e.clientY - r.top) + 'px'; card.classList.add('has-bubble'); }
+    });
+    media.addEventListener('pointerleave', () => card.classList.remove('has-bubble'));
+  };
+  root.querySelectorAll('.ow-card').forEach((c) => wire(c, c.querySelector('.ow-media'), c.querySelector('.ow-bubble')));
+  root.querySelectorAll('.fx-tile:not(.fx-more)').forEach((c) => wire(c, null, null));
+
+  // Other work: on wide screens it is the same drifting row as the home page's case studies (slow loop, pauses
+  // on hover, arrows on its sides, left/right keys, sideways swipe). Phones and reduced motion keep the plain scroller.
+  const track = root.querySelector('.ow-track');
+  const items = [...track.children];
+  const rail = root.querySelector('.ow-rail');
+  if (!reduce && !matchMedia('(max-width: 768px)').matches) {
+    root.classList.add('ow-drift');
+    const nav = root.querySelector('.ow-nav'); if (nav) nav.hidden = true;
+    const dotsEl = root.querySelector('.ow-dots'); if (dotsEl) dotsEl.hidden = true;
+    const clip = document.createElement('div'); clip.className = 'ow-clip';
+    // the row runs to the window's right edge
+    const fitRail = () => { rail.style.marginRight = '0px'; rail.style.marginRight = (rail.getBoundingClientRect().right - document.documentElement.clientWidth) + 'px'; };
+    fitRail(); addEventListener('resize', fitRail); addEventListener('load', fitRail);
+    track.before(clip); clip.appendChild(track);
+    items.forEach((el) => {
+      const c = el.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      c.querySelectorAll('a, button, [tabindex]').forEach((x) => x.setAttribute('tabindex', '-1'));
+      track.appendChild(c);
+      c.querySelectorAll('.ow-card').forEach((k) => wire(k, k.querySelector('.ow-media'), k.querySelector('.ow-bubble')));
+    });
+    const loopW = () => track.children[items.length].offsetLeft - track.children[0].offsetLeft;
+    const step = () => track.children[1].offsetLeft - track.children[0].offsetLeft;
+    let x = 0, pending = 0, last = 0, raf = 0, visible = false, hover = false;
+    const frame = (t) => {
+      raf = 0;
+      const dt = Math.min(0.05, last ? (t - last) / 1000 : 0); last = t;
+      if (!hover) x += 24 * dt;
+      const m = pending * Math.min(1, dt * 12); x += m; pending -= m;
+      const w = loopW(); if (w > 0) x = ((x % w) + w) % w;
+      track.style.transform = `translate3d(${(-x).toFixed(2)}px, 0, 0)`;
+      if (visible) raf = requestAnimationFrame(frame);
+    };
+    const go = () => { if (!raf && visible) { last = 0; raf = requestAnimationFrame(frame); } };
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; go(); }).observe(clip);
+    document.addEventListener('visibilitychange', () => { visible = !document.hidden && clip.getBoundingClientRect().bottom > 0; go(); });
+    clip.addEventListener('pointermove', (e) => { if (e.movementX || e.movementY) hover = true; });
+    clip.addEventListener('pointerleave', () => { hover = false; });
+    clip.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault(); pending += e.deltaX; go();
+    }, { passive: false });
+    const nudge = (dir) => { pending += dir * step(); go(); };
+    const arrows = document.createElement('div');
+    arrows.className = 'cs-arrows ow-side';
+    arrows.innerHTML = '<button type="button" class="cs-arrow" data-dir="-1" aria-label="Previous projects">\u2190</button>' +
+                       '<button type="button" class="cs-arrow" data-dir="1" aria-label="Next projects">\u2192</button>';
+    rail.appendChild(arrows);
+    arrows.addEventListener('click', (e) => { const b = e.target.closest('.cs-arrow'); if (b) nudge(+b.dataset.dir); });
+    document.addEventListener('keydown', (e) => {
+      if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.altKey || e.metaKey || e.ctrlKey || !visible) return;
+      if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+      if (document.querySelector('.pg-pop:not([hidden])')) return;
+      e.preventDefault(); nudge(e.key === 'ArrowRight' ? 1 : -1);
+    });
+    items.forEach((el) => el.addEventListener('focusin', () => { x = Math.max(0, el.offsetLeft - 20); pending = 0; go(); }));
+    return;
+  }
+  // phones and reduced motion: arrows move one card at a time, dots and arrows follow the scroll position.
+  const dots = [...root.querySelectorAll('.ow-dots span')];
+  const [prev, next] = root.querySelectorAll('.ow-arrow');
+  const step = () => items[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
+  root.querySelectorAll('.ow-arrow').forEach((b) => b.addEventListener('click', () => {
+    track.scrollBy({ left: +b.dataset.dir * step(), behavior: reduce ? 'auto' : 'smooth' });
+  }));
+  const sync = () => {
+    const max = track.scrollWidth - track.clientWidth;
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= max - 2;
+    const i = max <= 0 ? 0 : Math.round(track.scrollLeft / step());
+    dots.forEach((d, j) => d.classList.toggle('is-on', j === Math.min(i, dots.length - 1)));
+    root.querySelector('.ow-nav').hidden = max <= 2;
+  };
+  track.addEventListener('scroll', sync, { passive: true });
+  addEventListener('resize', sync);
+  sync();
 })();
 
 
@@ -2842,7 +2821,7 @@ function nextSlide(id) { _slideStep(id, 1); }
   const textEls = document.querySelectorAll('.rn-text');
   if (!textEls.length) return;
 
-  const PHRASES = ['sydney nguyen', 'product designer', 'ux/ui', 'mdes @ sjsu', 'creative thinker', 'matcha lover'];
+  const PHRASES = ['sydney nguyen', 'product designer', 'design engineer', 'claude-coder', 'mdes @ sjsu', 'creative thinker', 'matcha lover'];
   const TYPE_MS = 60;    // per character while typing
   const DELETE_MS = 35;  // per character while deleting (reads faster)
   const HOLD_MS = 2000;  // pause on a completed phrase
@@ -2903,101 +2882,23 @@ function nextSlide(id) { _slideStep(id, 1); }
 
 
 // ── Side menu extras (home page, wide screens) ──
-// Under the menu: a stack of personal photos (click for the next one) and the song that's playing, with its cover.
-// The photos and captions are the ones from the hero arc. Below 1180px the menu is a top bar and these are hidden.
+// The colour wash behind the menu, and letting the menu scroll when it's taller than the window.
+// (The photo stack that used to sit here now lives in the footer, in nav.js.)
 (function railExtras() {
   const start = () => {
     const nav = document.getElementById('site-nav');
-    const photos = window.ARC_PHOTOS;
-    if (!nav || !photos || !document.getElementById('cs-inline-grid') || nav.querySelector('.rail-extra')) return;
+    if (!nav || !document.getElementById('cs-inline-grid') || document.documentElement.classList.contains('is-home')) return;
     document.documentElement.classList.add('is-home');
-    // the sticker sheet button sits with the email and LinkedIn buttons while the menu is a sidebar,
-    // and goes back to the bottom-right corner when the window gets narrow
-    const peeker = document.getElementById('sticker-peeker'), corner = document.getElementById('corner-controls');
-    const contact = nav.querySelector('.nav-contact'), railMQ = matchMedia('(min-width: 1180px)');
-    const placePeeker = () => { if (peeker && contact && corner) (railMQ.matches ? contact : corner).appendChild(peeker); };
-    placePeeker(); railMQ.addEventListener('change', placePeeker);
-    const wash = document.createElement('div');
-    wash.className = 'rail-wash'; wash.setAttribute('aria-hidden', 'true');
-    nav.insertBefore(wash, nav.firstChild);
 
-    // three at a time, grouped: suna and friends, food, the MDes people, design events, places
-    const groups = [[13, 14, 12], [7, 8, 11], [2, 5, 6], [0, 9, 3], [1, 10, 4]].map(g => g.filter(n => photos[n])).filter(g => g.length);
-    const box = document.createElement('div');
-    box.className = 'rail-extra';
-    box.innerHTML = `
-      <button type="button" class="rx-stack" aria-label="Photos of Sydney's life. Show the next three.">
-        ${groups.map((g, gi) => g.map((n, p) => `<figure class="rx-photo" data-g="${gi}" data-p="${p}"><img data-src="${photos[n].img}" alt=""><figcaption>${photos[n].caption}</figcaption></figure>`).join('')).join('')}
-      </button>
-      <div class="rx-np">
-        <button type="button" class="rx-np-art" aria-label="Open the music player"><img alt=""></button>
-        <span class="rx-np-text"><b></b><small></small></span>
-        <span class="rx-np-ctl">
-          <button type="button" class="rx-np-skip rx-np-prev" aria-label="Previous song"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
-          <button type="button" class="rx-np-play" aria-label="Play"></button>
-          <button type="button" class="rx-np-skip rx-np-next" aria-label="Next song"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6z"/></svg></button>
-        </span>
-      </div>`;
-    nav.insertBefore(box, nav.querySelector('.nav-contact'));
-
-    // the photos: one group of three shows, spread in a row; clicking deals the next group in
-    const stack = box.querySelector('.rx-stack');
-    const figs = [...stack.querySelectorAll('.rx-photo')];
-    let cur = 0, busy = false;
-    const load = (gi) => figs.forEach(f => {
-      const img = f.querySelector('img');
-      if (+f.dataset.g === gi && img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
-    });
-    const show = () => {
-      figs.forEach(f => { if (+f.dataset.g === cur) f.dataset.s = 'on'; else if (f.dataset.s !== 'out') f.dataset.s = 'wait'; });
-      load(cur); load((cur + 1) % groups.length);
-    };
-    show();
-    stack.addEventListener('click', () => {
-      if (busy || groups.length < 2) return; busy = true;
-      figs.forEach(f => { if (+f.dataset.g === cur) f.dataset.s = 'out'; });
-      cur = (cur + 1) % groups.length;
-      show();
-      setTimeout(() => { figs.forEach(f => { if (f.dataset.s === 'out') f.dataset.s = 'wait'; }); busy = false; }, 560);
-    });
-
-    // now playing: follows the CD player (CDP_TRACKS, bgAudio and cdpCurrentTrack live above)
-    const art = box.querySelector('.rx-np-art img'), title = box.querySelector('.rx-np-text b'),
-      artist = box.querySelector('.rx-np-text small'), play = box.querySelector('.rx-np-play');
-    const ICON_PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
-    const ICON_PAUSE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
-    const sync = () => {
-      const t = CDP_TRACKS[cdpCurrentTrack];
-      if (art.getAttribute('src') !== t.art) art.src = t.art;
-      title.textContent = t.title; artist.textContent = t.artist;
-      play.innerHTML = musicPlaying ? ICON_PAUSE : ICON_PLAY;
-      play.setAttribute('aria-label', musicPlaying ? 'Pause' : 'Play');
-      box.classList.toggle('is-playing', musicPlaying);
-    };
-    sync(); window.railNpSync = sync;
-    ['play', 'pause', 'ended', 'loadstart'].forEach(ev => bgAudio.addEventListener(ev, () => setTimeout(sync, 0)));
-    play.addEventListener('click', () => { cdpTogglePlay(); sync(); });
-    box.querySelector('.rx-np-prev').addEventListener('click', () => { cdpPrev(); sync(); });
-    box.querySelector('.rx-np-next').addEventListener('click', () => { cdpNext(); sync(); });
-
-    // The photos shrink to fit whatever room the menu leaves (it grows when a project's description opens), and only
-    // hide when there's no room for a readable stack.
+    // when the menu is taller than the window (a long list docked under Work), let it scroll
     const fit = () => {
       if (!matchMedia('(min-width: 1180px)').matches) return;
-      stack.style.zoom = 1; stack.hidden = false;
-      const over = nav.scrollHeight - nav.clientHeight;
-      if (over > 0) {
-        const z = (stack.offsetHeight - over) / stack.offsetHeight;
-        if (z < 0.5) stack.hidden = true; else stack.style.zoom = z.toFixed(3);
-      }
-      // still too tall without the photos: let the menu scroll (the open project then stays inside the menu)
       nav.classList.toggle('rail-scroll', nav.scrollHeight - nav.clientHeight > 1);
     };
     fit();
     addEventListener('resize', fit);
     const links = nav.querySelector('.nav-links');
     if (links && 'ResizeObserver' in window) new ResizeObserver(() => requestAnimationFrame(fit)).observe(links);
-    box.querySelector('.rx-np-art').addEventListener('click', e => { if (typeof toggleMusicPopup === 'function') toggleMusicPopup(e); });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(start, 0));
   else setTimeout(start, 0);
@@ -3195,4 +3096,179 @@ function homeMotion() {
     const target = location.hash && document.querySelector(location.hash);
     if (target && target.classList.contains('hp-sec')) target.scrollIntoView();
   });
+})();
+
+// ── Hero work field ─────────────────────────────────────────────────────
+// Her work covers as a repeating pattern of squares behind the hero. Two
+// layers: .wf-blur shows the pattern soft-focus and pans slowly; the .wf-px
+// canvas, only where the cursor has been, redraws it as sharp pixel squares
+// sampled from the same pattern. Each cell keeps a heat value that the cursor
+// raises and time cools, so moving the mouse leaves a fading trail of squares
+// that swell near the pointer and get pushed a little away from it.
+(function heroWorkField() {
+  const field = document.getElementById('hero-orb');
+  if (!field || document.documentElement.classList.contains('hero-ink')) return;
+  field.className = 'work-field';
+  field.setAttribute('aria-hidden', 'true');
+  field.removeAttribute('aria-label');
+  const hero = field.closest('.hero-section') || document.body;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // case studies + playground (23 covers) woven with 11 of her polaroid photos,
+  // which warm the field toward earth tones. 34 items: shares no factor with the
+  // 7/11 stepping below, so the same image never sits next to itself.
+  const WORK = ['shoal', 'voqa', 'hem', 'iterait', 'tour-finder', 'soundbite', 'room2talk', 'pantry-pop', 'ppf', 'sunright',
+    'cat-photobooth', 'keeb-sim', 'lofi-room', 'memories-poster', 'mismatcha', 'oldest-congress', 'same-me-different-place',
+    'seattle', 'soundtrails', 'synthesis-poster', 'szn-group-chat', 'szn-lanyard', 'trellis'].map(k => 'assets/hero-work/' + k + '.webp');
+  const PHOTOS = ['baby-suna', 'myeongdong', 'toyosu-skewers', 'la-jolla', 'mdes-bffs', 'tokyo-night', 'grand-canyon',
+    'adobe-symposium', 'palm-springs-moon', 'backpacking', 'hie-shrine'].map(k => 'assets/hero-arc/' + k + '.webp');
+  const KEYS = [];
+  for (let i = 0, w = 0, p = 0; i < WORK.length + PHOTOS.length; i++)
+    KEYS.push((i % 3 === 2 && p < PHOTOS.length) || w >= WORK.length ? PHOTOS[p++] : WORK[w++]);
+  const T = 64, G = 10, S = T + G;           // tile, gap, step
+  const COLS = 12, ROWS = 8;                  // one period of the pattern (PW, PH divisible by C)
+  const PW = COLS * S, PH = ROWS * S;
+  // hover effect: tiny pixels (default) or a clear lens (?fx=lens), while she compares
+  const FX = new URLSearchParams(location.search).get('fx') === 'lens' ? 'lens' : 'px';
+  const C = 4;                                // pixel-square cell size
+
+  const blur = document.createElement('div'); blur.className = 'wf-blur';
+  const cv = document.createElement('canvas'); cv.className = 'wf-px';
+  const sharp = document.createElement('div'); sharp.className = 'wf-sharp';
+  field.append(blur, FX === 'lens' ? sharp : cv);
+  const ctx = cv.getContext('2d');
+
+  const load = k => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = k; });
+
+  let cols = [], gw = 0, gh = 0;              // low-res colour grid of one period
+  Promise.all(KEYS.map(load)).then(imgs => {
+    const pc = document.createElement('canvas'); pc.width = PW; pc.height = PH;
+    const p = pc.getContext('2d');
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      // brick offset on odd rows; step 7 across and 11 down so neighbours vary
+      const im = imgs[(c * 7 + r * 11) % imgs.length]; if (!im) continue;
+      const sw = Math.min(im.width, im.height);
+      const x = c * S + (r % 2 ? S / 2 : 0) + G / 2, y = r * S + G / 2;
+      for (const dx of [0, -PW]) {
+        p.save(); p.beginPath(); p.roundRect(x + dx, y, T, T, 5); p.clip();
+        p.drawImage(im, (im.width - sw) / 2, (im.height - sw) / 2, sw, sw, x + dx, y, T, T);
+        p.restore();
+      }
+    }
+    pc.toBlob(b => { const u = `url(${URL.createObjectURL(b)})`; blur.style.backgroundImage = u; sharp.style.backgroundImage = u; });
+    // sample one colour per cell (alpha 0 in the gaps)
+    gw = PW / C; gh = PH / C;
+    const sm = document.createElement('canvas'); sm.width = gw; sm.height = gh;
+    const sx = sm.getContext('2d', { willReadFrequently: true });
+    sx.imageSmoothingQuality = 'high'; sx.drawImage(pc, 0, 0, gw, gh);
+    const d = sx.getImageData(0, 0, gw, gh).data;
+    cols = [];
+    for (let i = 0; i < gw * gh; i++) cols.push(d[i * 4 + 3] > 140 ? `rgb(${d[i * 4]},${d[i * 4 + 1]},${d[i * 4 + 2]})` : null);
+    start();
+  });
+
+  let W = 0, H = 0, nx = 0, ny = 0, heat = new Float32Array(0), dpr = 1;
+  function size() {
+    const r = field.getBoundingClientRect();
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    nx = Math.ceil(W / C) + 1; ny = Math.ceil(H / C) + 1;
+    heat = new Float32Array(nx * ny);
+    const a = document.querySelector('.hero-lockup img') || document.querySelector('.ring-photo');
+    if (a) { const b = a.getBoundingClientRect(); field.style.setProperty('--wf-cx', (b.left - r.left + b.width / 2) + 'px'); field.style.setProperty('--wf-cy', (b.top - r.top + b.height * .95) + 'px'); }
+  }
+
+  let px = -1e4, py = -1e4, lx = px, ly = py, active = false;
+  if (fine) {
+    hero.addEventListener('pointermove', e => { const r = field.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; active = true; kick(); });
+    hero.addEventListener('pointerleave', () => { active = false; });
+  }
+
+  const SPEED = 0;                            // the field holds still (was a slow diagonal pan)
+  const R = 150;                              // cursor reach
+  let ox = 0, oy = 0, last = 0, raf = 0, hot = false, visible = true, lr = 0, mx = 0, my = 0;
+
+  function frame(t) {
+    raf = 0;
+    const dt = Math.min(.05, last ? (t - last) / 1000 : 0); last = t;
+    ox = (ox + SPEED * dt) % PW; oy = (oy + SPEED * .6 * dt) % PH;
+    blur.style.backgroundPosition = `${-ox}px ${-oy}px`;
+    if (FX === 'lens') {
+      // clear lens: the same pattern, unblurred, seen through a soft circle that
+      // trails the pointer and closes when it leaves
+      if (lr < .02) { mx = px; my = py; }   // open where the pointer is, don't glide in from a corner
+      lr += ((active ? 1 : 0) - lr) * (1 - Math.pow(.002, dt));
+      mx += (px - mx) * (1 - Math.pow(.0005, dt)); my += (py - my) * (1 - Math.pow(.0005, dt));
+      sharp.style.backgroundPosition = `${-ox}px ${-oy}px`;
+      sharp.style.setProperty('--mx', mx + 40 + 'px'); sharp.style.setProperty('--my', my + 40 + 'px');
+      sharp.style.setProperty('--lr', (lr * 150).toFixed(1) + 'px');
+      if (visible && (SPEED || active || lr > .01)) kick();
+      return;
+    }
+
+    // stamp heat along the path since last frame so fast moves stay continuous
+    if (active) {
+      const steps = Math.max(1, Math.ceil(Math.hypot(px - lx, py - ly) / (C * 2)));
+      for (let s = 1; s <= steps; s++) {
+        const qx = lx + (px - lx) * s / steps, qy = ly + (py - ly) * s / steps;
+        const i0 = Math.max(0, Math.floor((qx - R) / C)), i1 = Math.min(nx - 1, Math.ceil((qx + R) / C));
+        const j0 = Math.max(0, Math.floor((qy - R) / C)), j1 = Math.min(ny - 1, Math.ceil((qy + R) / C));
+        for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+          const d = Math.hypot(i * C + C / 2 - qx, j * C + C / 2 - qy) / R;
+          if (d < 1) { const v = (1 - d) * (1 - d); const k = j * nx + i; if (v > heat[k]) heat[k] = v; }
+        }
+      }
+    }
+    lx = px; ly = py;
+
+    ctx.clearRect(0, 0, W, H);
+    hot = false;
+    const shx = ox + 40, shy = oy + 40;       // match the blur layer's inset
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const k = j * nx + i; let h = heat[k];
+      if (h < .02) { heat[k] = 0; continue; }
+      hot = true;
+      heat[k] = h * (reduce ? .88 : .95);
+      const cx = i * C + C / 2, cy = j * C + C / 2;
+      let gx = Math.floor(((cx + shx) % PW + PW) % PW / C), gy = Math.floor(((cy + shy) % PH + PH) % PH / C);
+      const col = cols[gy * gw + gx]; if (!col) continue;
+      // pixel square: swells with heat, nudged a little away from the pointer
+      const s = C * (.25 + .8 * Math.min(1, h * 1.3));
+      const dx = cx - px, dy = cy - py, dd = Math.hypot(dx, dy) || 1;
+      const push = active ? Math.max(0, 1 - dd / R) * 3 : 0;
+      ctx.globalAlpha = Math.min(1, h * 1.6);
+      ctx.fillStyle = col;
+      ctx.fillRect(cx + dx / dd * push - s / 2, cy + dy / dd * push - s / 2, s, s);
+    }
+    ctx.globalAlpha = 1;
+    if (visible && (SPEED || hot || active)) kick();
+  }
+  function kick() { if (!raf && visible) raf = requestAnimationFrame(frame); }
+
+  function start() {
+    size();
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) kick(); }).observe(field);
+    document.addEventListener('visibilitychange', () => { visible = !document.hidden; last = 0; if (visible) kick(); });
+    addEventListener('resize', size);
+    const show = () => { requestAnimationFrame(() => field.classList.add('is-in')); kick(); };
+    if (window.__introBootActive) document.addEventListener('intro:done', show, { once: true }); else show();
+  }
+})();
+
+
+// ── Ink hero ────────────────────────────────────────────────────────────────
+// Plain page, no colour field: just the wordmark, and her icons tucked into the
+// tagline beside the words they belong to.
+(function inkHero() {
+  if (!document.documentElement.classList.contains('hero-ink')) return;
+  const tag = document.querySelector('.hero-section .ring-tagline');
+  if (!tag) return;
+  const I = n => 'assets/character/icons/' + n + '.svg';
+  tag.innerHTML = 'designing experiences that help people ' +
+    '<span class="ink-w">connect<img src="' + I('speech') + '" alt=""></span>, ' +
+    '<span class="ink-w">understand<img src="' + I('bulb') + '" alt=""></span>, and ' +
+    '<span class="ink-w">feel less alone<img src="' + I('heart-leaf') + '" alt=""></span>';
 })();

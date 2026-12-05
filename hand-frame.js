@@ -160,6 +160,7 @@
   var SVGNS = 'http://www.w3.org/2000/svg';
 
   function drawFrame(fig) {
+    return;   // hand-drawn borders are off site-wide; boxes keep their plain edges
     var w = Math.round(fig.offsetWidth), h = Math.round(fig.offsetHeight);
     if (!w || !h) return;
     var svg = fig.querySelector('.hand-frame-svg');

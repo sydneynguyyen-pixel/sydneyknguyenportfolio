@@ -2969,7 +2969,7 @@ body.cursor-click .cursor-dot {
   display: inline-block;
   width: 6px; height: 6px;
   border-radius: 50%;
-  background: #a0c878;
+  background: #1a1a1a;
   margin-right: 7px;
   flex-shrink: 0;
   animation: peeker-ping 2.2s ease-in-out infinite;
@@ -4585,8 +4585,8 @@ body.cursor-click .cursor-dot {
   font-weight: 400;            /* Mynerve ships a single 400 weight */
   letter-spacing: 0.01em;
   line-height: 1;
-  color: #2f7a45;
-  background: rgba(82,160,104,0.12);
+  color: #1a1a1a;
+  background: rgba(26,26,26,.06);
   padding: 5px 17px 7px;       /* extra bottom offsets Mynerve's low baseline so text sits centered */
   border-radius: 20px;
   display: inline-flex;
@@ -5347,7 +5347,7 @@ html.mkw-modal-lock { overflow: hidden; padding-right: var(--mkw-sbw, 0px); }
     border-bottom: 1px solid rgba(0,0,0,0.07);
   }
   .mob-bar-brand { display: flex; align-items: center; text-decoration: none; flex: 1; min-width: 0; }
-  .mob-bar-logo { width: 21px; height: auto; display: block; overflow: visible; color: #1a1a1a; margin: -5px -4px 0 0; }
+  .mob-bar-logo { width: 26px; height: auto; display: block; margin: -2px 2px 0 0; }
   .mob-bar-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; color: #1a1a1a; margin-left: 10px; white-space: nowrap; }
   .mob-hamburger {
     display: flex; flex-direction: column; justify-content: center;
@@ -6797,13 +6797,9 @@ html.has-rail .cs-zone.is-stack .cs-side { display: none; }
 
 /* ── Side menu extras (home page, 1180px and up) ──
    The open project's color washes the side, a stack of personal photos sits under the menu, and the song that's
-   playing sits under that, with its cover. Built in script.js (railExtras). The page gets a faint dot grid. */
+   playing sits under that, with its cover. Built in script.js (railExtras). */
 .rail-extra, .rail-wash { display: none; }
 @media (min-width: 1180px) {
-  html.is-home body {
-    background-image: radial-gradient(rgba(40,40,40,.09) 1px, transparent 1.3px);
-    background-size: 22px 22px;
-  }
   .site-nav .rail-wash {
     display: block; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background-color: rgb(var(--page-acc, 160,160,160));
@@ -6813,74 +6809,7 @@ html.has-rail .cs-zone.is-stack .cs-side { display: none; }
   }
   html.deck-on .site-nav .rail-wash { opacity: .13; }
   html.is-home .site-nav { isolation: isolate; }
-  html.is-home .site-nav .nav-links { margin-top: clamp(28px, 7vh, 18vh); }   /* room for the photos and the song */
 
-  .site-nav .rail-extra { order: 2; display: flex; flex-direction: column; gap: 22px; margin: auto 0 0; padding: 32px 0 0 10px; }
-  .site-nav .rail-extra + .nav-contact { margin-top: 0; padding-top: 20px; }
-
-  /* photos: three fanned, the rest waiting underneath */
-  .rx-stack { position: relative; display: block; width: 222px; height: 104px; margin-left: 2px; padding: 0; cursor: pointer; }
-  .rx-photo {
-    --x: 0px; --y: 0px; --r: 0deg;
-    position: absolute; left: 0; top: 0; width: 76px; margin: 0; padding: 5px 5px 14px; background: #fff; border-radius: 5px;
-    box-shadow: 0 5px 14px rgba(0,0,0,.10), 0 1px 3px rgba(0,0,0,.08);
-    transition: transform .5s cubic-bezier(.45,0,.2,1) var(--dl, 0ms), opacity .3s ease var(--dl, 0ms);
-  }
-  .rx-photo[data-p="0"] { --x: 0px;   --y: 10px; --r: -6deg; --dl: 0ms; }
-  .rx-photo[data-p="1"] { --x: 72px;  --y: 2px;  --r: 2deg;  --dl: 60ms; z-index: 1; }
-  .rx-photo[data-p="2"] { --x: 144px; --y: 12px; --r: 7deg;  --dl: 120ms; }
-  .rx-photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 2px; background: #eee; }
-  .rx-photo[data-s="on"]   { transform: translate(var(--x), var(--y)) rotate(var(--r)); }
-  .rx-photo[data-s="wait"] { transform: translate(var(--x), calc(var(--y) + 26px)) rotate(0deg) scale(.9); opacity: 0; transition-duration: 0s; }
-  .rx-photo[data-s="out"]  { transform: translate(calc(var(--x) + 34px), calc(var(--y) - 22px)) rotate(calc(var(--r) + 12deg)); opacity: 0; }
-  .rx-photo[data-s="on"]:hover { z-index: 3; transform: translate(var(--x), calc(var(--y) - 6px)) rotate(calc(var(--r) * .4)) scale(1.06); transition-delay: 0ms; }
-  /* the caption shows over a photo while it's hovered */
-  .rx-photo figcaption {
-    position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translate(-50%, 4px); padding: 5px 9px; border-radius: 99px;
-    font-size: 12px; line-height: 1.2; color: #fff; background: rgba(20,20,20,.88); white-space: nowrap;
-    opacity: 0; pointer-events: none; transition: opacity .15s ease, transform .15s ease;
-  }
-  .rx-photo[data-s="on"]:hover figcaption { opacity: 1; transform: translate(-50%, 0); }
-  /* the end photos' captions line up with their outer edge so the side menu doesn't clip them */
-  .rx-photo[data-p="0"] figcaption { left: 0; transform: translate(0, 4px); }
-  .rx-photo[data-p="0"][data-s="on"]:hover figcaption { transform: none; }
-  .rx-photo[data-p="2"] figcaption { left: auto; right: 0; transform: translate(0, 4px); }
-  .rx-photo[data-p="2"][data-s="on"]:hover figcaption { transform: none; }
-  /* only the three showing take the mouse; the hidden ones sit on top of them and would steal the hover */
-  .rx-photo:not([data-s="on"]) { pointer-events: none; visibility: hidden; }
-  .rx-photo[data-s="out"] { visibility: visible; }
-  .rx-stack:focus-visible { outline: 2px solid #2c5fb4; outline-offset: 8px; border-radius: 8px; }
-
-  /* now playing */
-  .rx-np { display: flex; align-items: center; gap: 10px; max-width: 236px; }
-  .rx-np-art { flex: none; width: 38px; height: 38px; padding: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
-  .rx-np-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .rail-extra.is-playing .rx-np-art { animation: rx-spin 6s linear infinite; }
-  @keyframes rx-spin { to { transform: rotate(360deg); } }
-  .rx-np-text { flex: 1; min-width: 0; }
-  .rx-np-text b, .rx-np-text small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .rx-np-text b { font-size: 13px; font-weight: 600; color: #1a1a1a; }
-  .rx-np-text small { margin-top: 2px; font-size: 12px; color: #8a8a8a; }
-  .rx-np-ctl { flex: none; display: flex; align-items: center; gap: 2px; }
-  .rx-np-skip { display: grid; place-items: center; width: 24px; height: 30px; padding: 0; border-radius: 8px; background: transparent; color: #9a9a9a; }
-  .rx-np-skip:hover { color: #1a1a1a; }
-  .rx-np-play { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: #1a1a1a; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
-  .rx-np-play:hover { background: #1a1a1a; color: #fff; }
-
-  /* the music button moves into the side menu, so the player opens beside it */
-  html.is-home #music-peeker { display: none; }
-  html.is-home #cdplayer { left: calc(var(--rail-w) - 20px); right: auto; bottom: 24px; transform-origin: bottom left; }
-}
-/* short windows: the photos would push the song and the contact links off the bottom */
-/* shorter windows (most laptops): smaller photos and tighter spacing so the song and contact icons still fit */
-@media (min-width: 1180px) and (max-height: 1000px) {
-  html.is-home .site-nav .nav-links { margin-top: 24px; }
-  .site-nav .rail-extra { padding-top: 16px; gap: 18px; }
-}
-.site-nav .rx-stack[hidden] { display: none; }
-@media (min-width: 1180px) and (prefers-reduced-motion: reduce) {
-  .rail-extra.is-playing .rx-np-art { animation: none; }
-  .rx-photo { transition: none; }
 }
 
 /* With the side menu there is no top bar, so the hero sat low. Raise the avatar (the loader shares --avatar-cy,
@@ -6900,6 +6829,9 @@ html.has-rail .cs-zone.is-stack .cs-side { display: none; }
 }
 /* the hand-drawn bubble and its arrow back to the cursor (drawn in script.js with wobblyBox) */
 .cursor-view > .cv-ink { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.cursor-view > .cv-ink { display: none; }
+.cursor-view { background: #fff; border: 1px solid rgba(0,0,0,.1); border-radius: 999px; box-shadow: 0 6px 18px -8px rgba(0,0,0,.25); }
+.cursor-view.is-piece { border-radius: 12px; }
 .cursor-view > .cv-in { position: relative; display: inline-flex; align-items: center; gap: 6px; }
 body.cursor-view-on .cursor-view { transform: translate(14px, 14px) scale(1); opacity: 1; }
 body.cursor-view-on .cursor-dot { opacity: 0; }
@@ -7176,3 +7108,551 @@ html.past-hero #sticker-peeker { opacity: 0; visibility: hidden; pointer-events:
   .cs-zone .csc-crown { display: none; }          /* its award moves into the card's text (.csc-award-line) */
   .csc-award-line { display: inline-flex; }
 }
+
+
+/* ── Skip link: hidden until a keyboard user tabs to it ── */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 10000;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #1a1a1a;
+  color: #fff;
+  font: 600 14px/1 'Manrope', system-ui, sans-serif;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform 0.15s ease-out;
+}
+.skip-link:focus { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .skip-link { transition: none; } }
+
+/* ── Playground: pause/play control for the looping recordings ── */
+.arch-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.pg-motion-toggle {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 999px;
+  background: #fff;
+  color: #444;
+  font: 500 13px/1 'Manrope', system-ui, sans-serif;
+  cursor: pointer;
+  transition: border-color 0.15s ease-out, color 0.15s ease-out;
+}
+.pg-motion-toggle:hover { border-color: rgba(0, 0, 0, 0.3); color: #1a1a1a; }
+.pg-motion-toggle[aria-pressed="true"] { color: #1a1a1a; }
+.pg-motion-toggle[hidden] { display: none; }
+
+/* ══ Work: kind pills, showcases, the fun digital products card, earlier work ══ */
+.kind-pill {
+  display: inline-flex; align-items: center; height: 22px; padding: 0 9px;
+  border-radius: 999px; border: 1px solid rgba(26, 26, 26, 0.16);
+  background: #fff; color: #1a1a1a;
+  font: 600 11px/1 var(--font-sans); letter-spacing: 0.01em; white-space: nowrap;
+}
+.kind-pill.is-soon { border-style: dashed; color: #555; }
+.kind-pill.is-showcase { background: #1a1a1a; border-color: #1a1a1a; color: #fff; }
+.kind-pill.is-collection { background: #f3efe8; border-color: transparent; color: #5a5148; }
+.csc-tags .kind-pill { margin-right: 2px; }
+
+.cs-card.is-soon { cursor: default; }
+.cs-index .csi-go.is-soon { background: transparent; color: #555; border: 1px dashed rgba(26, 26, 26, 0.3); }
+.cs-index .csi-go.is-soon svg, .cs-index .csi-go.is-soon .csi-go-ink { display: none; }
+
+/* ── More work: "Other work" scroller and "Fun experiments" grid (initMoreWork in script.js) ── */
+.more-work { max-width: 1120px; margin: 88px auto 0; padding: 0 24px; }
+.mw-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.mw-head:not(:first-child) { margin-top: 88px; }
+.mw-heading { font: 600 28px/1.2 var(--font-sans); letter-spacing: -0.02em; color: #1a1a1a; margin: 0; }
+.mw-sub { font: 400 15px/1.5 var(--font-sans); color: #777; margin: 6px 0 0; }
+
+/* Other work: a sideways scroller. The rail bleeds to the right edge of the window so the next card peeks in. */
+.ow-nav { display: flex; gap: 8px; flex: none; }
+.ow-nav[hidden] { display: none; }
+.ow-arrow {
+  width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: #fff; color: #1a1a1a; border: 1px solid rgba(26, 26, 26, 0.12); cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s cubic-bezier(.3, 1.6, .5, 1), opacity 0.2s;
+}
+.ow-arrow:hover:not(:disabled) { background: #1a1a1a; color: #fff; transform: scale(1.06); }
+.ow-arrow:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 2px; }
+.ow-arrow:disabled { opacity: 0.35; cursor: default; }
+.ow-rail { margin-right: calc(50% - 50vw); }
+.ow-track {
+  list-style: none; margin: 0; padding: 8px 24px 18px 0; display: flex; gap: 24px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 0; scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.ow-track::-webkit-scrollbar { display: none; }
+.ow-item { flex: 0 0 min(440px, 78vw); scroll-snap-align: start; }
+.ow-dots { display: flex; gap: 6px; margin-top: 6px; }
+.ow-dots span { width: 6px; height: 6px; border-radius: 999px; background: rgba(26, 26, 26, 0.18); transition: width 0.25s ease-out, background-color 0.25s; }
+.ow-dots span.is-on { width: 20px; background: #1a1a1a; }
+.ow-card { display: flex; flex-direction: column; gap: 14px; color: inherit; text-decoration: none; outline: none; }
+.ow-media {
+  position: relative; aspect-ratio: 16 / 10; perspective: 900px;
+  --rx: 0deg; --ry: 0deg;
+}
+.ow-tilt {
+  position: absolute; inset: 0; border-radius: 16px; overflow: hidden; background: #f3f1ee;
+  border: 1px solid rgba(26, 26, 26, 0.07);
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+}
+.ow-card.is-on .ow-tilt { transform: rotateX(var(--rx)) rotateY(var(--ry)) translateY(-4px); box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.22); }
+.ow-card:focus-visible .ow-tilt { outline: 2px solid #1a1a1a; outline-offset: 3px; }
+.ow-tilt > img, .ow-tilt > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.ow-tilt > video { opacity: 0; transition: opacity 0.25s ease-out; }
+.ow-card.is-on .ow-tilt > video { opacity: 1; }
+.ow-brand { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 14px; }
+.ow-brand span { font: 700 44px/1 var(--font-sans); letter-spacing: -0.045em; transition: transform 0.3s cubic-bezier(.3, 1.6, .5, 1); }
+.ow-brand-mark { width: 52px; height: 52px; transition: transform 0.3s cubic-bezier(.3, 1.6, .5, 1); }
+.ow-card.is-on .ow-brand span { transform: scale(1.04); }
+.ow-card.is-on .ow-brand-mark { transform: rotate(-10deg) translateY(-3px); }
+
+/* the round arrow in the corner (shows on touch and keyboard) and the bubble that follows a mouse */
+.ow-go {
+  position: absolute; right: 12px; bottom: 12px; width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; background: #fff; color: #1a1a1a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); transform: scale(0.85); opacity: 0.92;
+  transition: transform 0.25s cubic-bezier(.3, 1.6, .5, 1), opacity 0.2s, background-color 0.2s, color 0.2s;
+}
+.ow-card.is-on .ow-go { transform: scale(1) rotate(45deg); background: #1a1a1a; color: #fff; }
+.ow-card.has-bubble .ow-go { opacity: 0; transform: scale(0.6); }
+.ow-bubble {
+  position: absolute; left: 50%; top: 50%; pointer-events: none; z-index: 2;
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  padding: 8px 13px; border-radius: 999px; background: #1a1a1a; color: #fff;
+  font: 600 13px/1 var(--font-sans);
+  transform: translate(12px, 12px) scale(0.6); opacity: 0;
+  transition: opacity 0.15s ease-out, transform 0.2s cubic-bezier(.3, 1.6, .5, 1);
+}
+.ow-card.has-bubble .ow-bubble { opacity: 1; transform: translate(12px, 12px) scale(1); }
+.ow-sticker {
+  position: absolute; right: 14px; top: 14px; padding: 6px 12px; border-radius: 999px;
+  background: #fff8d6; color: #5a4800; border: 1px solid rgba(90, 72, 0, 0.15);
+  font: 400 16px/1 var(--font-hand); transform: rotate(4deg);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08); transition: transform 0.3s cubic-bezier(.3, 1.6, .5, 1);
+}
+.ow-card.is-on .ow-sticker { transform: rotate(-3deg) scale(1.06); }
+
+.ow-body { display: flex; flex-direction: column; gap: 6px; padding: 0 2px; }
+.ow-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 600 19px/1.25 var(--font-sans); letter-spacing: -0.02em; color: #1a1a1a; margin: 0; }
+.ow-award { font: 600 11px/1 var(--font-sans); letter-spacing: 0; color: #8a5a00; background: #fff3d1; padding: 5px 8px; border-radius: 999px; }
+.ow-desc { font: 400 14px/1.5 var(--font-sans); color: #555; margin: 0; }
+.ow-tags { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ow-tags li { font: 500 11.5px/1 var(--font-sans); color: #666; padding: 5px 9px; border-radius: 999px; background: #f3f1ee; }
+
+/* Fun experiments: small tiles */
+.fx-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 16px; }
+.fx-tile { display: flex; flex-direction: column; gap: 8px; color: #1a1a1a; text-decoration: none; outline: none; }
+.fx-media {
+  position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #f3f1ee;
+  border: 1px solid rgba(26, 26, 26, 0.07);
+  transition: transform 0.25s cubic-bezier(.3, 1.5, .5, 1), box-shadow 0.25s ease-out;
+}
+.fx-tile.is-on .fx-media { transform: translateY(-3px) rotate(-1deg); box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.25); }
+.fx-tile:focus-visible .fx-media { outline: 2px solid #1a1a1a; outline-offset: 3px; }
+.fx-media > img, .fx-media > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.fx-media > video { opacity: 0; transition: opacity 0.25s; }
+.fx-tile.is-on .fx-media > video { opacity: 1; }
+.fx-l {
+  position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 7px 9px; border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  font: 500 11.5px/1.35 var(--font-sans); color: #333;
+  opacity: 0; transform: translateY(6px); transition: opacity 0.2s, transform 0.25s ease-out;
+}
+.fx-tile.is-on .fx-l { opacity: 1; transform: none; }
+.fx-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 2px; }
+.fx-t { font: 600 14px/1.25 var(--font-sans); letter-spacing: -0.01em; }
+.fx-go { display: flex; color: #999; transition: color 0.2s, transform 0.25s cubic-bezier(.3, 1.6, .5, 1); }
+.fx-tile.is-on .fx-go { color: #1a1a1a; transform: translate(2px, -2px); }
+.fx-kind { align-self: flex-start; margin: -2px 2px 0; font: 500 11px/1 var(--font-sans); color: #666; padding: 4px 8px; border-radius: 999px; background: #f3f1ee; }
+.fx-more {
+  height: 100%; min-height: 120px; justify-content: center; align-items: center; text-align: center;
+  border: 1.5px dashed rgba(26, 26, 26, 0.2); border-radius: 12px;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.fx-more:hover, .fx-more:focus-visible { border-color: #1a1a1a; background: #faf8f5; }
+.fx-more-in { font: 400 18px/1.25 var(--font-hand); color: #555; }
+
+@media (max-width: 900px) {
+  .fx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .more-work { padding: 0 16px; margin-top: 56px; }
+  .mw-heading { font-size: 24px; }
+  .mw-head:not(:first-child) { margin-top: 64px; }
+  .ow-track { gap: 16px; }
+  .ow-item { flex-basis: 82vw; }
+  .ow-nav { display: none; }
+  .fx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  .fx-l { display: none; }
+}
+@media (hover: none) {
+  .fx-l { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ow-tilt, .ow-go, .ow-bubble, .ow-sticker, .ow-brand span, .ow-brand-mark, .ow-arrow, .ow-dots span, .fx-media, .fx-l, .fx-go { transition: none; }
+  .ow-card.is-on .ow-tilt { transform: none; }
+  .fx-tile.is-on .fx-media { transform: none; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   CASE STUDIES — THE EXHIBIT (script.js, "The exhibit")
+   The zone is tall; the stage inside it pins under the nav, and the page's scroll slides the track sideways.
+   The piece in the middle is lit; the others wait at the sides, smaller, faded and tilted (set inline by JS).
+   ══════════════════════════════════════════════════════════ */
+.cs-zone.is-exhibit {
+  --ex-tint: 120,110,100;
+  height: calc(100vh - var(--nav-h, 60px) + (var(--n, 4) - 1) * 62vh);
+}
+.cs-zone.is-exhibit .cs-stage {
+  position: sticky; top: var(--nav-h, 60px);
+  height: calc(100vh - var(--nav-h, 60px));
+  overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center;
+  /* the stage spans the page area (the window, or the window beside the side menu), past the section's padding */
+  width: 100vw;                       /* fitted to the page area beside the side menu in script.js (fitStage) */
+  container-type: inline-size;
+}
+/* fade the pieces out at the stage's left and right edges, so the wall seems to carry on */
+.cs-zone.is-exhibit .cs-stage {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+/* the room takes on the lit piece's color */
+.cs-zone.is-exhibit .cs-stage::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(70% 60% at 50% 55%, rgba(var(--ex-tint), .16), rgba(var(--ex-tint), 0) 70%);
+  transition: background .8s ease;
+}
+.cs-zone.is-exhibit .cs-side { display: none; }
+/* the "Selected work" label and the counter were removed (script.js no longer builds .ex-head) */
+.ex-head {
+  position: absolute; left: 0; right: 0; top: 22px; z-index: 3;
+  display: flex; align-items: center; gap: 16px; padding: 0 clamp(24px, 5vw, 72px);
+}
+.ex-label { font: 400 22px/1 var(--font-hand); color: #1a1a1a; margin: 0; }
+.ex-count { margin-left: auto; font: 500 13px/1 var(--font-sans); color: #999; font-variant-numeric: tabular-nums; }
+.ex-count b { color: var(--matcha-ink, #1a1a1a); font-weight: 600; }
+.ex-bar { width: 90px; height: 2px; border-radius: 2px; background: rgba(26,26,26,.12); overflow: hidden; }
+.ex-bar i { display: block; height: 100%; background: var(--matcha, #1a1a1a); transform-origin: 0 50%; transform: scaleX(.25); }
+
+.cs-zone.is-exhibit .cs-inline-grid {
+  --pw: min(820px, 66cqw, calc((100vh - var(--nav-h, 0px) - 250px) * 1.6 + 32px));
+  display: flex; align-items: center; gap: 3cqw;
+  min-height: 0; height: auto; width: max-content;
+  padding: 40px calc(50cqw - var(--pw) / 2) 0;
+  will-change: transform;
+}
+.cs-zone.is-exhibit .cs-card,
+.cs-zone.is-exhibit .cs-more-panel {
+  flex: 0 0 var(--pw); width: var(--pw);
+  position: relative; left: auto !important; top: auto !important;
+  transform-origin: 50% 55%;
+  transition: background-color .3s ease;   /* the transform follows the scroll, so it never eases */
+  will-change: transform, opacity;
+}
+/* clean white cards, the same family as the "and more" panel and the footer (no hand-drawn frames) */
+.cs-zone.is-exhibit .cs-card {
+  padding: 14px 14px 18px; display: flex; flex-direction: column;
+  background: #fff; border-radius: 22px; border: 1px solid rgba(26,26,26,.07);
+  box-shadow: 0 1px 2px rgba(0,0,0,.03), 0 28px 60px -38px rgba(0,0,0,.28);
+}
+.cs-zone.is-exhibit .cs-card:hover { background: #fff; }
+.cs-zone.is-exhibit .csc-img-panel { border-radius: 12px; overflow: hidden; }
+.cs-zone.is-exhibit .cs-card .csc-outline { display: none !important; }
+.cs-zone.is-exhibit .cs-card:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 6px; }
+.cs-zone.is-exhibit .csc-media { order: 0; }
+.cs-zone.is-exhibit .csc-img-panel { height: auto; aspect-ratio: 16 / 10; margin-top: 0; }
+.cs-zone.is-exhibit .csc-top { order: 1; padding: 16px 4px 2px; }
+.cs-zone.is-exhibit .csc-header-row { margin-bottom: 8px; }
+.cs-zone.is-exhibit .csc-title { font-size: 28px; margin-bottom: 6px; }
+.cs-zone.is-exhibit .csc-desc { font-size: 14px; max-width: 60ch; }
+.cs-zone.is-exhibit .csc-crown { display: none; }
+/* the caption fades in only on the lit piece, so the sides read as pictures on a wall */
+.cs-zone.is-exhibit .csc-top { opacity: 0; transform: translateY(8px); transition: opacity .4s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
+.cs-zone.is-exhibit .cs-card.is-on .csc-top { opacity: 1; transform: none; transition-delay: .15s; }
+/* the hand-drawn frame sketches itself in around the lit piece, left to right */
+
+/* the last panel: an invitation to the Play page */
+.cs-more-panel {
+  display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 40px;
+  aspect-ratio: 16 / 8; padding: 32px 40px; border-radius: 22px;
+  background: #fff; color: #1a1a1a; text-decoration: none;
+  border: 1.5px dashed rgba(26,26,26,.22);
+}
+.cmp-fan { position: relative; height: 100%; min-height: 220px; }
+.cmp-fan img {
+  position: absolute; left: 50%; top: 50%; width: 52%; aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: 6px; background: #fff; padding: 6px 6px 18px; box-shadow: 0 8px 20px rgba(0,0,0,.12);
+  transform: translate(-50%, -50%) rotate(var(--r)) translate(var(--x), var(--y));
+  transition: transform .6s cubic-bezier(.3,1.4,.5,1);
+}
+.cmp-fan img:nth-child(1) { --r: -12deg; --x: -46%; --y: -18%; }
+.cmp-fan img:nth-child(2) { --r: 7deg;   --x: 40%;  --y: -26%; }
+.cmp-fan img:nth-child(3) { --r: -4deg;  --x: -30%; --y: 34%; }
+.cmp-fan img:nth-child(4) { --r: 10deg;  --x: 34%;  --y: 30%; z-index: 1; }
+/* the photos spread out when the panel arrives, and a little more on hover */
+.cs-zone.is-exhibit .cs-more-panel:not(.is-on) .cmp-fan img { --x: 0%; --y: 0%; }
+.cs-more-panel:hover .cmp-fan img:nth-child(odd) { --r: -16deg; }
+.cs-more-panel:hover .cmp-fan img:nth-child(even) { --r: 13deg; }
+.cmp-text { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.cmp-kicker { font: 400 20px/1 var(--font-hand); color: #777; }
+.cmp-title { font: 600 30px/1.15 var(--font-sans); letter-spacing: -.025em; }
+.cmp-desc { font: 400 15px/1.5 var(--font-sans); color: #555; }
+.cmp-go {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 11px 18px; border-radius: 999px;
+  background: #1a1a1a; color: #fff; font: 600 14px/1 var(--font-sans);
+  transition: transform .25s cubic-bezier(.3,1.6,.5,1), background .2s;
+}
+.cs-more-panel:hover .cmp-go, .cs-more-panel:focus-visible .cmp-go { transform: translateX(4px); }
+.cs-more-panel:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 6px; }
+
+/* phones and reduced motion: the plain list, with the Play panel as the last item */
+.cs-zone.is-list .cs-more-panel { grid-column: 1 / -1; margin-top: 8px; aspect-ratio: auto; }
+@media (max-width: 768px) {
+  .cs-more-panel { grid-template-columns: 1fr; padding: 22px; gap: 18px; }
+  .cmp-fan { min-height: 170px; }
+  .cmp-fan img { width: 46%; }
+  .cmp-title { font-size: 24px; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   PLAY PAGE (play.html)
+   ══════════════════════════════════════════════════════════ */
+.page-section.play-hero, .page-section#work-more { min-height: 0; padding-bottom: 0; }
+.play-hero .section-inner { padding-top: 9vh; }
+.play-head { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.play-kicker { font: 400 24px/1 var(--font-hand); color: #777; margin: 0 0 12px; }
+.play-title { font: 600 clamp(36px, 5vw, 56px)/1.05 var(--font-sans); letter-spacing: -.035em; color: #1a1a1a; margin: 0 0 16px; }
+.play-lede { font: 400 17px/1.55 var(--font-sans); color: #555; max-width: 52ch; margin: 0 0 26px; }
+.play-lede a { color: #1a1a1a; }
+.play-jump { display: flex; flex-wrap: wrap; gap: 8px; }
+.play-jump a {
+  font: 500 13px/1 var(--font-sans); color: #1a1a1a; text-decoration: none;
+  padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(26,26,26,.14); background: rgba(255,255,255,.7);
+  transition: background-color .2s, color .2s;
+}
+.play-jump a:hover, .play-jump a:focus-visible { background: #1a1a1a; color: #fff; }
+#work-more .more-work { margin-top: 40px; }
+#playground { margin-top: 64px; }
+html { scroll-padding-top: calc(var(--nav-h, 60px) + 16px); }
+
+/* ── The Work list in the side menu (home page): just the names. The piece lit in the exhibit is in ink, with a
+   dot of its color; the exhibit's own caption carries the details, so the list doesn't open up. ── */
+.site-nav .cs-index .csi-more { display: none; }
+.site-nav .cs-index button,
+.site-nav .cs-index button.is-on,
+html.is-home .site-nav:not(.rail-scroll) .cs-index button.is-on {
+  width: 100%; padding: 6px 12px 6px 22px; background: transparent; position: relative;
+}
+.site-nav .cs-index button::before {
+  content: ""; position: absolute; left: 9px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%;
+  background: rgb(var(--acc, 26,26,26)); transform: scale(0); transition: transform .3s cubic-bezier(.3,1.6,.5,1);
+}
+.site-nav .cs-index button.is-on::before { transform: scale(1); }
+.site-nav .cs-index button.is-on .csi-t { font-size: 13.5px; font-weight: 600; letter-spacing: 0; color: #1a1a1a; }
+.site-nav .cs-index .csi-logo { display: none; }
+.site-nav .cs-index button:hover .csi-t { color: #1a1a1a; }
+
+/* the rail's Work list: just the names (the number and meta were for the old expanding list) */
+@media (min-width: 1180px) {
+  .site-nav .cs-index .csi-m, .site-nav .cs-index .csi-n { display: none; }
+}
+
+/* ── Sydney's own flowers drawing beside the hero avatar ── */
+.hero-doodle { position: absolute; pointer-events: none; animation: hero-doodle-sway 6s ease-in-out infinite; }
+.hd-flowers { width: 56px; height: auto; top: 58px; left: calc(50% + 78px); transform-origin: 50% 100%; }
+@keyframes hero-doodle-sway { 0%, 100% { rotate: -3deg; } 50% { rotate: 3deg; } }
+@media (prefers-reduced-motion: reduce) { .hero-doodle { animation: none; } }
+
+/* the exhibit's snap points (script.js): proximity snapping, so it only settles you when you stop near a piece */
+html.has-exhibit-snap { scroll-snap-type: y proximity; }
+.cs-zone.is-exhibit { position: relative; }
+.ex-snap { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; scroll-snap-align: start; scroll-margin-top: var(--nav-h, 0px); }
+
+/* ── Hero work field (2026-12-04) ──────────────────────────────────────
+   Her work covers tiled as a pattern of squares behind the hero: full colour
+   but soft-focus, panning very slowly. Under the cursor a canvas redraws the
+   same pattern as crisp little pixel squares that swell, then fade behind it
+   like a trail. Built by the "Hero work field" block at the end of script.js. */
+.work-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  /* soft fade on every edge, so the pattern melts into the page grey instead
+     of stopping hard against the rail and the next section */
+  -webkit-mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(180deg, transparent, #000 14%, #000 80%, transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(180deg, transparent, #000 14%, #000 80%, transparent);
+  mask-composite: intersect;
+}
+.work-field.is-in { opacity: 1; }
+.wf-blur {
+  position: absolute;
+  inset: -40px;                    /* room for the blur edge and the pan */
+  background-repeat: repeat;
+  filter: blur(5px) saturate(1.25);
+  opacity: .7;
+  will-change: background-position;
+}
+.wf-px { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wf-sharp {
+  position: absolute; inset: -40px;
+  background-repeat: repeat;
+  filter: saturate(1.1);
+  -webkit-mask: radial-gradient(circle var(--lr, 0px) at var(--mx, -999px) var(--my, -999px), #000 45%, transparent 100%);
+  mask: radial-gradient(circle var(--lr, 0px) at var(--mx, -999px) var(--my, -999px), #000 45%, transparent 100%);
+}
+/* a soft pool of page colour behind the avatar and name keeps them readable */
+.work-field::after {
+  content: "";
+  position: absolute;
+  left: var(--wf-cx, 50%); top: var(--wf-cy, 40%);
+  width: 760px; height: 620px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(242,242,240,.94) 30%, rgba(242,242,240,.7) 62%, rgba(242,242,240,0));
+}
+@media (max-width: 768px) {
+  .wf-blur { opacity: .7; }
+  .work-field::after { width: 520px; height: 640px; }
+}
+
+/* ── Hero lockup test (2026-12-04) ─────────────────────────────────────
+   Suna, from her own marker drawing, splits "syd ney". Replaces the anime
+   avatar, flower doodle and typing name while the test is on: remove
+   .has-lockup from .ring-center in index.html to go back. */
+.ring-center.has-lockup .ring-photo,
+.ring-center.has-lockup .hero-doodle,
+.ring-center.has-lockup .ring-name { display: none; }
+.ring-center.has-lockup { padding-top: 30px; }
+.hero-lockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 104px;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  color: #1a1a1a;
+  white-space: nowrap;
+  margin-bottom: 10px;
+}
+.hero-lockup img {
+  height: 1.7em;
+  width: auto;
+  position: relative;
+  top: -0.14em;
+  margin: 0 0.11em 0 0.02em;      /* a little air after "syd", room for the whiskers before "ney" */
+  transform-origin: 50% 80%;
+  transition: transform .5s cubic-bezier(.3,1.6,.5,1);
+}
+.hero-lockup:hover img { transform: rotate(-6deg) translateY(-4px); }
+@media (max-width: 768px) {
+  .hero-lockup { font-size: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-lockup img { transition: none; }
+}
+
+
+/* ── Ink hero: plain page, her icons inline in the tagline ── */
+html.hero-ink .ring-tagline { color: #555; max-width: 400px; }
+html.hero-ink .ink-w { white-space: nowrap; }
+/* plain hero: short, so the case studies show in the first screen */
+html.hero-ink .hero-section { min-height: 0; height: clamp(400px, 48vh, 470px); }
+html.hero-ink .ring-center { top: clamp(56px, 9vh, 96px); }
+html.hero-ink #work { min-height: 0; padding: 0; display: block; }
+html.hero-ink .site-footer { padding-top: 36px; }
+html.hero-ink body > div:has(> main) { min-height: 0 !important; }
+html.hero-ink .ring-tagline .ink-w img { display: inline-block !important; position: static !important; height: 1.15em !important; width: auto !important; max-width: none !important; vertical-align: -0.22em; margin: 0 0 0 .22em !important; transform: none !important; }
+
+/* placeholder case study cards: empty dashed cover, no hover media */
+.cs-card.is-placeholder .csc-img-panel { position: relative; outline: 1.5px dashed rgba(26,26,26,.18); outline-offset: -10px; }
+.cs-card.is-placeholder .csc-img-panel::after { content: "cover image"; position: absolute; inset: 0; display: grid; place-items: center; font: 500 13px var(--font-sans); color: #9a9a9a; letter-spacing: .02em; }
+.cs-card.is-placeholder .csc-title { color: #8a8a8a; }
+
+/* ── Gallery row (replaces the one-at-a-time exhibit look): ~4 cards in view, captions always on ── */
+.cs-zone.is-exhibit { height: calc(100vh - var(--nav-h, 60px) + var(--travel, 100vh)); }
+.cs-zone.is-exhibit .cs-inline-grid { --pw: clamp(280px, 21vw, 400px); gap: 18px; padding: 24px 5cqw 0; align-items: stretch; }
+.cs-zone.is-exhibit .cs-card, .cs-zone.is-exhibit .cs-more-panel { transform: none !important; opacity: 1 !important; }
+.cs-zone.is-exhibit .cs-card { padding: 10px 10px 14px; border-radius: 18px; }
+.cs-zone.is-exhibit .csc-img-panel { border-radius: 10px; }
+.cs-zone.is-exhibit .csc-top { opacity: 1; transform: none; padding: 12px 4px 0; }
+.cs-zone.is-exhibit .csc-header-row { margin-bottom: 6px; }
+.cs-zone.is-exhibit .csc-title { font-size: 20px; margin-bottom: 4px; }
+.cs-zone.is-exhibit .csc-desc { font-size: 13.5px; line-height: 1.45; }
+.cs-zone.is-exhibit .cs-stage { -webkit-mask-image: linear-gradient(90deg, #000 0, #000 92%, transparent 100%); mask-image: linear-gradient(90deg, #000 0, #000 92%, transparent 100%); }
+.cs-zone.is-exhibit .cs-stage::before { display: none; }
+.cs-zone.is-exhibit .cs-more-panel { grid-template-columns: 1fr; aspect-ratio: auto; gap: 14px; padding: 18px 20px 20px; border-radius: 18px; align-content: start; }
+.cs-zone.is-exhibit .cs-more-panel .cmp-fan { min-height: 0; aspect-ratio: 16 / 10; height: auto; }
+.cs-zone.is-exhibit .cs-more-panel:not(.is-on) .cmp-fan img { --x: initial; --y: initial; }
+.cs-zone.is-exhibit .cmp-fan img:nth-child(1) { --x: -46%; --y: -18%; } .cs-zone.is-exhibit .cmp-fan img:nth-child(2) { --x: 40%; --y: -26%; }
+.cs-zone.is-exhibit .cmp-fan img:nth-child(3) { --x: -30%; --y: 34%; } .cs-zone.is-exhibit .cmp-fan img:nth-child(4) { --x: 34%; --y: 30%; }
+.cs-zone.is-exhibit .cmp-title { font-size: 20px; } .cs-zone.is-exhibit .cmp-desc { font-size: 13.5px; }
+.cs-zone.is-exhibit .csc-media { margin-top: 0; }
+
+/* the row sits in the page flow (no pinned stage), drifting on its own */
+.cs-zone.is-exhibit { height: auto; }
+.cs-zone.is-exhibit .cs-stage { position: relative; top: auto; height: auto; padding: 24px 0 48px;
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 94%, transparent 100%); mask-image: linear-gradient(90deg, #000 0, #000 94%, transparent 100%); }
+.cs-zone.is-exhibit .cs-inline-grid { padding: 0 0 0 4cqw; }
+
+/* gallery cards: one tidy row of pills, no stray meta, no dead space at the bottom */
+.cs-zone.is-exhibit .csc-tags { flex-wrap: nowrap; overflow: hidden; gap: 5px; }
+.cs-zone.is-exhibit .csc-tags > span:nth-child(n+4) { display: none; }
+.cs-zone.is-exhibit .csc-tags > span { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; border: 0; margin: 0; font: 500 11px/1 var(--font-sans); letter-spacing: .01em; white-space: nowrap; }
+.cs-zone.is-exhibit .csc-tags .kind-pill { background: #1a1a1a; color: #fff; }
+.cs-zone.is-exhibit .csc-meta { display: none; }
+.cs-zone.is-exhibit .cs-inline-grid { align-items: stretch; }
+.cs-zone.is-exhibit .cs-card { height: auto; min-height: 0; }
+/* the Play panel stays no taller than the case-study cards */
+.cs-zone.is-exhibit .cs-more-panel .cmp-fan { aspect-ratio: auto; height: 104px; }
+.cs-zone.is-exhibit .cs-more-panel .cmp-fan img { width: 34%; }
+.cs-zone.is-exhibit .cs-more-panel { gap: 10px; align-content: space-between; }
+/* arrows under the case-study row */
+.cs-zone.is-exhibit { position: relative; }
+.cs-arrows { position: absolute; top: 24px; bottom: 48px; left: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 0 14px; pointer-events: none; box-sizing: border-box; }
+.cs-arrows .cs-arrow { pointer-events: auto; width: 42px; height: 42px; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+.cs-arrow { display: inline-grid; place-items: center; width: 38px; height: 38px; padding: 0; border-radius: 50%; border: 1px solid rgba(26,26,26,.14); background: #fff; color: #1a1a1a; font: 500 16px/1 var(--font-sans); cursor: pointer; transition: background .2s, color .2s, transform .2s; }
+.cs-arrow:hover { background: #1a1a1a; color: #fff; }
+.cs-arrow:active { transform: scale(.94); }
+.cs-arrow:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 2px; }
+
+/* Play: Other work cards share the case-study card look */
+.ow-card { background: #fff; border: 1px solid rgba(26,26,26,.07); border-radius: 18px; padding: 10px 10px 16px; box-shadow: 0 1px 2px rgba(0,0,0,.03), 0 28px 60px -38px rgba(0,0,0,.28); height: 100%; box-sizing: border-box; }
+.ow-card .ow-tilt { border-radius: 10px; }
+.ow-card .ow-body { padding: 0 6px; }
+/* Play: Other work drifts like the home page's case-study row */
+.ow-drift .ow-rail { position: relative; }
+.ow-drift .ow-clip { overflow: hidden; padding-bottom: 36px; margin-bottom: -36px;
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 94%, transparent 100%); mask-image: linear-gradient(90deg, #000 0, #000 94%, transparent 100%); }
+.ow-drift .ow-track { overflow: visible; scroll-snap-type: none; width: max-content; padding: 8px 0 18px; will-change: transform; }
+.ow-drift .ow-side { top: 8px; bottom: 18px; left: 0; right: 0; width: auto; }
+/* the jump chips at the top of Play, smaller */
+.play-jump { gap: 6px; }
+.play-jump a { font-size: 12px; padding: 6px 11px; }
+.ow-drift .ow-dots[hidden], .ow-drift .ow-nav[hidden] { display: none !important; }
+/* Play is one gallery now: it sits closer under the intro */
+#play + #playground { margin-top: 0; padding-top: 24px; }
+#play + #playground .arch { padding-top: 24px; }
+/* brand covers (freeweek, DewPath) inside the home cards: the mark keeps its own small size */
+.csc-img-panel .ow-brand { z-index: 1; }
+.csc-img-panel .ow-brand img.ow-brand-mark { position: static; width: 40px; height: 40px; object-fit: contain; inset: auto; transform: none; }
+.csc-img-panel .ow-brand span { font-size: 34px; }
+/* Play gallery: a black pill with the piece's title follows the cursor (script.js .cursor-view) */
+.cursor-view { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+.cursor-view .cv-m { color: rgba(255,255,255,.62); }
+/* breathing room between Pause videos and the first row */
+#playground .arch-head { margin-bottom: 18px; }
+/* one of her icons beside the handwritten kicker on Play */
+.kick-ink { display: inline-block; height: 1.15em; width: auto; margin-left: .3em; vertical-align: -.22em; transform: rotate(-6deg); }
