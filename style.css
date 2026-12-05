@@ -7176,3 +7176,39 @@ html.past-hero #sticker-peeker { opacity: 0; visibility: hidden; pointer-events:
   .cs-zone .csc-crown { display: none; }          /* its award moves into the card's text (.csc-award-line) */
   .csc-award-line { display: inline-flex; }
 }
+
+
+/* ── Skip link: hidden until a keyboard user tabs to it ── */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 10000;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #1a1a1a;
+  color: #fff;
+  font: 600 14px/1 'Manrope', system-ui, sans-serif;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform 0.15s ease-out;
+}
+.skip-link:focus { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .skip-link { transition: none; } }
+
+/* ── Playground: pause/play control for the looping recordings ── */
+.arch-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.pg-motion-toggle {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 999px;
+  background: #fff;
+  color: #444;
+  font: 500 13px/1 'Manrope', system-ui, sans-serif;
+  cursor: pointer;
+  transition: border-color 0.15s ease-out, color 0.15s ease-out;
+}
+.pg-motion-toggle:hover { border-color: rgba(0, 0, 0, 0.3); color: #1a1a1a; }
+.pg-motion-toggle[aria-pressed="true"] { color: #1a1a1a; }
+.pg-motion-toggle[hidden] { display: none; }

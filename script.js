@@ -2062,16 +2062,50 @@ function mobToggle(bodyId, chevId) {
   if (chev) chev.classList.toggle('open');
 }
 
+// The drawer is `inert` while closed, so its links stay out of the tab order
+// and away from screen readers until the menu is opened.
+function mobDrawerEls() {
+  return {
+    drawer: document.getElementById('mob-drawer'),
+    backdrop: document.getElementById('mob-drawer-backdrop'),
+    toggle: document.querySelector('.mob-hamburger'),
+  };
+}
 function mobDrawerOpen() {
-  document.getElementById('mob-drawer')?.classList.add('open');
-  document.getElementById('mob-drawer-backdrop')?.classList.add('open');
+  const { drawer, backdrop, toggle } = mobDrawerEls();
+  if (!drawer) return;
+  drawer.classList.add('open');
+  backdrop?.classList.add('open');
+  drawer.inert = false;
+  drawer.removeAttribute('aria-hidden');
+  toggle?.setAttribute('aria-expanded', 'true');
   document.body.style.overflow = 'hidden';
+  drawer.querySelector('.mob-drawer-close')?.focus();
 }
 function mobDrawerClose() {
-  document.getElementById('mob-drawer')?.classList.remove('open');
-  document.getElementById('mob-drawer-backdrop')?.classList.remove('open');
+  const { drawer, backdrop, toggle } = mobDrawerEls();
+  if (!drawer) return;
+  const hadFocus = drawer.contains(document.activeElement);
+  drawer.classList.remove('open');
+  backdrop?.classList.remove('open');
+  drawer.inert = true;
+  drawer.setAttribute('aria-hidden', 'true');
+  toggle?.setAttribute('aria-expanded', 'false');
   document.body.style.overflow = '';
+  if (hadFocus) toggle?.focus();
 }
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.getElementById('mob-drawer')?.classList.contains('open')) mobDrawerClose();
+});
+
+// Home page music player: keep the play button's name in step with its icon.
+(function () {
+  const btn = document.getElementById('cdp-play-btn');
+  if (!btn) return;
+  const sync = () => btn.setAttribute('aria-label', btn.querySelector('.cdp-icon-pause') ? 'Pause music' : 'Play music');
+  sync();
+  new MutationObserver(sync).observe(btn, { childList: true, characterData: true, subtree: true });
+})();
 
 (function initMobGallery() {
   const el = document.getElementById('mob-gallery');
@@ -2801,11 +2835,35 @@ function applyMusicState(saved) {
     tiles.forEach((t) => dropIO.observe(t.el));
   }
 
-  // Recordings play while they're on screen.
+  // Recordings play while they're on screen, unless the visitor paused them
+  // (WCAG 2.2.2: looping motion needs a way to stop it). Reduced motion starts paused.
   const vids = tiles.map((t) => t.el.querySelector('video')).filter(Boolean);
-  if (!reduceMotion && 'IntersectionObserver' in window) {
+  const onScreen = new Set();
+  let paused = reduceMotion;
+  const toggle = root.querySelector('.pg-motion-toggle');
+  const syncToggle = () => {
+    if (!toggle) return;
+    toggle.setAttribute('aria-pressed', String(paused));
+    toggle.textContent = paused ? 'Play videos' : 'Pause videos';
+  };
+  if (toggle && vids.length) {
+    toggle.hidden = false;
+    syncToggle();
+    toggle.addEventListener('click', () => {
+      paused = !paused;
+      syncToggle();
+      vids.forEach((v) => {
+        if (paused) v.pause();
+        else if (onScreen.has(v)) { v.preload = 'auto'; v.play().catch(() => {}); }
+      });
+    });
+  }
+  if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) { e.target.preload = 'auto'; e.target.play().catch(() => {}); } else e.target.pause();
+      if (e.isIntersecting) {
+        onScreen.add(e.target);
+        if (!paused) { e.target.preload = 'auto'; e.target.play().catch(() => {}); }
+      } else { onScreen.delete(e.target); e.target.pause(); }
     }), { threshold: 0.25 });
     vids.forEach((v) => io.observe(v));
   }
@@ -2842,7 +2900,7 @@ function nextSlide(id) { _slideStep(id, 1); }
   const textEls = document.querySelectorAll('.rn-text');
   if (!textEls.length) return;
 
-  const PHRASES = ['sydney nguyen', 'product designer', 'ux/ui', 'mdes @ sjsu', 'creative thinker', 'matcha lover'];
+  const PHRASES = ['sydney nguyen', 'product designer', 'design engineer', 'mdes @ sjsu', 'creative thinker', 'matcha lover'];
   const TYPE_MS = 60;    // per character while typing
   const DELETE_MS = 35;  // per character while deleting (reads faster)
   const HOLD_MS = 2000;  // pause on a completed phrase

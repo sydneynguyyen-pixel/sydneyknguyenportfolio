@@ -114,9 +114,9 @@
     + '  <div class="cdp-time-row"><span id="cdp-time-cur">0:00</span><div class="cdp-progress-wrap" id="cdp-progress-wrap"><div class="cdp-progress-fill" id="cdp-progress-fill"></div></div><span id="cdp-time-total">–:––</span></div>'
     + '  <div class="cdp-bottom">'
     + '    <div class="cdp-controls">'
-    + '      <button class="cdp-ctrl-btn" id="cdp-prev"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>'
-    + '      <button class="cdp-ctrl-btn cdp-play-btn" id="cdp-play-btn">' + PLAY_SVG + '</button>'
-    + '      <button class="cdp-ctrl-btn" id="cdp-next"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18 14.5 12 6 6v12zM16 6h2v12h-2z"/></svg></button>'
+    + '      <button class="cdp-ctrl-btn" id="cdp-prev" aria-label="Previous track"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>'
+    + '      <button class="cdp-ctrl-btn cdp-play-btn" id="cdp-play-btn" aria-label="Play music">' + PLAY_SVG + '</button>'
+    + '      <button class="cdp-ctrl-btn" id="cdp-next" aria-label="Next track"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18 14.5 12 6 6v12zM16 6h2v12h-2z"/></svg></button>'
     + '    </div>'
     + '    <input type="range" class="cdp-vol-slider" id="cdp-vol" min="0" max="1" step="0.01" value="1" />'
     + '  </div>'
@@ -138,6 +138,12 @@
     var el = function (id) { return document.getElementById(id); };
     var disc = el('cdp-disc'), wave = el('cdp-waveform'),
         playBtn = el('cdp-play-btn'), player = el('cdplayer'), peeker = el('music-peeker');
+    // Keep the play button's name in step with its icon (play ↔ pause).
+    if (playBtn) {
+      var syncPlayName = function () { playBtn.setAttribute('aria-label', playBtn.querySelector('.cdp-icon-pause') ? 'Pause music' : 'Play music'); };
+      syncPlayName();
+      new MutationObserver(syncPlayName).observe(playBtn, { childList: true });
+    }
 
     var current = 0;
     var lastSave = 0;
