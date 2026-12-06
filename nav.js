@@ -604,7 +604,7 @@ html:root { --font-hand: \'Sydney Hand\', \'Mynerve\', \'Manrope\', system-ui, s
       var setOpen = function (open) {
         document.documentElement.classList.toggle('pm-open', open); drawer.inert = !open; burger.setAttribute('aria-expanded', String(open));
         document.body.style.overflow = open ? 'hidden' : '';
-        if (open) drawer.querySelector('.pm-close').focus(); else burger.focus();
+        if (open) drawer.querySelector('.pm-close').focus({ preventScroll: true }); else burger.focus({ preventScroll: true });
       };
       burger.addEventListener('click', function () { setOpen(true); });
       drawer.querySelector('.pm-close').addEventListener('click', function () { setOpen(false); });
