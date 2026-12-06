@@ -12,7 +12,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // the same script runs twice on the page: the keychain ring, and (loaded as cs-lab-3d.js?archive) the archive,
 // where the smaller projects float on their own with the same pick-up
 const FLOAT = new URL(import.meta.url).searchParams.has('archive');
-const ARCHIVE = ['iterait', 'soundbite', 'room2talk'];
+const ARCHIVE = ['iterait', 'soundbite', 'room2talk', 'glyphsong'];
 const root = document.querySelector(FLOAT ? '[data-lab3d="archive"]' : '[data-lab3d="ring"]');
 const canvas = root.querySelector('canvas.main');
 const canvas2 = root.querySelector('canvas.lift');
@@ -31,7 +31,9 @@ scene.background = new THREE.Color(0xf2f2f0);
 // itself: a dark backdrop, and the pen ink (chain, carabiner) turns light like the other doodles
 const INK_INV = { value: 0 };
 const isDark = () => document.documentElement.classList.contains('dark');
-function applyTheme() { const d = isDark(); scene.background.set(d ? 0x0e0e0f : 0xf2f2f0); INK_INV.value = d ? 1 : 0; }
+function applyTheme() { const d = isDark(); INK_INV.value = d ? 1 : 0;
+  // light: the page's own background, so the scene has no visible box around it
+  const bg = getComputedStyle(document.body).backgroundColor; scene.background.set(d ? 0x0e0e0f : (/^rgb\(/.test(bg) ? bg : 0xf2f2f0)); }
 applyTheme();
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.55;
@@ -375,7 +377,7 @@ async function buildCharms() {
     const leaf = new THREE.Mesh(leafGeo, new THREE.MeshPhysicalMaterial({ color: 0x6fcf63, roughness: .35, clearcoat: .7, sheen: .3, sheenColor: new THREE.Color(0xd9ffb0) })); g.add(leaf);
     const va = at(42.8, 21.2, front + .05), vb = at(51.6, 12.4, front + .05), vein = new THREE.Mesh(new THREE.CapsuleGeometry(.66 * s, va.distanceTo(vb), 3, 8), new THREE.MeshPhysicalMaterial({ color: 0x1f7a42, roughness: .5 }));
     vein.position.copy(va).add(vb).multiplyScalar(.5); vein.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), vb.clone().sub(va).normalize()); g.add(vein);
-    out.push({ href: null, name: 'trellis', tags: ['Web app', 'Education', 'AI agent'], role: 'Web app with an AI agent', meta: 'In progress', soon: true,
+    out.push({ href: null, name: 'trellis', tags: ['Web app', 'Education', 'AI agent'], role: 'Web app with an AI agent', meta: 'In progress', award: 'Fig Makeathon finalist', soon: true,
       line: 'Keeps community college students on track to transfer. Its agent, Sprout, reads their records, watches the plan, and steps in when something goes wrong, like a full class. The student makes every decision.',
       links: [['Try it live ↗', 'https://trellisapp.vercel.app/'], ['Deck ↗', 'https://www.figma.com/deck/tQnihHKepPII3PZmYmyXP6']],
       len: 2.25, rest: -9, z: 0.62, g: finish(g, body, hy), media: [['home', 'trellis/home.mp4', 'trellis/home.jpg'], ['career plan', 'trellis/career.mp4', 'trellis/career.jpg'], ['ask Sprout', 'trellis/chat.mp4', 'trellis/chat.jpg'], ['degree', 'trellis/degree.mp4', 'trellis/degree.jpg'], ['agent activity', 'trellis/activity.mp4', 'trellis/activity.jpg']] }); }
@@ -400,6 +402,32 @@ async function buildCharms() {
       len: 0.5, rest: -60, z: 0.3, g: finish(g, body, (60 - HY) * s), bg: 'linear-gradient(135deg, #d9f0c8 0%, #8fcf8a 50%, #e6f4d6 100%)',
       media: [['today', 'dewpath/clip-today.mp4', 'dewpath/clip-today.jpg'], ['swipe', 'dewpath/clip-swipe.mp4', 'dewpath/clip-swipe.jpg'], ['practice', 'dewpath/clip-practice.mp4', 'dewpath/clip-practice.jpg']],
       extras: { l: ['dewpath/x-path.webp', 'dewpath/x-rings.webp'], r: ['dewpath/x-discover.webp', 'dewpath/x-plan.webp'] } }); }
+
+  // Glyphsong — a little black record: glossy grooves, its glyph icon as the label, hung through a hole at the rim
+  { const R = .64, hy = R - .1, W = 2 * R, pw = W * P;
+    const gsIcon = await loadImg(CS + 'glyphsong/icon.svg').catch(() => null);
+    const tex = canvasTex(pw, pw, (c, w) => {
+      const m = w / 2; c.fillStyle = '#0b0b0a'; c.fillRect(0, 0, w, w);
+      // grooves: fine rings with a soft sheen band, so it reads as vinyl under the light
+      for (let r = w * .25; r < w * .49; r += 3) { c.strokeStyle = `rgba(239,233,220,${.035 + .03 * Math.sin(r * .09)})`; c.lineWidth = 1; c.beginPath(); c.arc(m, m, r, 0, 6.3); c.stroke(); }
+      // label: the app icon, cropped round, with a cream rim
+      const lr = w * .24; c.save(); c.beginPath(); c.arc(m, m, lr, 0, 6.3); c.clip();
+      c.fillStyle = '#0b0b0a'; c.fillRect(m - lr, m - lr, 2 * lr, 2 * lr); if (gsIcon) c.drawImage(gsIcon, m - lr * 1.08, m - lr * 1.08, lr * 2.16, lr * 2.16); c.restore();
+      c.strokeStyle = '#efe9dc'; c.lineWidth = 4; c.beginPath(); c.arc(m, m, lr, 0, 6.3); c.stroke();
+      c.fillStyle = '#efe9dc'; c.beginPath(); c.arc(m, m, 7, 0, 6.3); c.fill();
+      holeRing(c, w, w, (R - hy) * P);
+    });
+    const bump = canvasTex(pw, pw, (c, w) => { const m = w / 2; c.fillStyle = '#808080'; c.fillRect(0, 0, w, w); c.lineWidth = 1.5;
+      for (let r = w * .25; r < w * .49; r += 3) { c.strokeStyle = r % 6 < 3 ? '#909090' : '#707070'; c.beginPath(); c.arc(m, m, r, 0, 6.3); c.stroke(); } });
+    // the glyphs glow a little, like the site
+    const face = new THREE.MeshPhysicalMaterial({ map: fitTex(tex, W, W), emissiveMap: fitTex(tex.clone(), W, W), emissive: 0xffffff, emissiveIntensity: .45, bumpMap: fitTex(bump, W, W), bumpScale: .004, roughness: .22, clearcoat: 1, clearcoatRoughness: .05 });
+    const side = new THREE.MeshPhysicalMaterial({ color: 0x111110, roughness: .3, clearcoat: 1 });
+    const body = new THREE.Mesh(bodyGeo(withHole(circleShape(R), hy), .03, .008), [face, side]); body.position.y = -hy;
+    const g = new THREE.Group(); g.add(body);
+    out.push({ href: null, name: 'glyphsong', tags: ['Web app', 'Music visualizer', 'Solo build'], role: 'Solo designer + developer', meta: 'Solo · side project',
+      line: 'Drop in a song and it draws itself as a glowing figure made of text characters, moving with the music. Pick a style (glow, outline, halftone, stipple, dot-to-dot) and follow the synced lyrics.',
+      links: [['Try it live ↗', 'https://glyphsong.vercel.app']], bg: '#0b0b0a',
+      len: 1.0, rest: 62, z: 0.1, g: finish(g, body, hy), media: [['drop a song', 'glyphsong/clip-bloom.mp4', 'glyphsong/clip-bloom.jpg'], ['styles', 'glyphsong/clip-styles.mp4', 'glyphsong/clip-styles.jpg']] }); }
 
   out.sort((a, b) => a.rest - b.rest);
   return out;
@@ -495,7 +523,7 @@ function ringInk() {
 const items = [];
 let carab = null;
 // the archive floats its charms in a loose row instead of hanging them
-const floatX = (w) => (w < 700 ? 1.02 : 2.0), FLOAT_Y = 1.1, FLOAT_S = 1.45;
+const floatX = (w) => (w < 700 ? 1.2 : 2.0), FLOAT_Y = 1.1, floatS = (w) => (w < 700 ? .85 : 1.45); // phones: smaller, all four in one row
 
 async function init() {
   const charms = await buildCharms();
@@ -515,7 +543,7 @@ async function init() {
     const sw = new THREE.Group();
     if (FLOAT) {
       // no chain: the charm's centre sits on the swing point, and it drifts there
-      it.len = it.cy; it.z = 0; sw.position.set((i - (mine.length - 1) / 2) * floatX(root.clientWidth), FLOAT_Y, 0); sw.scale.setScalar(FLOAT_S);
+      it.len = it.cy; it.z = 0; sw.position.set((i - (mine.length - 1) / 2) * floatX(root.clientWidth), FLOAT_Y, 0); sw.scale.setScalar(floatS(root.clientWidth));
       Object.assign(it, { baseY: FLOAT_Y, phase: i * 2.1, hv: 0 });
     } else {
       sw.position.set((i - (mine.length - 1) / 2) * CHAIN_DX, PIVOT.y, it.z);
@@ -674,8 +702,8 @@ function fitWindow() {
   const useStill = !still.hidden, vw = useStill ? still.naturalWidth : video.videoWidth, vh = useStill ? still.naturalHeight : video.videoHeight;
   if (!vw || !held) return;
   const raw = vw / vh, phone = raw < 1, narrow = root.clientWidth < 700;
-  const ar = phone ? 16 / 10 : raw;
-  winBody.classList.toggle('is-phone', phone); winBody.style.setProperty('--bg', held.bg || '#e9eef3');
+  const ar = 16 / 10; // every window the same shape; landscape clips fill it (object-fit: cover), phone clips sit in a frame
+  root.classList.toggle('is-narrow', narrow); winBody.classList.toggle('is-phone', phone); winBody.style.setProperty('--bg', held.bg || '#e9eef3');
   // some clips were recorded with a sliver of desktop around the app: zoom the video inside the screen to crop it
   video.style.transform = held.crop && !useStill ? `scale(${held.crop})` : ''; video.style.transformOrigin = '50% 40%'; // clipped by .w-screen
   const area = narrow ? root.clientWidth - 32 : root.clientWidth * .54, maxBody = narrow ? 300 : root.clientHeight - 150;
@@ -688,7 +716,16 @@ function fitWindow() {
   if (narrow) { if (iNav.parentNode !== root) root.appendChild(iNav); requestAnimationFrame(() => { iNav.style.top = `${Math.round(win.offsetTop + win.offsetHeight + 14)}px`; }); }
   else if (iNav.parentNode !== info) { info.appendChild(iNav); iNav.style.top = ''; }
   // (after the arrows have left the text panel, so its height is just the text)
-  win.style.top = narrow ? `${Math.round(info.offsetTop + info.offsetHeight + 14)}px` : '';
+  // phones: the window and arrows sit in the same place for every project, centred under the top bar with room
+  // for the tallest text block above them; the text sits right on top of the window and grows upward
+  info.style.marginTop = ''; info.style.top = '';
+  if (narrow) {
+    const RES = 196, r = root.getBoundingClientRect(), visTop = Math.max(r.top, 52) - r.top, visBot = innerHeight - r.top;
+    const total = RES + 14 + win.offsetHeight + 14 + 40;
+    let winTop = Math.round(visTop + Math.max(8, (visBot - visTop - total) / 2) + RES + 14);
+    winTop = Math.max(winTop, Math.round(visTop + 8 + info.offsetHeight + 14)); // never tuck tall text under the bar
+    win.style.top = `${winTop}px`; win.style.bottom = 'auto'; info.style.top = `${winTop - 14 - info.offsetHeight}px`;
+  } else { win.style.top = ''; win.style.bottom = ''; }
 }
 video.addEventListener('loadedmetadata', fitWindow); still.addEventListener('load', fitWindow);
 new ResizeObserver(fitWindow).observe(root);
@@ -702,7 +739,7 @@ function pick(it) {
   const links = info.querySelector('.i-links'); links.innerHTML = '';
   (it.links || []).forEach(([label, url]) => { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = label; links.appendChild(a); });
   const stills = it.media.length && it.media.every(([, src]) => /\.(webp|jpe?g|png)$/i.test(src));
-  winTitle.innerHTML = `${it.name} <em>· ${it.media.length} ${stills ? 'screens' : 'clips'}</em>`;
+  winTitle.innerHTML = `${it.name} <em>· ${it.media.length} ${stills ? "screen" : "clip"}${it.media.length === 1 ? "" : "s"}</em>`;
   // the strip under the player holds info tags (platform, industry, when), not clip buttons: clips play on their own, one after another
   tabs.innerHTML = (it.tags || []).map((t) => `<span>${t}</span>`).join('');
   const ex = win.querySelector('.w-extras'); ex.innerHTML = '';
@@ -726,7 +763,7 @@ function drop() {
 addEventListener('scroll', drop, { passive: true });
 // a tap anywhere off the project puts the charm back. The canvas alone isn't enough: on phones the hidden name block sits over it,
 // and the space under the window is outside it
-document.addEventListener('pointerdown', (e) => { if (held && !e.target.closest('.info3d, .win3d')) drop(); });
+document.addEventListener('pointerdown', (e) => { if (held && !e.target.closest('.info3d, .win3d, .i-nav')) drop(); });
 // prev / next: step through the projects without putting the charm back first (buttons, and the arrow keys)
 const iNav = document.createElement('div'); iNav.className = 'i-nav';
 iNav.innerHTML = '<button type="button" class="i-prev" aria-label="Previous project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button><span class="i-count" aria-live="polite"></span><button type="button" class="i-next" aria-label="Next project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>';
@@ -741,6 +778,12 @@ function step(d) {
 }
 iNav.querySelector('.i-prev').addEventListener('click', () => step(-1));
 iNav.querySelector('.i-next').addEventListener('click', () => step(1));
+// swipe sideways on the open project (its window or text) for the next or previous one; the arrows stay for mouse and keyboard
+{ let sx = null, sy = 0;
+  const zone = (t) => held && t.closest && t.closest('.win3d, .info3d, .i-nav') && !t.closest('a, button');
+  root.addEventListener('touchstart', (e) => { if (e.touches.length === 1 && zone(e.target)) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } else sx = null; }, { passive: true });
+  root.addEventListener('touchend', (e) => { if (sx === null || !held) return; const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) step(dx < 0 ? 1 : -1); }, { passive: true }); }
 addEventListener('keydown', (e) => {
   if (e.key === 'Escape') drop();
   else if (held && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); }
@@ -838,7 +881,7 @@ function resize() {
   camera.position.z = w < 640 ? 14 : w < 900 ? 12 : 10.5;
   // the archive row can be shorter than the lab's 520px: move in so the charms keep their size (never past the hold depth)
   if (FLOAT) camera.position.z = Math.max(HOLD_Z + 2, camera.position.z * h / 520);
-  if (FLOAT) items.forEach((it, i) => { it.sw.position.x = (i - (items.length - 1) / 2) * floatX(w); });
+  if (FLOAT) items.forEach((it, i) => { it.sw.position.x = (i - (items.length - 1) / 2) * floatX(w); if (it !== held) it.sw.scale.setScalar(floatS(w)); });
   wake();
 }
 new ResizeObserver(resize).observe(root);

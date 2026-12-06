@@ -38,9 +38,10 @@
   .info3d .i-role { margin: 0 0 16px; font-size: 15px; color: #555; }
   .info3d .i-line { margin: 0 0 22px; font-size: 16px; line-height: 1.55; color: #1a1a1a; }
   /* award: a note in her hand, circled in pen */
-  .info3d .i-award { position: relative; display: inline-block; margin: 2px 0 12px 4px; padding: 4px 12px 5px; font: 400 21px/1 var(--hand); color: #1a1a1a; transform: rotate(-2deg); }
+  .info3d .i-award { position: relative; display: inline-block; margin: 2px 0 12px 4px; padding: 4px 9px 5px; font: 400 18px/1 var(--hand); color: #1a1a1a; transform: rotate(-2deg); }
+  @media (max-width: 700px) { .info3d .i-award { font-size: 16px; padding: 3px 8px 4px; margin: 0 0 8px 2px; } }
   .info3d .i-award[hidden] { display: none; }
-  .info3d .i-award::after { content: ''; position: absolute; inset: -3px -8px -4px -6px; pointer-events: none;
+  .info3d .i-award::after { content: ''; position: absolute; inset: -2px -5px -3px -4px; pointer-events: none;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M30 8 C 80 -2 170 2 190 22 C 204 40 160 56 100 55 C 40 54 4 46 6 30 C 8 14 50 6 120 9' fill='none' stroke='%231a1a1a' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
   .info3d .i-hint { margin: 14px 0 0; font-size: 12.5px; color: #9a9a9a; }
   @media (max-width: 700px) {
@@ -70,6 +71,8 @@
   .win3d .w-stk { display: flex; align-items: center; justify-content: space-around; padding: 6% 5%; border-radius: 16px; background: rgba(255,255,255,.55); box-shadow: 0 8px 16px rgba(20,20,60,.12); }
   .win3d .w-stk img { width: 24%; filter: none; }
   @media (max-width: 700px) { .win3d .w-col { gap: 3%; } .win3d .w-stk { border-radius: 10px; } }
+  /* phones: three tags at most, on one line, so every window is the same height */
+  .lab3d.is-narrow .win3d .w-tabs { flex-wrap: nowrap; overflow: hidden; } .lab3d.is-narrow .win3d .w-tabs span { flex: none; } .lab3d.is-narrow .win3d .w-tabs span:nth-child(n+4) { display: none; }
   /* projects without a case study yet: a pen note saying so, and whatever public links exist */
   .info3d .i-soon { display: inline-block; margin: -6px 0 18px; padding: 0 4px; font: 400 19px/1.2 var(--hand); color: #1a1a1a; background: linear-gradient(transparent 58%, #fff2a8 58%, #fff2a8 92%, transparent 92%); }
   .info3d .i-soon[hidden] { display: none; }
@@ -101,6 +104,14 @@ html.dark .lab3d.is-held canvas.main { filter: invert(1) hue-rotate(180deg) blur
 /* Archive page: the old-projects row only as tall as its charms, not a full screen */
 #old-projects.page-section { min-height: 0; padding-top: 8px; padding-bottom: 0; }
 #old-projects .lab3d[data-lab3d="archive"] { height: 400px; margin-top: 0; }
+@media (max-width: 700px) {
+  #old-projects .lab3d[data-lab3d="archive"] { height: 230px; transition: none; }
+  /* open project: fills the screen under the top bar like the home keychain, the page behind it blurred */
+  #old-projects .lab3d[data-lab3d="archive"].is-held { position: fixed; inset: var(--nav-h, 52px) 0 0 0; height: auto; max-width: none; margin: 0; z-index: 1500;
+    background: rgba(242,242,240,.72); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+  #old-projects .section-inner:has(> .lab3d.is-held)::before { content: ''; display: block; height: 230px; } /* keeps the page from jumping */
+  html:has(#old-projects .lab3d.is-held) { overflow: hidden; }
+}
 #old-projects + #playground { margin-top: 0; padding-top: 16px; }
 /* the shorter archive row: a smaller slot for the picked-up charm so it fits inside the canvas */
 #old-projects .info3d .i-charm { width: 96px; height: 96px; margin-bottom: 2px; }

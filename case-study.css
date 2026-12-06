@@ -2045,7 +2045,7 @@
     .toc a.active{ background:#f1f1f1; color:var(--ink); border:0; font-weight:600; }
     section[id]{ scroll-margin-top:124px; }
   }
-  @media (max-width:768px){ .toc{ top:58px; padding:8px 16px; } }
+  @media (max-width:768px){ .toc{ top:var(--nav-h,52px); padding:8px 16px; } }
 
   /* methods: plain gray pills, no panel behind them */
   #context .chips{ margin:72px 0 0; padding:0; background:none; }
@@ -2723,3 +2723,26 @@
 .who2 .who-l b{ display:block; font-weight:600; }
 @media (max-width:760px){ .who2{ grid-template-columns:1fr; } }
 .pull-q + .blk, .tp-nav + .blk, .chg + .blk, .nnl-lim + .blk, .who2 + .blk{ margin-top:72px; }
+
+/* Shoal: screen recordings of the SwiftUI app: steps on the left, the phone on the right */
+.hl.hl-pv{ grid-template-columns:minmax(0,1fr) auto; gap:56px; padding:72px 64px 48px; }
+.hl-pv .dp-phone{ position:relative; height:min(620px, 76vh); aspect-ratio:435/899.5; justify-self:center; margin-right:24px; }
+.hl-pv .dp-phone .hk-scr{ background:#fff; }
+.hl-pv .dp-phone video{ border:0; border-radius:0; box-shadow:none; }
+.pv-steps{ list-style:none; margin:0; padding:0; display:grid; gap:18px; max-width:380px; }
+.pv-steps li{ display:grid; grid-template-columns:32px 1fr; column-gap:14px; align-items:start; color:#9a9a9a; cursor:pointer; transition:color .3s; }
+.pv-steps b{ grid-row:span 2; display:grid; place-items:center; width:32px; height:32px; border-radius:50%; border:2px solid #d6d6d6; font-size:14px; font-weight:600; transition:background .3s, border-color .3s, color .3s; }
+.pv-steps strong{ font-size:18px; font-weight:600; line-height:1.3; }
+.pv-steps span{ margin-top:2px; font-size:14.5px; line-height:1.45; }
+.pv-steps li.on{ color:#1a1a1a; }
+.pv-steps li.on b{ border-color:#2c5fb4; background:#2c5fb4; color:#fff; }
+.pv-steps li.past b{ border-color:#2c5fb4; color:#2c5fb4; }
+/* dark mode: keep app showcases light, like the screenshot cards beside them */
+html.dark :is(.hl-pv, #mf){ filter:invert(1) hue-rotate(180deg); }
+html.dark :is(.hl-pv, #mf) :is(img, video, picture){ filter:none !important; }
+@media (max-width:900px){ .hl.hl-pv{ grid-template-columns:1fr; gap:28px; padding:56px 20px 28px; } .hl-pv .dp-phone{ margin:0; order:-1; } .pv-steps{ max-width:none; } }
+@media (max-width:760px){ .hl-pv .vcap{ position:absolute; } .hl-pv .dp-phone{ height:auto; width:min(72vw, 290px); } .pv-steps strong{ font-size:16px; } }
+.mf-stage img{ display:block; width:300px; max-width:100%; height:auto; aspect-ratio:547/1012; border-radius:8px; transition:opacity .3s; }
+.mf-stage img.out{ opacity:0; }
+@media (max-width:760px){ .mf-stage img{ width:260px; } }
+@media (prefers-reduced-motion: reduce){ .mf-stage img{ transition:none; } }

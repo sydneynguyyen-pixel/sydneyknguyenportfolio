@@ -15,11 +15,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Mynerve&family=Fraunces:ital,opsz,wght@0,9..144,300..400;1,9..144,300..400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
-<script src="nav.js?v=85"></script>
+<script src="nav.js?v=94"></script>
 <script src="music-player.js"></script>
 <script src="hand-frame.js"></script>
 <script src="doodles.js"></script>
-<link rel="stylesheet" href="case-study.css?v=2" />
+<link rel="stylesheet" href="case-study.css?v=5" />
 
 <!-- ══════════════════════════════════════════════════════════
      SHOAL (layout reused from the VOQA page) — floating windows over a soft green scene.
@@ -146,7 +146,7 @@
     <figure class="hero-kit" data-cs-cover>
       <img class="hk-bg" src="assets/case studies/shoal/stills/kit-hero.jpg" width="2800" height="1280" alt="The Shoal kit set up on a kitchen counter: four glass jars labelled You, Mom, Bill and Sam on ceramic bases, with stones glowing blue and yellow inside, and the charging puck in front holding a spare stone.">
       <div class="hk-phone">
-        <div class="hk-scr"><video id="hkVid" src="assets/case studies/shoal/v2/phone-home.mp4" poster="assets/case studies/shoal/v2/phone-home.jpg" muted loop playsinline preload="metadata" aria-label="A screen recording of the Shoal app, starting on the home screen."></video></div>
+        <div class="hk-scr"><video id="hkVid" src="assets/case%20studies/shoal/swift/home.mp4" poster="assets/case%20studies/shoal/swift/home.jpg" muted loop playsinline preload="metadata" aria-label="A screen recording of the Shoal app, starting on the home screen."></video></div>
         <img class="hk-frame" src="assets/case studies/shoal/motion/proto/assets/phone-frame.png" alt="">
       </div>
     </figure>
@@ -237,10 +237,10 @@
     <div class="demo" data-reveal>
       <div class="blk demo-copy">
         <h3 class="t">A jar for each person, a stone for each task.</h3>
-        <p class="d">Shoal is an app for sharing care tasks, with an optional set of jars and light-up stones for the kitchen counter. Each stone is a task and each jar is a person. The kit needs the app to work, but the app works without the kit. We added the kit so a family can see who has what at a glance, without opening a phone or reading through a long list of tasks. To take on a task, you put its stone in your jar. To pass a task on, you ask someone, and it only moves if they say yes. Shoal helps a family organize care. It does not give medical advice.</p>
+        <p class="d">Shoal is an app for sharing care tasks, with an optional kit of jars and light-up stones for the kitchen counter. Each jar is a person and each stone is a task, so the family can see who has what at a glance. The app also works without the kit. It helps a family organize care, not give medical advice.</p>
       </div>
       <figure class="demo-phone canvas">
-        <div class="dp-phone"><div class="hk-scr"><video src="assets/case studies/shoal/v2/phone-handoff.mp4" poster="assets/case studies/shoal/v2/phone-handoff.jpg" muted loop playsinline preload="metadata" data-lazyplay aria-label="The Shoal app: Home, then asking someone to take a task"></video></div><img class="hk-frame" src="assets/case studies/shoal/motion/proto/assets/phone-frame.png" alt=""></div>
+        <div class="dp-phone"><div class="hk-scr"><video src="assets/case%20studies/shoal/swift/handoff.mp4" poster="assets/case%20studies/shoal/swift/handoff.jpg" muted loop playsinline preload="metadata" data-lazyplay aria-label="The Shoal app: Home, then asking someone to take a task"></video></div><img class="hk-frame" src="assets/case studies/shoal/motion/proto/assets/phone-frame.png" alt=""></div>
         <svg class="demo-doodle" viewBox="0 0 150 90" aria-hidden="true"><path d="M8 78 C 30 70, 34 40, 60 34 C 82 29, 96 44, 118 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M106 22 L120 30 L110 42" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="demo-tag">ask someone to take a task</span>
       </figure>
@@ -384,10 +384,6 @@
       <h3 class="t">We wrote five questions to design around, and chose one to focus on.</h3>
       <p class="d">We rewrote each problem from our research as a question starting with "How might we…". Michelle and I wrote five, then chose <span class="mk-ul">"Share the load"</span> to design for, because it's about the one family member who ends up organizing everyone's care.</p>
     </div>
-    <figure class="ps" data-reveal>
-      <figcaption class="vcap">Problem statement</figcaption>
-      <blockquote>I am a family member who became the default coordinator of a loved one's end-of-life care. The tasks live in group texts, phone calls and my own head, and no one can see who's carrying what. It makes me feel exhausted, alone, and like I'm failing, even when I'm doing everything I can.</blockquote>
-    </figure>
     <figure class="hmw no-zoom" data-reveal>
       <figcaption class="vcap">The question we designed for</figcaption>
       <div class="hmw-box" tabindex="0"><i></i><i></i><i></i><i></i><p>How might we help a family share the work of caring for someone at the end of life, so that no one person carries it alone?</p></div>
@@ -466,15 +462,6 @@
       </div>
       <div class="sb-bar" aria-hidden="true"><i></i></div>
     </div>
-    <div class="blk v1-head" data-reveal>
-      <h3 class="t">Every task is a stone. Every person has a jar.</h3>
-      <p class="d">Shoal v1. The name means two things: a bank of stones, and a school of fish.</p>
-    </div>
-    <ol class="steps3" data-reveal>
-      <li><span>1</span><h4>Glance at the shelf</h4><p>A glowing stone means something is waiting.</p></li>
-      <li><span>2</span><h4>Open it in the app</h4><p>Each stone opens to its task: steps, notes, who is helping.</p></li>
-      <li><span>3</span><h4>Hand it off from anywhere</h4><p>Ask someone else to take it, just this once or for good.</p></li>
-    </ol>
   </section>
 
 
@@ -736,19 +723,6 @@
       <figcaption class="rb-key"><span class="k"><i></i>Liked: kept</span><span class="m"><i></i>Mixed: simplified</span><span class="c"><i></i>Disliked: changed or cut</span></figcaption>
     </figure>
     <figure class="pull-q" data-reveal><blockquote>“There’d be, like, this unspoken competition going on, which is not pleasant.”</blockquote><figcaption>Amanda, end-of-life doula, on the rings</figcaption></figure>
-
-    <div class="blk" data-reveal>
-      <h3 class="t">What we changed for the final product</h3>
-      <p class="d">Each change came from something we saw in testing.</p>
-    </div>
-    <ol class="chg" data-reveal>
-      <li><span>1</span><h4>Rings removed</h4><p>Rated lowest, at 2.7. They felt like scoring each other.</p></li>
-      <li><span>2</span><h4>App first</h4><p>The app felt familiar. The kit’s opening pages confused people.</p></li>
-      <li><span>3</span><h4>More colors</h4><p>The glow colors were hard to read (3.7).</p></li>
-      <li><span>4</span><h4>Hand-offs confirmed</h4><p>No one could tell when a hand-off had landed.</p></li>
-      <li><span>5</span><h4>Suggested tasks</h4><p>Listing every task from a blank page was hard (3.2).</p></li>
-      <li><span>6</span><h4>AI optional</h4><p>Comfort with AI ranged from 1 to 4.</p></li>
-    </ol>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tp-wob"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></svg>
   </section>
 
@@ -757,132 +731,90 @@
     <div class="sec-head"><h2>Final Product</h2><svg class="sec-sk" viewBox="0 0 96 64" aria-hidden="true"><g filter="url(#tp-wob)"><rect class="bg" x="6" y="22" width="26" height="36" rx="3"/><ellipse cx="13" cy="52" rx="4.5" ry="2.8"/><ellipse class="lit" cx="24" cy="52.5" rx="5" ry="3"/><ellipse cx="18" cy="47" rx="4" ry="2.5"/><rect class="bg" x="4" y="14" width="30" height="7" rx="2" transform="rotate(-16 4 21)"/><ellipse class="lit" cx="20" cy="35" rx="4.5" ry="2.8"/><path d="M16 26v4M20 24v4M24 26v4"/><rect class="bg" x="37" y="26" width="24" height="32" rx="3"/><rect class="bg" x="35" y="20" width="28" height="7" rx="2"/><ellipse cx="44" cy="52.5" rx="4.5" ry="2.8"/><ellipse cx="54" cy="52" rx="4" ry="2.6"/><path d="M66 51c0-3 7-5 14-5s14 2 14 5v3c0 3-7 5-14 5s-14-2-14-5z"/><path d="M66 51c0 3 7 5 14 5s14-2 14-5"/><ellipse class="lit" cx="80" cy="49" rx="4.5" ry="2.6"/><path d="M80 40v-4M72 42l-2-3M88 42l2-3"/></g></svg></div>
 
     <div class="blk">
-      <h3 class="t">End-of-life care, shared by everyone.</h3>
-      <p class="d">The shelf shows it. The app explains it. Shoal is an iPhone app I built in SwiftUI, with an optional kit of jars and stones for home. The app works on its own. Shoal helps a family organize care. It does not give medical advice.</p>
+      <h3 class="t">Each jar is a person. Each stone is a task.</h3>
+      <p class="d">Every person in the family has a jar on the counter, and every task has a stone. During setup, Pebble plans the stones and pairs each one to its task. After that, no one moves stones by hand. A stone's light shows where its task stands: yellow when it's urgent, blue when someone is on it, white when no one has it yet, and off when it's done. The stones show no task details on purpose, so the counter doesn't add stress. The details stay in the app.</p>
+      <p class="d">I designed the screens in Figma and built the app in SwiftUI. The recordings on this page are from that app. Pebble runs on a few simple rules in this version, so there is no real AI model behind it yet.</p>
+    </div>
+    <div class="hl hl-pv" data-reveal>
+      <span class="vcap">Setting up the home kit</span>
+      <ol class="pv-steps"><li data-t="0"><b>1</b><strong>Say you have a kit</strong><span>You can also set it up later.</span></li><li data-t="2"><b>2</b><strong>Unpack it</strong><span>A jar and a base for each person.</span></li><li data-t="4"><b>3</b><strong>Set the jars on bases</strong><span>Where Dad is, at home or the hospital.</span></li><li data-t="6"><b>4</b><strong>Plug in the bases</strong><span>Each base lights up green.</span></li><li data-t="11.5"><b>5</b><strong>Check the stone plan</strong><span>Pebble plans one stone per task. Bigger tasks get bigger stones.</span></li><li data-t="13.5"><b>6</b><strong>Fill each jar</strong><span>The base senses each stone as it goes in.</span></li><li data-t="19.5"><b>7</b><strong>Pair everything</strong><span>Every stone learns its task.</span></li><li data-t="25.5"><b>8</b><strong>Learn the glow</strong><span>Stones dim by themselves. No one moves them.</span></li></ol>
+      <div class="dp-phone"><div class="hk-scr"><video src="assets/case%20studies/shoal/swift/kit-setup.mp4" poster="assets/case%20studies/shoal/swift/kit-setup.jpg" muted loop playsinline preload="metadata" data-lazyplay aria-label="The Shoal app setting up the home kit: unpack, set each jar on a base, plug in the bases, the stone plan, filling the jars, pairing every stone, and what the glow means"></video></div><img class="hk-frame" src="assets/case studies/shoal/motion/proto/assets/phone-frame.png" alt=""></div>
     </div>
 
     <div class="blk hl-blk">
-      <h3 class="t">Getting started</h3>
-      <p class="d">Setup asks five things, one at a time.</p>
+      <p class="lab">Feature highlight 1</p>
+      <h3 class="t">See who has room at a glance.</h3>
+      <p class="d">Home shows every person's jar side by side. A fuller jar means more tasks, so you can see who is busy and who has time without opening anything. Below it, the week view shows which day has the most tasks.</p>
     </div>
-    <ol class="fsteps" data-reveal><li><span>01</span>Who you care for</li><li><span>02</span>Who's helping</li><li><span>03</span>What needs doing</li><li><span>04</span>When you're free</li><li><span>05</span>Who does what</li></ol>
-
+    <div class="hl-shot capd" data-reveal><span class="vcap">Home, and the week view</span><picture><source media="(max-width:760px)" srcset="assets/case%20studies/shoal/swift/room-tall.jpg"><img src="assets/case%20studies/shoal/swift/room-wide.jpg" width="1060" height="1012" alt="The Shoal app on two phones. Left: Home, with Who's carrying what showing each person's jar, Pebble noting that Bill's jar is heavy, and Your jar. Right: the This week chart with Wednesday as the heavy day, today's tasks, and the Home kit card." loading="lazy"></picture></div>
     <div class="blk hl-blk">
-      <h3 class="t">The physical kit</h3>
-      <p class="d">One jar for each person. One stone for each task. Each stone's light shows where its task stands.</p>
+      <p class="lab">Feature highlight 2</p>
+      <h3 class="t">Handing a task off.</h3>
+      <p class="d">Open a task you can't get to and tap Hand off. Pick just this once or from now on, then who to ask: Pebble marks who has room, or you can ask anyone who can. The task stays with you until someone says yes, and then its stone dims by itself.</p>
     </div>
-    <ul class="glow-key" data-reveal><li class="w"><i></i><b>White</b>New. No one has it yet.</li><li class="b"><i></i><b>Blue</b>Someone has it.</li><li class="y"><i></i><b>Yellow</b>Due soon.</li><li class="o"><i></i><b>Light off</b>Done.</li></ul>
-
-    <div class="blk hl-blk">
-      <h3 class="t">At home</h3>
-      <p class="d">It sits where the family already looks, so no one has to open an app to see who has what.</p>
-    </div>
-
-    <div class="blk hl-blk">
-      <h3 class="t">Pair the jars from your phone</h3>
-      <p class="d">Setting up the kit takes five steps in the app.</p>
-    </div>
-    <ol class="fsteps" data-reveal><li><span>01</span>Say yes</li><li><span>02</span>Plug in the bases</li><li><span>03</span>Fill each jar</li><li><span>04</span>Stones pair</li><li><span>05</span>Learn the glow</li></ol>
-    <div class="hl hl-motion hl-sandbox" data-reveal>
-      <span class="vcap">Pairing a stone, in the app and in the kit</span>
-      <iframe src="assets/case%20studies/shoal/motion/kit.html" title="The prototype beside a 3D model of the kit. Pairing a stone in the app turns it yellow on the charging puck, it goes into your jar, Find stone makes it blink, and marking the task done turns its light off." loading="lazy"></iframe>
-    </div>
-
-    <div class="blk hl-blk">
-      <h3 class="t">See who's carrying what</h3>
-      <p class="d">This week, Home and People show how the work is split. Home shows every person's jar side by side, and the week view shows which day is busiest.</p>
-    </div>
-    <div class="hl-shot capd" data-reveal><span class="vcap">Home, and the week view</span><picture><source media="(max-width:760px)" srcset="assets/case%20studies/shoal/stills/room-tall.jpg?v=6"><img src="assets/case%20studies/shoal/stills/room-wide.jpg?v=6" width="1038" height="1012" alt="The prototype on two phones. Left: Home, with each person's jar side by side. Right: the week view on Home, with Wednesday open and its tasks listed." loading="lazy"></picture></div>
-
-    <div class="blk hl-blk">
-      <h3 class="t">Add a task. It becomes a stone.</h3>
-      <p class="d">Bigger job, bigger stone. Each task gets a small, medium or large stone, so a full jar shows real weight, not just a count.</p>
-    </div>
-
-    <div class="blk hl-blk">
-      <h3 class="t">Check it off</h3>
-      <p class="d">Finish each step. When the task is done, its stone goes dark.</p>
-    </div>
-
-    <div class="blk hl-blk">
-      <h3 class="t">Hand-off</h3>
-      <p class="d">Open a task you can't get to and tap Hand off. It goes to everyone who can take it, and the first yes takes it. When someone's jar gets heavy, Pebble suggests moving a task and asks: just this once, or from now on. You see when the hand-off has landed.</p>
-    </div>
-    <div class="hl hl-motion" data-reveal>
+    <div class="hl hl-pv" data-reveal>
       <span class="vcap">Handing a task to Mom</span>
-      <iframe src="assets/case%20studies/shoal/motion/handoff.html" title="The prototype: opening a task from My jar, Pebble suggesting Mom, the request going out, and the task moving to Mom's jar on Home" loading="lazy"></iframe>
+      <ol class="pv-steps"><li data-t="0"><b>1</b><strong>Start on Home</strong><span>Your jar shows what’s yours.</span></li><li data-t="3"><b>2</b><strong>Open a task</strong><span>Refill Dad’s prescription is due tomorrow.</span></li><li data-t="7.5"><b>3</b><strong>Tap Hand off</strong><span>Just this once, or from now on. Pebble marks who has room.</span></li><li data-t="11"><b>4</b><strong>Ask Mom</strong><span>It stays with you until she says yes.</span></li><li data-t="14"><b>5</b><strong>Mom says yes</strong><span>You get a notification, and the stone dims by itself.</span></li></ol>
+      <div class="dp-phone"><div class="hk-scr"><video src="assets/case%20studies/shoal/swift/handoff.mp4" poster="assets/case%20studies/shoal/swift/handoff.jpg" muted loop playsinline preload="metadata" data-lazyplay aria-label="The Shoal app: opening Refill Dad's prescription from Your jar, tapping Hand off, asking Mom just this once, and Mom saying yes"></video></div><img class="hk-frame" src="assets/case studies/shoal/motion/proto/assets/phone-frame.png" alt=""></div>
     </div>
-
     <div class="blk hl-blk">
-      <h3 class="t">Bring the experts in</h3>
-      <p class="d">The hospice nurse, the doula and the social worker join the care team. They see the jars, meds and questions, view only. The family keeps a question bank, and the nurse answers. How-tos are checked by the nurse. After a visit, the nurse's note becomes tasks.</p>
-    </div>
-    <figure class="stat-line" data-reveal><b>55%</b><p>of caregivers do medical tasks, but only 22% were trained.</p></figure>
-
-    <div class="blk hl-blk">
-      <h3 class="t">More hands, less weight</h3>
-      <p class="d">Friends and neighbors can take a task or chip in. A public code lets people help from anywhere. Then the family says thanks.</p>
+      <p class="lab">Feature highlight 3</p>
+      <h3 class="t">Outside help.</h3>
+      <p class="d">Families can bring in help from outside at two levels. The trusted circle is for people they know well. The volunteer code is for anyone they give a 4-digit code to, and volunteers only see tasks anyone can do from afar, like mailing a card or ordering groceries. Anyone who helps can be thanked from the Thanks tab with a photo and a few words.</p>
     </div>
     <div class="tiers" data-reveal>
       <div class="tier">
-        <img src="assets/case%20studies/shoal/stills/tier-trusted.jpg?v=6" width="1094" height="2024" alt="Nora's view of Shoal from a text link: her own task, Bring in the mail, three light tasks she could take, and a thank-you from Mom" loading="lazy" />
+        <img src="assets/case%20studies/shoal/swift/tier-trusted.jpg" width="1094" height="2024" alt="Nora's view of Shoal: her own task, Order groceries for Sat, two tasks up for grabs, and a thank-you from Laura" loading="lazy" />
         <h4>Trusted circle</h4>
         <dl>
           <div><dt>Who</dt><dd>Friends and neighbors the family adds by name</dd></div>
           <div><dt>How they get in</dt><dd>A link in a text. No app needed.</dd></div>
-          <div><dt>What they see</dt><dd>Their own tasks, light tasks they can take, and the family's first names</dd></div>
+          <div><dt>What they see</dt><dd>Their own tasks, light tasks up for grabs, and thank-yous</dd></div>
           <div><dt>Never</dt><dd>Medical details or anyone else's jar</dd></div>
         </dl>
       </div>
       <div class="tier">
-        <img src="assets/case%20studies/shoal/stills/tier-code.jpg?v=6" width="1094" height="2024" alt="The family's volunteer code screen: how it works, the two tasks shared with volunteers, and what volunteers see and never see" loading="lazy" />
+        <img src="assets/case%20studies/shoal/swift/tier-code.jpg" width="1094" height="2024" alt="What a volunteer sees after entering the code: Mail a card and Order groceries online, each with an I can help button" loading="lazy" />
         <h4>Volunteer code</h4>
         <dl>
           <div><dt>Who</dt><dd>Anyone the family gives the code to, like a church group or coworkers</dd></div>
           <div><dt>How they get in</dt><dd>They enter the 4-digit code in Shoal</dd></div>
-          <div><dt>What they see</dt><dd>Only the tasks the family shares with volunteers</dd></div>
+          <div><dt>What they see</dt><dd>Only remote tasks the family shares, like mailing a card</dd></div>
           <div><dt>Never</dt><dd>Names, the address or medical details</dd></div>
         </dl>
       </div>
     </div>
-    <div class="hl-shot capd" data-reveal><span class="vcap">A volunteer orders socks, the family sends a thank-you card, and it goes up on the thanks wall</span><picture><source media="(max-width:760px)" srcset="assets/case%20studies/shoal/stills/volunteer-tall.jpg?v=6"><img src="assets/case%20studies/shoal/stills/volunteer-wide.jpg?v=6" width="1545" height="1012" alt="The prototype on three phones. Left: the family's lock screen with a notification: Ruth helped with your volunteer code, Order warm socks online, with a button to make Ruth a card. Middle: the family makes Ruth a card with the Sunrise theme and a note about the socks, signed From the family, with Post it on the thanks wall turned on. Right: the thanks wall Ruth sees: her card at the top, marked For you, then cards other families sent to volunteers named Marcus and Priya." loading="lazy"></picture></div>
-
+    <div class="hl-shot capd" data-reveal><span class="vcap">Thanking someone who helped</span><picture><source media="(max-width:760px)" srcset="assets/case%20studies/shoal/swift/thanks-tall.jpg"><img src="assets/case%20studies/shoal/swift/thanks-wide.jpg" width="1555" height="1012" alt="The Shoal app on three phones. Left: the Thanks tab, with 10 things done this week and who helped. Middle: Say thank you, with a photo of the groceries Mom brought, a voice note option and Send to Mom. Right: Sent to Mom." loading="lazy"></picture></div>
     <div class="blk hl-blk">
-      <h3 class="t">Pebble helps along the way</h3>
-      <p class="d">Pebble is an optional AI helper. It helps with setup, guesses a new task's stone size, notices who has room, writes hand-off notes you can edit, and turns a nurse's visit note into tasks. Medical things stay with the nurse. Pebble won't make them tasks.</p>
+      <p class="lab">Feature highlight 4</p>
+      <h3 class="t">Talk it through with Pebble.</h3>
+      <p class="d">Pebble is an optional AI assistant in the app. Tell it what's going on in your own words, typed or spoken, and it suggests tasks to add. Nothing changes until you say yes, and every change can be undone from Pebble's menu.</p>
     </div>
-    <figure class="stat-line" data-reveal><b>1 in 3</b><p>U.S. adults used an AI chatbot for health information last year.</p><figcaption>KFF Health Information and Trust Poll, 2026</figcaption></figure>
-    <div class="hl hl-motion" data-reveal>
+    <div class="hl hl-pv" data-reveal>
       <span class="vcap">Telling Pebble about the week</span>
-      <iframe src="assets/case%20studies/shoal/motion/pebble.html" title="The prototype's Pebble tab: typing what's going on, the tasks and steps Pebble suggests, and where they went after saying yes" loading="lazy"></iframe>
+      <ol class="pv-steps"><li data-t="0"><b>1</b><strong>Say what’s going on</strong><span>Typed or spoken, in your own words.</span></li><li data-t="7"><b>2</b><strong>Pebble suggests changes</strong><span>A new task, a step on one you already have, and a private check-in.</span></li><li data-t="13.5"><b>3</b><strong>Say yes</strong><span>Nothing changes until you do. Anything can be undone.</span></li></ol>
+      <div class="dp-phone"><div class="hk-scr"><video src="assets/case%20studies/shoal/swift/pebble.mp4" poster="assets/case%20studies/shoal/swift/pebble.jpg" muted loop playsinline preload="metadata" data-lazyplay aria-label="The Shoal app's Pebble tab: typing what's going on, Pebble suggesting a new task, a step on an existing task and a private check-in, then saying yes"></video></div><img class="hk-frame" src="assets/case studies/shoal/motion/proto/assets/phone-frame.png" alt=""></div>
     </div>
 
     <div class="blk hl-blk">
-      <h3 class="t">Pebble on or off</h3>
-      <p class="d">Pebble only helps when you want it. Turn it off and Shoal still works. You just set things up by hand.</p>
-    </div>
-    <ol class="chg pb3" data-reveal><li><h4>One switch</h4><p>Off means no suggestions, no Pebble card on Home, and no Pebble tab.</p></li><li><h4>See what it can see</h4><p>Everyone's time and tasks. Never Dad's care page, notes or medical records. No medical advice.</p></li><li><h4>Undo anything</h4><p>Every change Pebble makes is listed in What Pebble did, with Undo.</p></li></ol>
-    <figure class="stat-line" data-reveal><b>61%</b><p>of Americans want more control over how AI is used in their lives.</p><figcaption>Pew Research Center, 2025</figcaption></figure>
-
-    <div class="blk hl-blk">
-      <h3 class="t">More of the app</h3>
+      <h3 class="t">More of the app.</h3>
     </div>
     <div class="mf" id="mf" data-reveal>
       <div class="mf-view">
         <h4 class="mf-name" aria-live="polite">Onboarding</h4>
-        <p class="mf-desc">Sign in with a phone number and a texted code, then set up who you're caring for and invite the main caregivers.</p>
-        <div class="mf-stage"><iframe src="assets/case%20studies/shoal/motion/feature.html?f=onboarding" title="The prototype: Onboarding" loading="lazy"></iframe></div>
+        <p class="mf-desc">A short welcome, then setup asks who you care for, who's helping and what needs doing.</p>
+        <div class="mf-stage"><img src="assets/case%20studies/shoal/swift/feat-onboarding.jpg" width="547" height="1012" alt="The Shoal app: Onboarding" loading="lazy"></div>
         <div class="mf-nav"><button type="button" data-d="-1" aria-label="Previous feature">&larr;</button><span class="mf-count">1 / 8</span><button type="button" data-d="1" aria-label="Next feature">&rarr;</button></div>
       </div>
       <div class="mf-tiles" aria-label="Pick a feature">
-        <button class="mf-tile on" type="button" data-f="onboarding" data-desc="Sign in with a phone number and a texted code, then set up who you're caring for and invite the main caregivers." aria-pressed="true"><b>Onboarding</b><img src="assets/case%20studies/shoal/stills/peek-onboarding.png?v=6" width="447" height="380" alt="" loading="lazy"></button>
-        <button class="mf-tile" type="button" data-f="kit" data-desc="Put the jars on the base and hold a stone to your phone to pair it. The stone blinks so you can find it." aria-pressed="false"><b>Pairing the kit</b><img src="assets/case%20studies/shoal/stills/peek-kit.png?v=6" width="447" height="380" alt="" loading="lazy"></button>
-        <button class="mf-tile" type="button" data-f="care" data-desc="The patient's medications, allergies and wishes. Only main caregivers can open it, with a PIN or Face ID." aria-pressed="false"><b>Patient's care</b><img src="assets/case%20studies/shoal/stills/peek-care.png?v=6" width="447" height="380" alt="" loading="lazy"></button>
-        <button class="mf-tile" type="button" data-f="kids" data-desc="Kids and teens see only their own small jobs, in plain words. They tap &ldquo;I did it&rdquo; when they finish one, and can pick up one more." aria-pressed="false"><b>Kids view</b><img src="assets/case%20studies/shoal/stills/peek-kids.png?v=6" width="447" height="380" alt="" loading="lazy"></button>
-        <button class="mf-tile" type="button" data-f="outside" data-desc="Without opening Shoal: a notification on the lock screen asks if someone can take a task. Hold it to answer, then see what's next in the home screen widgets." aria-pressed="false"><b>Outside the app</b><img src="assets/case%20studies/shoal/stills/peek-outside.png?v=6" width="447" height="380" alt="" loading="lazy"></button>
-        <button class="mf-tile" type="button" data-f="help" data-desc="The hospice line, a social worker, grief support and help paying for care." aria-pressed="false"><b>Help and resources</b><img src="assets/case%20studies/shoal/stills/peek-help.png?v=6" width="447" height="380" alt="" loading="lazy"></button>
-        <button class="mf-tile" type="button" data-f="done" data-desc="The stone goes grey, and you can thank anyone who helped with the task." aria-pressed="false"><b>Marking a task done</b><img src="assets/case%20studies/shoal/stills/peek-done.png?v=6" width="447" height="380" alt="" loading="lazy"></button>
-        <button class="mf-tile" type="button" data-f="night" data-desc="The stones can glow fully or dim, and they turn off during night hours the family sets." aria-pressed="false"><b>Day and night</b><img src="assets/case%20studies/shoal/stills/peek-night.png?v=6" width="447" height="380" alt="" loading="lazy"></button>
+        <button class="mf-tile on" type="button" data-f="onboarding" data-desc="A short welcome, then setup asks who you care for, who's helping and what needs doing." aria-pressed="true"><b>Onboarding</b><img src="assets/case%20studies/shoal/swift/peek-onboarding.png" width="452" height="380" alt="" loading="lazy"></button>
+        <button class="mf-tile" type="button" data-f="kit" data-desc="See every stone, find one that's out of its jar, set the glow, and turn the stones off at night." aria-pressed="false"><b>Home kit</b><img src="assets/case%20studies/shoal/swift/peek-kit.png" width="452" height="380" alt="" loading="lazy"></button>
+        <button class="mf-tile" type="button" data-f="care" data-desc="Medications, allergies and wishes. Only main caregivers can open it, with a PIN or Face ID." aria-pressed="false"><b>Dad's care</b><img src="assets/case%20studies/shoal/swift/peek-care.png" width="452" height="380" alt="" loading="lazy"></button>
+        <button class="mf-tile" type="button" data-f="kids" data-desc="Kids and teens see only their own small jobs, in plain words. They tap &ldquo;I did it&rdquo; when they finish one." aria-pressed="false"><b>Kids view</b><img src="assets/case%20studies/shoal/swift/peek-kids.png" width="452" height="380" alt="" loading="lazy"></button>
+        <button class="mf-tile" type="button" data-f="team" data-desc="The hospice nurse sees the jars and the family's questions, and checks in after each visit." aria-pressed="false"><b>Care team</b><img src="assets/case%20studies/shoal/swift/peek-team.png" width="452" height="380" alt="" loading="lazy"></button>
+        <button class="mf-tile" type="button" data-f="dad" data-desc="Dad sees his own small jar, who's coming today, and who he can thank. No meds, money or task lists." aria-pressed="false"><b>Dad's own view</b><img src="assets/case%20studies/shoal/swift/peek-dad.png" width="452" height="380" alt="" loading="lazy"></button>
+        <button class="mf-tile" type="button" data-f="circle" data-desc="Everyone around Dad in one place: family, care team, trusted circle and volunteers." aria-pressed="false"><b>The circle</b><img src="assets/case%20studies/shoal/swift/peek-circle.png" width="452" height="380" alt="" loading="lazy"></button>
+        <button class="mf-tile" type="button" data-f="share" data-desc="What you've taken on, what you've finished, and what others covered for you." aria-pressed="false"><b>Your share</b><img src="assets/case%20studies/shoal/swift/peek-share.png" width="452" height="380" alt="" loading="lazy"></button>
       </div>
     </div>
   </section>
@@ -1028,39 +960,6 @@
       <p><strong>Also this year:</strong> Michelle and I teamed up that summer on <strong>Bedside</strong>, a voice-first, privacy-first handoff tool for the hospice bedside, built at the AI for Social Good hackathon (Hack with MLH &amp; DigitalOcean), where it took <strong>2nd place overall</strong>. Shoal is a separate project, built for class in the fall. We credit Bedside with helping us come up with the idea for Shoal, and we're grateful this class project let us keep designing for hospice. <a href="https://devpost.com/software/bedside" target="_blank" rel="noopener">See Bedside on Devpost ↗</a></p>
     </div>
 
-    <div class="more-cs">
-      <div class="more-cs-label">More case studies</div>
-      <div class="more-cs-row">
-        <a class="more-cs-card" href="voqa">
-          <div class="more-cs-thumb"><img src="assets/case studies/voqa/voqa-thumb.webp" alt="VOQA" loading="lazy" /></div>
-          <div class="more-cs-body">
-            <div class="more-cs-title">VOQA</div>
-            <div class="more-cs-desc">Making museum experiences more inclusive and accessible.</div>
-          </div>
-        </a>
-        <a class="more-cs-card" href="room2talk">
-          <div class="more-cs-thumb"><img src="assets/case studies/room2talk/r2t-hero.webp" alt="room2talk" loading="lazy" /></div>
-          <div class="more-cs-body">
-            <div class="more-cs-title">room2talk</div>
-            <div class="more-cs-desc">Reflection-based card experience for intergenerational communication.</div>
-          </div>
-        </a>
-        <a class="more-cs-card" href="iterait">
-          <div class="more-cs-thumb"><img src="assets/case studies/iterait/iterait cover image.webp" alt="iterait" loading="lazy" /></div>
-          <div class="more-cs-body">
-            <div class="more-cs-title">iterait</div>
-            <div class="more-cs-desc">Track, compare, and reuse iterations in AI-driven design workflows.</div>
-          </div>
-        </a>
-        <a class="more-cs-card" href="tour-finder">
-          <div class="more-cs-thumb"><img src="assets/case studies/tour-finder/hero.webp" alt="Tour Finder" loading="lazy" /></div>
-          <div class="more-cs-body">
-            <div class="more-cs-title">Tour Finder</div>
-            <div class="more-cs-desc">Surfacing artists likely to tour, before anyone else notices.</div>
-          </div>
-        </a>
-      </div>
-    </div>
   </footer>
 
 </div>
@@ -1310,6 +1209,17 @@ function mobDrawerClose() {
     addEventListener('scroll',t,{passive:true}); addEventListener('resize',t); t();
   })();
 
+
+  // Phone recordings: light up the step the video is on; click a step to jump there
+  (function(){
+    [].slice.call(document.querySelectorAll('.hl-pv')).forEach(function(box){
+      var v=box.querySelector('video'), lis=[].slice.call(box.querySelectorAll('.pv-steps li')); if(!v||!lis.length) return;
+      var ts=lis.map(function(li){ return parseFloat(li.dataset.t); });
+      function mark(){ var n=0; ts.forEach(function(t,i){ if(v.currentTime>=t-0.05) n=i; }); lis.forEach(function(li,i){ li.className = i===n ? 'on' : i<n ? 'past' : ''; }); }
+      v.addEventListener('timeupdate', mark); mark();
+      lis.forEach(function(li,i){ li.addEventListener('click', function(){ v.currentTime=ts[i]+0.05; var p=v.play(); if(p&&p.catch) p.catch(function(){}); mark(); }); });
+    });
+  })();
   // Phone recordings play only while on screen
   (function(){
     var vids=[].slice.call(document.querySelectorAll('video[data-lazyplay]')); if(!vids.length) return;
@@ -1488,7 +1398,7 @@ function mobDrawerClose() {
   /* other features: tiles and arrows pick which feature plays; the tiles never move */
   var mf = $('#mf');
   if (mf) {
-    var mfTiles = $$('.mf-tile', mf), mfFrame = $('.mf-stage iframe', mf), mfCur = 0;
+    var mfTiles = $$('.mf-tile', mf), mfFrame = $('.mf-stage img', mf), mfCur = 0;
     var showMf = function(i){
       if (i === mfCur) return;
       mfCur = i;
@@ -1498,8 +1408,8 @@ function mobDrawerClose() {
       $('.mf-desc', mf).textContent = t.dataset.desc;
       $('.mf-count', mf).textContent = (i + 1) + ' / ' + mfTiles.length;
       var swap = function(){
-        mfFrame.title = 'The prototype: ' + name;
-        mfFrame.src = 'assets/case%20studies/shoal/motion/feature.html?f=' + t.dataset.f;
+        mfFrame.alt = 'The Shoal app: ' + name;
+        mfFrame.src = 'assets/case%20studies/shoal/swift/feat-' + t.dataset.f + '.jpg';
       };
       if (still) { swap(); return; }
       mfFrame.classList.add('out');
