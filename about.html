@@ -4,13 +4,22 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>About Me · Sydney Nguyen</title>
+<meta name="description" content="Sydney Nguyen is a product designer and design engineer finishing a Master of Design at SJSU. Photos, the path here, and what she cares about." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://sydneyknguyen.com/about" />
+<meta property="og:title" content="About Me · Sydney Nguyen" />
+<meta property="og:description" content="Sydney Nguyen is a product designer and design engineer finishing a Master of Design at SJSU. Photos, the path here, and what she cares about." />
+<meta property="og:image" content="https://sydneyknguyen.com/assets/og-home.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/svg+xml" href="assets/logo/sn.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/sn-32.png" />
 <link rel="apple-touch-icon" href="assets/logo/sn-180.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Mynerve&display=swap" rel="stylesheet" />
-<script src="nav.js?v=75"></script>
+<script src="nav.js?v=85"></script>
 <script src="doodles.js"></script>
 <script src="hand-frame.js?v=2"></script>
 <style>
@@ -156,11 +165,14 @@
   .fan-right .fan-1 { transform: translate(6%, 2%)   rotate(2.5deg); }
   .fan-right .fan-2 { transform: translate(11%, 4%)  rotate(5deg); }
 
-  .fan-left:hover  .fan-1, .fan-left:focus-within  .fan-1 { transform: translate(-80%, -7%)  rotate(-8deg); }
-  .fan-left:hover  .fan-2, .fan-left:focus-within  .fan-2 { transform: translate(-156%, -9%) rotate(-15deg); }
-  .fan-right:hover .fan-1, .fan-right:focus-within .fan-1 { transform: translate(80%, -7%)   rotate(8deg); }
-  .fan-right:hover .fan-2, .fan-right:focus-within .fan-2 { transform: translate(156%, -9%)  rotate(15deg); }
+  /* the stacks sit at the edges (the side menu on the left, the window on the right), so they spread up and down */
+  .fan-left:hover  .fan-1, .fan-left:focus-within  .fan-1 { transform: translate(-26%, -46%) rotate(-7deg); }
+  .fan-left:hover  .fan-2, .fan-left:focus-within  .fan-2 { transform: translate(-30%, 46%)  rotate(6deg); }
+  .fan-right:hover .fan-1, .fan-right:focus-within .fan-1 { transform: translate(26%, -46%)  rotate(7deg); }
+  .fan-right:hover .fan-2, .fan-right:focus-within .fan-2 { transform: translate(30%, 46%)   rotate(-6deg); }
 
+  /* spread open, the photo under your cursor comes to the front so its face shows */
+  .about-media--fan .fan-back:hover { z-index: 5; }
   @media (prefers-reduced-motion: reduce) {
     .about-media--fan .fan-back { transition: none; }
   }
@@ -269,6 +281,16 @@
     .about-flow { max-width: none; }
     .about-row { gap: 64px; }
     .about-copy p { max-width: 520px; }
+  }
+  /* phones: less empty space above the title, and no hover to fan the photos, so each stack lays out as a clean row */
+  @media (max-width: 720px) {
+    .page-wrap { padding: 36px 22px 64px; }
+    .pg-header { margin-bottom: 40px; }
+    .about-row { margin-bottom: 44px; }
+    .about-media--fan { width: 100%; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; align-items: start; }
+    .about-media--fan .fan-back { position: static; transform: none !important; }
+    .about-media--fan .fan-front { order: -1; }
+    .about-media--single, .about-media--single .hand-frame { width: 100%; --w: 100% !important; }
   }
 </style>
 </head>

@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Mynerve&display=swap" rel="stylesheet" />
-<script src="nav.js?v=75"></script>
+<script src="nav.js?v=85"></script>
 <script src="hand-frame.js?v=2"></script>
 <style>
   :root {
@@ -169,8 +169,14 @@
   .exp-company { font-weight: 600; font-size: 14px; color: #1a1a1a; }
   .exp-role    { font-family: var(--font-hand); font-size: 14px; color: #777; margin-top: 3px; }
   .exp-dot     { margin: 0 4px; }
-  .exp-chevron { font-size: 18px; color: #ccc; transition: transform 0.25s; user-select: none; flex-shrink: 0; }
-  .exp-row.exp-open .exp-chevron { transform: rotate(180deg); }
+  .exp-chevron { position: relative; display: inline-block; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid #1a1a1a; font-size: 0; box-sizing: border-box; color: #1a1a1a; transition: background .2s, color .2s; user-select: none; flex-shrink: 0; }
+  .exp-row:hover .exp-chevron { background: #1a1a1a; color: #fff; }
+  .exp-chevron::before { content: ""; position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; background: currentColor; transition: transform .25s ease;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 5.25 7 8.75l3.5-3.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 5.25 7 8.75l3.5-3.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px 14px no-repeat; }
+  /* open: only the arrow flips, about its own centre; the circle stays put */
+  .exp-row.exp-open .exp-chevron { transform: none; }
+  .exp-row.exp-open .exp-chevron::before { transform: rotate(180deg); }
 
   .exp-body {
     padding: 0 4px;
@@ -337,6 +343,13 @@
   .edu-row { padding: 18px 22px 18px 20px; }
   /* same content width as Play (about 885px between the side menu and the window edge) */
   .page-wrap { max-width: 949px; }
+  /* phones: less empty space above the title, and smaller, tighter skill tags */
+  @media (max-width: 720px) {
+    .page-wrap { padding: 36px 20px 64px; }
+    .pg-header { margin-bottom: 32px; }
+    .skill-chip { font-size: 12.5px; padding: 5px 11px; margin: 0 6px 8px 0; gap: 5px; }
+    .skill-chip-icon { width: 15px; height: 15px; }
+  }
 </style>
 </head>
 <body>
@@ -373,7 +386,7 @@
             <div class="exp-company">Founding Design Intern @ szn</div>
             <div class="exp-role">August 2026 – November 2026</div>
           </div>
-          <span class="exp-chevron">⌄</span>
+          <span class="exp-chevron" aria-hidden="true"></span>
         </div>
         <div class="exp-body">
           <ul class="exp-bullets">
@@ -393,7 +406,7 @@
             <div class="exp-company">UCR Student Ambassador @ Adobe</div>
             <div class="exp-role">May 2024 – June 2025</div>
           </div>
-          <span class="exp-chevron">⌄</span>
+          <span class="exp-chevron" aria-hidden="true"></span>
         </div>
         <div class="exp-body">
           <ul class="exp-bullets">
@@ -411,7 +424,7 @@
             <div class="exp-company">Visual Design &amp; Marketing Intern @ Designer Drains</div>
             <div class="exp-role">April 2024 – June 2025</div>
           </div>
-          <span class="exp-chevron">⌄</span>
+          <span class="exp-chevron" aria-hidden="true"></span>
         </div>
         <div class="exp-body">
           <p class="exp-sub">U.S. e-commerce retailer of handcrafted luxury shower drain covers.</p>
@@ -433,7 +446,7 @@
             <div class="exp-company">UX/UI &amp; Marketing Intern @ Nora AI</div>
             <div class="exp-role">June 2024 – November 2024</div>
           </div>
-          <span class="exp-chevron">⌄</span>
+          <span class="exp-chevron" aria-hidden="true"></span>
         </div>
         <div class="exp-body">
           <p class="exp-sub">Early-stage AI startup building voice-powered interview screening tools.</p>
@@ -453,7 +466,7 @@
             <div class="exp-company">Social Media Content Creator @ HALIENE &amp; Next Step Management</div>
             <div class="exp-role">September 2023 – December 2024</div>
           </div>
-          <span class="exp-chevron">⌄</span>
+          <span class="exp-chevron" aria-hidden="true"></span>
         </div>
         <div class="exp-body">
           <ul class="exp-bullets">
@@ -472,7 +485,7 @@
             <div class="exp-company">Historian &amp; Pledge Educator @ UCR Alpha Phi Omega</div>
             <div class="exp-role">August 2022 – December 2023</div>
           </div>
-          <span class="exp-chevron">⌄</span>
+          <span class="exp-chevron" aria-hidden="true"></span>
         </div>
         <div class="exp-body">
           <ul class="exp-bullets">

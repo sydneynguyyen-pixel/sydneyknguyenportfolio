@@ -7,19 +7,19 @@
 <link rel="icon" type="image/svg+xml" href="assets/logo/sn.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/sn-32.png" />
 <link rel="apple-touch-icon" href="assets/logo/sn-180.png" />
-<meta name="description" content="Shoal — a physical kit and app that helps a family share the work of caring for someone at the end of life. We interviewed five people twice and built a working prototype." />
+<meta name="description" content="Shoal — a shared task app and a home kit that help a family split the work of caring for someone who is dying. We interviewed five people, tested a prototype with them, and built the app in SwiftUI." />
 <meta property="og:title" content="Shoal — UX Case Study · Sydney Nguyen" />
-<meta property="og:description" content="Shoal — a physical kit and app that helps a family share the work of caring for someone at the end of life." />
+<meta property="og:description" content="Shoal — a shared task app and a home kit that help a family split the work of caring for someone who is dying." />
 <meta property="og:image" content="https://sydneyknguyen.com/assets/case%20studies/shoal/shoal-thumb.jpg" />
 <meta property="og:type" content="article" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Mynerve&family=Fraunces:ital,opsz,wght@0,9..144,300..400;1,9..144,300..400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
-<script src="nav.js?v=10"></script>
+<script src="nav.js?v=85"></script>
 <script src="music-player.js"></script>
 <script src="hand-frame.js"></script>
 <script src="doodles.js"></script>
-<link rel="stylesheet" href="case-study.css?v=1" />
+<link rel="stylesheet" href="case-study.css?v=2" />
 
 <!-- ══════════════════════════════════════════════════════════
      SHOAL (layout reused from the VOQA page) — floating windows over a soft green scene.
@@ -81,9 +81,9 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
       About
     </a>
-    <a href="/#playground" class="mob-drawer-link" onclick="mobDrawerClose()">
+    <a href="play" class="mob-drawer-link" onclick="mobDrawerClose()">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-      Playground
+      Archive
     </a>
   </div>
   <div class="mob-drawer-section-label">Contact</div>
@@ -126,12 +126,13 @@
     <div class="hero-grid">
       <div class="hero-copy">
         <h1>Sharing the work of caring for someone at the end of life</h1>
+        <p class="hero-sub">A shared task app and a home kit that help a family split the work of caring for someone who is dying, so it does not all land on one person.</p>
 
         <dl class="meta">
           <div><dt>Role</dt><dd>UX Researcher, UX/UI Designer</dd></div>
           <div><dt>Context</dt><dd>Two-person team with Michelle Bui · SJSU MDes graduate coursework</dd></div>
           <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
-          <div><dt>Tools</dt><dd>Figma, FigJam, HTML / CSS / JS</dd></div>
+          <div><dt>Tools</dt><dd>Figma, FigJam, SwiftUI, HTML / CSS / JS</dd></div>
         </dl>
 
         <div class="hero-cta-row header-cta">
@@ -223,11 +224,15 @@
         <img class="gframe" src="assets/case studies/shoal/motion/proto/assets/phone-frame.png" alt="" />
       </div>
     </figure>
-    <ul class="ctx-stats" data-reveal>
-      <li><img src="assets/case studies/shoal/context-field.jpg" alt="A caregiver pushing an older person in a wheelchair across a field at sunset" loading="lazy" /><b>63 million</b><span>people in the U.S. are family caregivers. That's nearly 1 in 4 adults.</span><a href="https://www.aarp.org/press/releases/2025-07-24-new-report-reveals-crisis-point-for-americas-63-million-family-caregivers.html" target="_blank" rel="noopener">AARP and National Alliance for Caregiving, 2025</a></li>
-      <li><img src="assets/case studies/shoal/context-hands.jpg" alt="A younger person holding an older person's hands" loading="lazy" /><b>61 hours</b><span>of help a week goes to an older adult in their last year of life, split across 2.5 caregivers on average.</span><a href="https://www.healthaffairs.org/doi/10.1377/hlthaff.2017.0134" target="_blank" rel="noopener">Ornstein et al., Health Affairs, 2017</a></li>
-      <li><img src="assets/case studies/shoal/context-room.jpg" alt="An older person in a wheelchair looking out the window of a care room, next to an empty bed" loading="lazy" /><b>1 in 4</b><span>family caregivers say they feel socially isolated.</span><a href="https://www.aarp.org/press/releases/2025-07-24-new-report-reveals-crisis-point-for-americas-63-million-family-caregivers.html" target="_blank" rel="noopener">AARP and National Alliance for Caregiving, 2025</a></li>
-    </ul>
+    <div class="blk ctx-head" data-reveal>
+      <h3 class="t">Help exists. Coordination doesn't.</h3>
+    </div>
+    <ol class="stat-bands" data-reveal>
+      <li><img src="assets/case studies/shoal/context-hands.jpg" alt="A younger person holding an older person's hands" loading="lazy" /><div><span class="sb-lab">There are people around</span><b>2–3</b><p>people, on average, help care for someone at the end of life, mostly family.</p></div></li>
+      <li><img src="assets/case studies/shoal/context-room.jpg" alt="An older person in a wheelchair looking out the window of a care room, next to an empty bed" loading="lazy" /><div><span class="sb-lab">But the work lands on one</span><b>12%</b><p>of caregivers say the work is shared equally. Almost half have no one else helping.</p></div></li>
+      <li><img src="assets/case studies/shoal/context-field.jpg" alt="A caregiver pushing an older person in a wheelchair across a field at sunset" loading="lazy" /><div><span class="sb-lab">And no one's coordinating it</span><b>19%</b><p>use a shared calendar or task tool. 67% aren't even considering one.</p></div></li>
+    </ol>
+    <p class="st-note sb-src">Sources: <a href="https://www.healthaffairs.org/doi/10.1377/hlthaff.2017.0134" target="_blank" rel="noopener">Ornstein et al., Health Affairs 36(7), 2017</a>. <a href="https://www.aarp.org/ppi/info-2020/caregiving-in-the-united-states.html" target="_blank" rel="noopener">AARP and National Alliance for Caregiving, Caregiving in the U.S. 2020</a>. NORC AmeriSpeak survey of caregivers, Dec 2025.</p>
 
     <div class="demo" data-reveal>
       <div class="blk demo-copy">
@@ -249,7 +254,7 @@
     <div class="sec-head"><h2>Research</h2><svg class="sec-sk" viewBox="0 0 96 64" aria-hidden="true"><g filter="url(#tp-wob)"><g transform="rotate(-6 20 40)"><circle class="bg" cx="20" cy="27" r="7"/><path d="M6 55c0-9 6-15 14-15s14 6 14 15"/></g><g transform="rotate(6 60 42)"><circle class="bg" cx="60" cy="31" r="6"/><path d="M48 56c0-8 5-13 12-13s12 5 12 13"/></g><g transform="translate(24 3) rotate(-5)"><path class="lit" d="M4 0h18a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H11l-5 5v-5H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z"/><path d="M6 7h13"/></g><g transform="translate(48 7) rotate(7)"><path class="bg" d="M4 0h16a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4h-1v5l-5-5H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z"/><path d="M7 6.5h.5M12 6.5h.5M17 6.5h.5"/></g><g transform="rotate(10 83 45)"><rect class="bg" x="75" y="34" width="16" height="22" rx="2"/><path d="M78 40h10M78 45h10M78 50h6"/></g></g></svg></div>
     <div class="blk" data-reveal>
       <h3 class="t">What is it like to manage someone's care?</h3>
-      <p class="d">Before designing anything, Michelle and I looked at what families already use, then talked to <span class="mk-ul">five people twice each</span>.</p>
+      <p class="d">Before designing anything, Michelle and I looked at what families already use, then talked to <span class="mk-ul">five people</span>. All five came back to test our prototype.</p>
     </div>
     <div class="res-tabs" id="resTabs" data-reveal>
       <div class="res-pick" role="tablist" aria-label="Research methods">
@@ -259,26 +264,26 @@
         <button type="button" role="tab" id="rt-aff" aria-controls="rs-aff" aria-selected="false" tabindex="-1"><span>04</span>Affinity mapping</button>
       </div>
     <div class="res-step" id="rs-cmp" role="tabpanel" aria-labelledby="rt-cmp" tabindex="0">
-      <div class="blk sub"><h4 class="t">None of the tools help with how caregiving feels.</h4><p class="d">We looked at eight products and workarounds families use today. Each one is placed by two questions: is it a physical object at home or only on a screen, and does it only track tasks or also offer emotional support? Most only handle logistics, or are a general display for one person or one household.</p></div>
+      <div class="blk sub"><h4 class="t">Nothing else does both.</h4><p class="d">No tool we found is both an object in the home and built for splitting the work inside the family. Skylight is in the home, but it is only a shared calendar. CaringBridge keeps everyone updated, but doesn't split the work. We placed eight products and workarounds by two questions: is it an object at home or only on a screen, and does it only track tasks or also offer emotional support?</p></div>
       <div class="res-cmp">
         <div class="pmap" id="pmap">
           <div class="white"><i>nobody is here</i></div>
           <span class="ax t">Physical object at home</span><span class="ax b">Screen only</span><span class="ax l">Tasks only</span><span class="ax r">Emotional support</span>
         </div>
-        <p class="rp-gap"><b>The gap</b>Nothing we found lets the whole family, near or far, share the work and also helps with how caregiving feels. That empty corner is where Shoal sits.</p>
+        <p class="rp-gap"><b>The gap</b>Shoal does both: a kit in the home and a shared picture of who is carrying what.</p>
       </div>
       <p class="res-cap">Six needs from our research, scored from 1 (doesn't do this) to 5 (does it well). Darker blue means stronger.</p>
       <div class="cmp-scroll"><div class="cmp" id="cmp"></div></div>
     </div>
 
     <div class="res-step" id="rs-int" role="tabpanel" aria-labelledby="rt-int" tabindex="0" hidden>
-      <div class="blk sub"><h4 class="t">We talked to five people, twice each.</h4><p class="d">Three family caregivers who had lost a parent or grandparent, a hospice night nurse, and an end-of-life doula (someone who supports people and families through dying). The first time, we learned what they struggled with. The second time, we showed them early designs. Names are changed.</p></div>
+      <div class="blk sub"><h4 class="t">Who we talked to</h4><p class="d">Three family caregivers and two end-of-life professionals: two sides of the same experience. All five came back to test our prototype. Names are changed.</p></div>
       <ul class="ppl">
-          <li style="--p:var(--theo)"><img src="assets/case studies/shoal/people/theo.svg" alt="Theo's Shoal-style portrait: a cream stone on blue water" /><b>Theo</b><span class="ppl-r">Family caregiver · Did it alone</span><blockquote>"My biggest fear in life has been to be alone."</blockquote><p>Spent years researching clinical trials and questioning doctors.</p></li>
-          <li style="--p:var(--sana)"><img src="assets/case studies/shoal/people/sana.svg" alt="Sana's Shoal-style portrait: a glowing stone on cream" /><b>Sana</b><span class="ppl-r">Family caregiver · Had a big family to help</span><blockquote>"It was never really a thought in our minds."</blockquote><p>Lost a parent within months of diagnosis. The family split the work.</p></li>
-          <li style="--p:var(--june)"><img src="assets/case studies/shoal/people/june.svg" alt="June's Shoal-style portrait: a small stack of stones" /><b>June</b><span class="ppl-r">Family caregiver · Stretched too thin</span><blockquote>"The right hand doesn't know what the left hand is doing."</blockquote><p>Cared for a grandparent through a slow decline, with no guidance.</p></li>
-          <li style="--p:var(--wren)"><img src="assets/case studies/shoal/people/wren.svg" alt="Wren's Shoal-style portrait: a ring of five stones, one lit" /><b>Wren</b><span class="ppl-r">End-of-life doula · Helps many families</span><blockquote>"As soon as you have a paper and a pen, it feels like there's a barrier."</blockquote><p>Keeps seeing the same problems: legal papers left unsigned, and no easy way for families to talk about death.</p></li>
-          <li style="--p:var(--cal)"><img src="assets/case studies/shoal/people/cal.svg" alt="Cal's Shoal-style portrait: a dark stone on blue water" /><b>Cal</b><span class="ppl-r">Hospice night nurse · Sees families at night</span><blockquote>"The people making decisions are not the people doing the work."</blockquote><p>Works nights with families at their hardest moments, and sees that the people making decisions are rarely the ones giving the care.</p></li>
+          <li style="--p:var(--sana)"><img src="assets/case studies/shoal/people/sana.svg" alt="" /><b>Bryan</b><span class="ppl-r">Family caregiver</span><p>Cared for his father alongside his siblings, who shared the load.</p><blockquote>It moved fast, and he never had time to process.</blockquote></li>
+          <li style="--p:var(--theo)"><img src="assets/case studies/shoal/people/theo.svg" alt="" /><b>Kyle</b><span class="ppl-r">Family caregiver</span><p>Researched treatments and coordinated his mom's cancer care for years.</p><blockquote>He did all the research himself, even finding a trial her oncologist didn't know about.</blockquote></li>
+          <li style="--p:var(--june)"><img src="assets/case studies/shoal/people/june.svg" alt="" /><b>Linda</b><span class="ppl-r">Family caregiver</span><p>Cared for her grandmother with her dad and aunt, in shifts.</p><blockquote>Juggled workarounds and family fights, then felt guilty.</blockquote></li>
+          <li style="--p:var(--cal)"><img src="assets/case studies/shoal/people/cal.svg" alt="" /><b>Lark</b><span class="ppl-r">Hospice night nurse</span><p>Cares for families at night, after the day's decisions are made.</p><blockquote>Families need constant teaching, and nurses get little support to do it.</blockquote></li>
+          <li style="--p:var(--wren)"><img src="assets/case studies/shoal/people/wren.svg" alt="" /><b>Amanda</b><span class="ppl-r">End-of-life doula</span><p>Supports families through the end of life.</p><blockquote>No tool fit her work, so she built her own to keep each client's plans together.</blockquote></li>
       </ul>
     </div>
 
@@ -286,30 +291,30 @@
       <div class="blk sub"><h4 class="t">Three moments that mattered.</h4><p class="d">From three of the interviews, we picked one moment each and broke it into five steps. The dark dots mark the hardest steps.</p></div>
       <div class="mm3" data-reveal>
         <article class="mm">
-          <header><img src="assets/case studies/shoal/people/june.svg" alt="" /><div><h5>A thought June was ashamed of</h5><span>June · family caregiver</span></div></header>
+          <header><img src="assets/case studies/shoal/people/june.svg" alt="" /><div><h5>A thought Linda was ashamed of</h5><span>Linda · family caregiver</span></div></header>
           <ol class="mm-line"><li><i></i>Intention</li><li><i></i>Beginning</li><li class="hit"><i></i>Middle</li><li class="hit"><i></i>Unexpected</li><li><i></i>Ending</li></ol>
           <dl class="mm-rows">
-            <div><dt>What happened</dt><dd>June was driving alone to a grandparent's house for another caregiving shift, months into putting their own life on hold. A thought came up: "I wish something would happen so I can't help." June felt instant shame, and anger at a sibling who wasn't helping. They kept driving, arrived, and carried on without telling anyone.</dd></div>
+            <div><dt>What happened</dt><dd>Linda was driving alone to a grandparent's house for another caregiving shift, months into putting their own life on hold. A thought came up: "I wish something would happen so I can't help." Linda felt instant shame, and anger at a sibling who wasn't helping. They kept driving, arrived, and carried on without telling anyone.</dd></div>
             <div><dt>How they felt</dt><dd>Exhausted and isolated, then ashamed and angry, then numb.</dd></div>
             <div><dt>Opportunity</dt><dd>A private place to say a thought like that out loud, and check-ins for the caregiver, not just the patient.</dd></div>
             <div class="why"><dt>Why it matters</dt><dd>When one person does all the work, they also handle the stress alone. That is the problem we wanted to solve.</dd></div>
           </dl>
         </article>
         <article class="mm">
-          <header><img src="assets/case studies/shoal/people/wren.svg" alt="" /><div><h5>The unsigned documents</h5><span>Wren · end-of-life doula</span></div></header>
+          <header><img src="assets/case studies/shoal/people/wren.svg" alt="" /><div><h5>The unsigned documents</h5><span>Amanda · end-of-life doula</span></div></header>
           <ol class="mm-line"><li><i></i>Intention</li><li><i></i>Beginning</li><li class="hit"><i></i>Middle</li><li class="hit"><i></i>Unexpected</li><li><i></i>Ending</li></ol>
           <dl class="mm-rows">
-            <div><dt>What happened</dt><dd>Wren had a client with no family or friends and little time left. They did everything right: a will, a Five Wishes form (a kind of living will), hours of recorded wishes, and a lawyer. But the client kept putting off the final signature, was admitted to hospital, and died suddenly. Because the documents were never signed or witnessed, they didn't count legally. Wren went to the hospital and told the medical team the wishes out loud.</dd></div>
+            <div><dt>What happened</dt><dd>Amanda had a client with no family or friends and little time left. They did everything right: a will, a Five Wishes form (a kind of living will), hours of recorded wishes, and a lawyer. But the client kept putting off the final signature, was admitted to hospital, and died suddenly. Because the documents were never signed or witnessed, they didn't count legally. Amanda went to the hospital and told the medical team the wishes out loud.</dd></div>
             <div><dt>How they felt</dt><dd>Focused and organised, then quietly uneasy, then overwhelmed and confused. At the end, calm.</dd></div>
             <div><dt>Opportunity</dt><dd>One place the doula and lawyer can both check, so nothing is missed, and a way to witness documents for people who have no one to ask.</dd></div>
             <div class="why"><dt>Why it matters</dt><dd>Even the professionals couldn't see who had done what. Poor coordination isn't only a family problem. It happens between professionals too.</dd></div>
           </dl>
         </article>
         <article class="mm">
-          <header><img src="assets/case studies/shoal/people/sana.svg" alt="" /><div><h5>Taking breaks in pairs</h5><span>Sana · family caregiver</span></div></header>
+          <header><img src="assets/case studies/shoal/people/sana.svg" alt="" /><div><h5>Taking breaks in pairs</h5><span>Bryan · family caregiver</span></div></header>
           <ol class="mm-line"><li><i></i>Intention</li><li><i></i>Beginning</li><li><i></i>Middle</li><li class="hit"><i></i>Unexpected</li><li><i></i>Ending</li></ol>
           <dl class="mm-rows">
-            <div><dt>What happened</dt><dd>Sana's family was at a hospital bedside, overwhelmed, and needed a break without leaving. Without planning it, they started taking breaks in pairs, like going for lunch or a smoke. Sana realised a sibling was hiding how they were really doing.</dd></div>
+            <div><dt>What happened</dt><dd>Bryan's family was at a hospital bedside, overwhelmed, and needed a break without leaving. Without planning it, they started taking breaks in pairs, like going for lunch or a smoke. Bryan realised a sibling was hiding how they were really doing.</dd></div>
             <div><dt>How they felt</dt><dd>Tense, then comforted and connected, then concerned, then relieved.</dd></div>
             <div><dt>Opportunity</dt><dd>A way to say "I need a minute" without explaining, and a prompt to check in on the quietest person.</dd></div>
             <div class="why"><dt>Why it matters</dt><dd>Families already look out for each other, but they don't always notice who is struggling. We wanted to make that easier to see.</dd></div>
@@ -319,9 +324,9 @@
     </div>
 
     <div class="res-step" id="rs-aff" role="tabpanel" aria-labelledby="rt-aff" tabindex="0" hidden>
-      <div class="blk sub"><h4 class="t">Everything they told us fell into five patterns.</h4><p class="d">We sorted our notes from all five people into groups. Below are a few notes from each, reworded so no one can be identified. The top three shaped the design most, and they're the Findings below.</p></div>
+      <div class="blk sub"><h4 class="t">Everything they told us fell into five patterns.</h4><p class="d">We sorted our notes from all five people into groups. Below are a few notes from each, reworded so no one can be identified. These patterns became the five insights below.</p></div>
       <div class="aff-wrap" data-reveal>
-        <div class="aff-legend"><span style="--p:var(--theo)"><i></i>Theo</span><span style="--p:var(--sana)"><i></i>Sana</span><span style="--p:var(--june)"><i></i>June</span><span style="--p:var(--wren)"><i></i>Wren</span><span style="--p:var(--cal)"><i></i>Cal</span></div>
+        <div class="aff-legend"><span style="--p:var(--theo)"><i></i>Kyle</span><span style="--p:var(--sana)"><i></i>Bryan</span><span style="--p:var(--june)"><i></i>Linda</span><span style="--p:var(--wren)"><i></i>Amanda</span><span style="--p:var(--cal)"><i></i>Lark</span></div>
         <div class="aff" id="aff">
           <div class="aff-c"><div class="aff-h"><h5>No one has all the information</h5><span class="nn" title="4 of 5 people"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></div>
             <span class="chip" data-p="june">"The right hand doesn't know what the left hand is doing."</span>
@@ -357,37 +362,18 @@
 
   <!-- ── Findings ── -->
   <section id="findings" class="band band-1 story">
-    <div class="fst" id="fst">
-      <div class="fst-stage">
-        <div class="sec-head"><h2>Findings</h2><svg class="sec-sk" viewBox="0 0 96 64" aria-hidden="true"><g filter="url(#tp-wob)"><rect class="bg" x="4" y="36" width="14" height="14" rx="2" transform="rotate(-12 11 43)"/><rect class="bg" x="62" y="40" width="14" height="14" rx="2" transform="rotate(9 69 47)"/><rect class="bg" x="70" y="9" width="12" height="12" rx="2" transform="rotate(-7 76 15)"/><g transform="rotate(-10 40 30)"><circle class="bg" cx="38" cy="27" r="16"/><path d="M50 39l15 15"/><ellipse class="lit" cx="38" cy="29" rx="7" ry="4.5"/><path d="M28 21a12 12 0 0 1 8-5"/></g><path d="M60 16v6M57 19h6M88 34l3 3"/></g></svg></div>
-        <div class="blk">
-          <h3 class="t">Three patterns shaped the design.</h3>
-          <p class="d">Names are changed.</p>
-        </div>
-        <article class="fst-c on">
-          <button type="button" class="fst-h" aria-expanded="true"><span class="n">1</span><span class="fst-t">No one has all the information</span></button>
-          <div class="fst-b"><div class="fst-in"><div class="fst-row">
-            <div class="fst-copy"><p>Four of the five people told us the same thing: information is spread across texts, calls and notes, and the people making decisions aren't the ones doing the work.</p><p class="so"><b>So we</b>gave everyone the same view, so one person doesn't have to pass every update along.</p></div>
-            <div class="fst-q"><img src="assets/case studies/shoal/people/june.svg" alt="" /><blockquote>"The right hand doesn't know what the left hand is doing."</blockquote><span>June · family caregiver</span></div>
-          </div></div></div>
-        </article>
-        <article class="fst-c">
-          <button type="button" class="fst-h" aria-expanded="false"><span class="n">2</span><span class="fst-t">Caregivers feel guilty</span></button>
-          <div class="fst-b"><div class="fst-in"><div class="fst-row">
-            <div class="fst-copy"><p>Three of the five carried guilt, over a phone call they missed, a trip they took, or decisions made in a parent's care. Most of them never talked about it.</p><p class="so"><b>So we</b>made sure Shoal shows how the work is split without blaming anyone. Family members can thank each other, the app checks in on how each person is coping, and it points to support resources.</p></div>
-            <div class="fst-q"><img src="assets/case studies/shoal/people/theo.svg" alt="" /><blockquote>"We buried her, and a lot of guilt with that."</blockquote><span>Theo · family caregiver</span></div>
-          </div></div></div>
-        </article>
-        <article class="fst-c">
-          <button type="button" class="fst-h" aria-expanded="false"><span class="n">3</span><span class="fst-t">Families make their own tools</span></button>
-          <div class="fst-b"><div class="fst-in"><div class="fst-row">
-            <div class="fst-copy"><p>No one gave them a plan, so they made their own: a color-coded calendar and a medication binder, an 18-tab spreadsheet, hours of medical research done alone.</p><p class="so"><b>So we</b>kept Shoal simpler than a spreadsheet, and put it where families already spend time: the kitchen counter.</p></div>
-            <div class="fst-q"><img src="assets/case studies/shoal/people/wren.svg" alt="" /><blockquote>"As soon as you have a paper and a pen, it feels like there's a barrier."</blockquote><span>Wren · end-of-life doula</span></div>
-          </div></div></div>
-        </article>
-        <div class="fst-meta" aria-hidden="true"><span class="fst-rail"><i></i><i></i><i></i></span><span class="fst-hint">Keep scrolling, or pick one</span></div>
-      </div>
+    <div class="sec-head"><h2>Findings</h2><svg class="sec-sk" viewBox="0 0 96 64" aria-hidden="true"><g filter="url(#tp-wob)"><rect class="bg" x="4" y="36" width="14" height="14" rx="2" transform="rotate(-12 11 43)"/><rect class="bg" x="62" y="40" width="14" height="14" rx="2" transform="rotate(9 69 47)"/><rect class="bg" x="70" y="9" width="12" height="12" rx="2" transform="rotate(-7 76 15)"/><g transform="rotate(-10 40 30)"><circle class="bg" cx="38" cy="27" r="16"/><path d="M50 39l15 15"/><ellipse class="lit" cx="38" cy="29" rx="7" ry="4.5"/><path d="M28 21a12 12 0 0 1 8-5"/></g><path d="M60 16v6M57 19h6M88 34l3 3"/></g></svg></div>
+    <div class="blk" data-reveal>
+      <h3 class="t">What we learned</h3>
+      <p class="d">Five insights from five interviews and 251 coded notes.</p>
     </div>
+    <ol class="ins" data-reveal>
+      <li style="--p:var(--june)"><span class="ins-n">1</span><h4>People work around the system, not through it.</h4><blockquote>“We had a binder that I created.”</blockquote><span class="ins-who"><img src="assets/case studies/shoal/people/june.svg" alt="" />Linda, family caregiver</span></li>
+      <li style="--p:var(--cal)"><span class="ins-n">2</span><h4>Professionals care like family, but the system limits them.</h4><blockquote>“That’s just me being like, oh, I see you.”</blockquote><span class="ins-who"><img src="assets/case studies/shoal/people/cal.svg" alt="" />Lark, hospice nurse</span></li>
+      <li style="--p:var(--theo)"><span class="ins-n">3</span><h4>Guilt and grief don’t wait for the death.</h4><blockquote>“It never really goes away.”</blockquote><span class="ins-who"><img src="assets/case studies/shoal/people/theo.svg" alt="" />Kyle, family caregiver</span></li>
+      <li style="--p:var(--sana)"><span class="ins-n">4</span><h4>How the family shows up changes everything.</h4><blockquote>“I thought the best resource was family.”</blockquote><span class="ins-who"><img src="assets/case studies/shoal/people/sana.svg" alt="" />Bryan, family caregiver</span></li>
+      <li style="--p:var(--wren)"><span class="ins-n">5</span><h4>No one person holds the whole picture.</h4><blockquote>“So I’m really that layer in between.”</blockquote><span class="ins-who"><img src="assets/case studies/shoal/people/wren.svg" alt="" />Amanda, end-of-life doula</span></li>
+    </ol>
   </section>
 
 
@@ -398,9 +384,13 @@
       <h3 class="t">We wrote five questions to design around, and chose one to focus on.</h3>
       <p class="d">We rewrote each problem from our research as a question starting with "How might we…". Michelle and I wrote five, then chose <span class="mk-ul">"Share the load"</span> to design for, because it's about the one family member who ends up organizing everyone's care.</p>
     </div>
+    <figure class="ps" data-reveal>
+      <figcaption class="vcap">Problem statement</figcaption>
+      <blockquote>I am a family member who became the default coordinator of a loved one's end-of-life care. The tasks live in group texts, phone calls and my own head, and no one can see who's carrying what. It makes me feel exhausted, alone, and like I'm failing, even when I'm doing everything I can.</blockquote>
+    </figure>
     <figure class="hmw no-zoom" data-reveal>
       <figcaption class="vcap">The question we designed for</figcaption>
-      <div class="hmw-box" tabindex="0"><i></i><i></i><i></i><i></i><p>How might we notice when the family member organizing everything is overloaded, and share that work, so they can spend time with the person instead of feeling like they're failing?</p></div>
+      <div class="hmw-box" tabindex="0"><i></i><i></i><i></i><i></i><p>How might we help a family share the work of caring for someone at the end of life, so that no one person carries it alone?</p></div>
       <img class="hmw-peek" src="assets/case%20studies/shoal/stills/peek-home.png?v=6" width="447" height="380" alt="The Home screen of the Shoal app" loading="lazy">
     </figure>
   </section>
@@ -410,7 +400,7 @@
   <section id="first-idea" class="band band-1 story">
     <div class="sec-head"><h2>The first idea</h2><svg class="sec-sk" viewBox="0 0 96 64" aria-hidden="true"><g filter="url(#tp-wob)"><rect class="bg" x="5" y="20" width="20" height="20" rx="2" transform="rotate(-12 15 30)"/><path d="M9 27h11M9 32h7" transform="rotate(-12 15 30)"/><g transform="rotate(7 41 19)"><rect class="bg" x="30" y="8" width="22" height="22" rx="2"/><circle class="lit" cx="36" cy="14" r="2.4"/><circle class="lit" cx="43" cy="13" r="2.4"/><circle class="lit" cx="39.5" cy="19.5" r="2.4"/><path d="M34 25h13"/></g><g transform="rotate(-5 66 34)"><path class="bg" d="M58 24h20v14l-6 6H58z"/><path d="M78 38h-6v6M62 30h10"/></g><path d="M18 52c14 10 40 9 54-3"/><path d="M66 47l6 2-1 6"/><path d="M80 14l9-9 4 4-9 9-5 1z"/></g></svg></div>
     <div class="blk" data-reveal>
-      <h3 class="t">Our idea started as <span class="mk-ul">three sticky notes</span>.</h3>
+      <h3 class="t">From <span class="mk-ul">three sticky notes</span> to a first model.</h3>
       <p class="d">We brainstormed ideas for each question, then our class voted on their favourites with dot stickers. The winner started as a few notes about stones and jars, and we turned it into a rough first version. Scroll sideways to see how it developed.</p>
     </div>
     <div class="sb" id="sb" data-reveal>
@@ -425,9 +415,9 @@
           <div class="sb-f" data-f="0">
             <p class="sb-lab"><b>01</b>Brainstorm</p>
             <div class="sb-stk">
-              <div class="stk pink"><p>Stone jar: every task is a stone in a jar on the kitchen counter. You can see how heavy each person's jar is, and taking something on means moving a stone into your own jar.</p><span>Sydney</span></div>
-              <div class="stk pink"><p>Glowing rocks: matte, smooth, colored by who's assigned. Each rock is linked to a task.</p><span>Sydney</span></div>
-              <div class="stk pink"><p>A base that lights up the whole jar based on how much a person is doing. If it glows, they are handling a lot.</p><span>Michelle</span></div>
+              <div class="stk pink"><p><b>Stone jar</b><br>Every task is a stone in a jar on the kitchen counter.</p><span>Sydney</span></div>
+              <div class="stk pink"><p><b>Glowing rocks</b><br>Colored by who's assigned. Each rock is a task.</p><span>Sydney</span></div>
+              <div class="stk pink"><p><b>A lit-up base</b><br>The jar glows when someone is handling a lot.</p><span>Michelle</span></div>
             </div>
           </div>
           <div class="sb-f" data-f="1">
@@ -435,7 +425,7 @@
             <div class="sb-col">
               <div class="stk gray"><p>I like that this is visual and one can keep track of their progress. Although does this have the capacity to get competitive and turn off family?</p><span>Classmate</span></div>
               <div class="stk gray"><p>Could be a fun visual for the home.</p><span>Classmate</span></div>
-              <p class="stk-so"><b>So we</b>kept the jars, because seeing everyone's workload is the point. To keep it from turning into a competition, we added thank-you notes, check-ins and support resources.</p>
+              <p class="stk-so"><b>So we</b>kept the jars, because seeing everyone's workload is the point. To keep it from turning into a competition, we added thank-you notes.</p>
             </div>
           </div>
           <div class="sb-f" data-f="2">
@@ -476,6 +466,15 @@
       </div>
       <div class="sb-bar" aria-hidden="true"><i></i></div>
     </div>
+    <div class="blk v1-head" data-reveal>
+      <h3 class="t">Every task is a stone. Every person has a jar.</h3>
+      <p class="d">Shoal v1. The name means two things: a bank of stones, and a school of fish.</p>
+    </div>
+    <ol class="steps3" data-reveal>
+      <li><span>1</span><h4>Glance at the shelf</h4><p>A glowing stone means something is waiting.</p></li>
+      <li><span>2</span><h4>Open it in the app</h4><p>Each stone opens to its task: steps, notes, who is helping.</p></li>
+      <li><span>3</span><h4>Hand it off from anywhere</h4><p>Ask someone else to take it, just this once or for good.</p></li>
+    </ol>
   </section>
 
 
@@ -483,10 +482,22 @@
   <section id="criteria" class="band band-1 story">
     <div class="sec-head"><h2>Design criteria</h2><svg class="sec-sk" viewBox="0 0 96 64" aria-hidden="true"><g filter="url(#tp-wob)"><g transform="rotate(-6 32 34)"><rect class="bg" x="12" y="8" width="40" height="51" rx="5"/><path d="M25 8V4h14v4"/><rect class="lit" x="16" y="15" width="32" height="11" rx="2"/><path d="M19 21l3 3 6-6M33 21h12M19 34l3 3 6-6M33 34h12M20 47h6M33 47h12"/></g><path d="M64 52c11-8 13-22 5-35"/><path d="M64 21l5-5 5 4"/><path d="M80 9l3-2v11"/></g></svg></div>
     <div class="blk" data-reveal>
-      <h3 class="t"><span class="mk-ul">Taking work off people's plates</span> ranked first.</h3>
-      <p class="d">Once we had a rough version, we wrote five goals for the design based on the interviews, and asked all five people to rank them. Their ranking decided what the brand and the app focused on.</p>
+      <h3 class="t">Five things every idea had to do.</h3>
+      <p class="d">We wrote five criteria from the interviews and ranked them ourselves first.</p>
+    </div>
+    <ol class="team-rank" data-reveal>
+      <li><span>1</span>Easy to see who's doing what</li>
+      <li><span>2</span>Easy to learn and use</li>
+      <li class="hi"><span>3</span>Takes weight off</li>
+      <li><span>4</span>Shares the work fairly</li>
+      <li><span>5</span>Fits family and beliefs</li>
+    </ol>
+    <div class="blk" data-reveal>
+      <h3 class="t">Everyone put <span class="mk-ul">takes weight off</span> first or second.</h3>
+      <p class="d">Then we asked all five participants to rank the same list. We had it third. Our first pick, seeing who's doing what, averaged third.</p>
     </div>
     <div class="cr" id="crit" data-reveal></div>
+    <figure class="pull-q" data-reveal><blockquote>“If it’s not doing that, then you don’t have a product.”</blockquote><figcaption>Amanda, end-of-life doula</figcaption></figure>
   </section>
 
 
@@ -631,8 +642,14 @@
     <div class="sec-head"><h2>Testing</h2><svg class="sec-sk" viewBox="0 0 96 64" aria-hidden="true"><g filter="url(#tp-wob)"><g transform="rotate(-4 34 30)"><rect class="bg" x="4" y="8" width="58" height="38" rx="5"/><circle class="bg" cx="30" cy="22" r="6"/><path d="M20 42c1-6 5-9 10-9s9 3 10 9M24 57h16M32 46v11"/><rect class="lit" x="45" y="31" width="13" height="11" rx="2"/><circle cx="51.5" cy="35" r="2"/></g><path d="M70 18c3 3 3 9 0 12M76 14c5 5 5 15 0 20"/><path class="lit" d="M74 45l1.5 3.2 3.5.4-2.6 2.4.7 3.5-3.1-1.7-3.1 1.7.7-3.5-2.6-2.4 3.5-.4z"/><path class="lit" d="M87 45l1.5 3.2 3.5.4-2.6 2.4.7 3.5-3.1-1.7-3.1 1.7.7-3.5-2.6-2.4 3.5-.4z"/></g></svg></div>
     <div class="t-intro" data-reveal>
       <div class="blk">
-        <h3 class="t">What we learned from testing</h3>
-        <p class="d">We tested with the same five people. First we showed 3D images of the kit with no explanation, to see what people thought it was. Then we walked them through the stones, jars, rings and app. Use the arrows to see what they said.</p>
+        <h3 class="t">We took our first prototype back to the five people we interviewed.</h3>
+        <ul class="pills"><li>5 remote sessions</li><li>50 min each</li><li>Oct 12 to 15</li></ul>
+        <ol class="t-method">
+          <li><b>Think-aloud walkthrough</b>They saw the jars first and said what they thought each part did.</li>
+          <li><b>Expert review</b>The hospice nurse and the doula reviewed it as professionals.</li>
+          <li><b>Rate each part, 1 to 5</b>Then we asked, “Why that number?”</li>
+          <li><b>Rank the criteria</b>Our five design criteria, most to least important. No ties.</li>
+        </ol>
       </div>
       <div class="tcalls" aria-label="Usability testing over video calls">
         <figure><img src="assets/case studies/shoal/testing/call-dashboard.jpg" width="860" height="1152" alt="A video call during testing. The shared screen shows the dashboard part of the walkthrough. The participant's face is covered with an emoji and every name is blurred." loading="lazy" /></figure>
@@ -701,6 +718,37 @@
       </article>
     </div>
     <div class="tp-nav"><button type="button" data-d="-1" aria-label="Previous finding">&larr;</button><span class="tp-count" aria-live="polite">1 / 5</span><button type="button" data-d="1" aria-label="Next finding">&rarr;</button></div>
+    <div class="blk" data-reveal>
+      <h3 class="t">What worked, what didn't</h3>
+      <p class="d">Average rating for each part, from 1 (very hard) to 5 (very easy). Handing off a task scored highest. AI suggestions split people: comfort with AI ranged from 1 to 4. The rings scored lowest because they felt like scoring each other.</p>
+    </div>
+    <figure class="rbars" data-reveal>
+      <ol>
+        <li class="k" style="--v:4.8"><span class="rb-l">Handing off a task</span><span class="rb-t"><i></i></span><b>4.8</b></li>
+        <li class="k" style="--v:4.7"><span class="rb-l">Seeing where tasks stand</span><span class="rb-t"><i></i></span><b>4.7</b></li>
+        <li class="k" style="--v:4.5"><span class="rb-l">Fit with your family</span><span class="rb-t"><i></i></span><b>4.5</b></li>
+        <li class="k" style="--v:4.2"><span class="rb-l">The overall concept</span><span class="rb-t"><i></i></span><b>4.2</b></li>
+        <li class="m" style="--v:3.7"><span class="rb-l">The glow colors</span><span class="rb-t"><i></i></span><b>3.7</b></li>
+        <li class="m" style="--v:3.2"><span class="rb-l">Building the task list</span><span class="rb-t"><i></i></span><b>3.2</b></li>
+        <li class="c" style="--v:2.8"><span class="rb-l">AI suggesting tasks</span><span class="rb-t"><i></i></span><b>2.8</b></li>
+        <li class="c" style="--v:2.7"><span class="rb-l">The rings</span><span class="rb-t"><i></i></span><b>2.7</b></li>
+      </ol>
+      <figcaption class="rb-key"><span class="k"><i></i>Liked: kept</span><span class="m"><i></i>Mixed: simplified</span><span class="c"><i></i>Disliked: changed or cut</span></figcaption>
+    </figure>
+    <figure class="pull-q" data-reveal><blockquote>“There’d be, like, this unspoken competition going on, which is not pleasant.”</blockquote><figcaption>Amanda, end-of-life doula, on the rings</figcaption></figure>
+
+    <div class="blk" data-reveal>
+      <h3 class="t">What we changed for the final product</h3>
+      <p class="d">Each change came from something we saw in testing.</p>
+    </div>
+    <ol class="chg" data-reveal>
+      <li><span>1</span><h4>Rings removed</h4><p>Rated lowest, at 2.7. They felt like scoring each other.</p></li>
+      <li><span>2</span><h4>App first</h4><p>The app felt familiar. The kit’s opening pages confused people.</p></li>
+      <li><span>3</span><h4>More colors</h4><p>The glow colors were hard to read (3.7).</p></li>
+      <li><span>4</span><h4>Hand-offs confirmed</h4><p>No one could tell when a hand-off had landed.</p></li>
+      <li><span>5</span><h4>Suggested tasks</h4><p>Listing every task from a blank page was hard (3.2).</p></li>
+      <li><span>6</span><h4>AI optional</h4><p>Comfort with AI ranged from 1 to 4.</p></li>
+    </ol>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tp-wob"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></svg>
   </section>
 
@@ -709,34 +757,71 @@
     <div class="sec-head"><h2>Final Product</h2><svg class="sec-sk" viewBox="0 0 96 64" aria-hidden="true"><g filter="url(#tp-wob)"><rect class="bg" x="6" y="22" width="26" height="36" rx="3"/><ellipse cx="13" cy="52" rx="4.5" ry="2.8"/><ellipse class="lit" cx="24" cy="52.5" rx="5" ry="3"/><ellipse cx="18" cy="47" rx="4" ry="2.5"/><rect class="bg" x="4" y="14" width="30" height="7" rx="2" transform="rotate(-16 4 21)"/><ellipse class="lit" cx="20" cy="35" rx="4.5" ry="2.8"/><path d="M16 26v4M20 24v4M24 26v4"/><rect class="bg" x="37" y="26" width="24" height="32" rx="3"/><rect class="bg" x="35" y="20" width="28" height="7" rx="2"/><ellipse cx="44" cy="52.5" rx="4.5" ry="2.8"/><ellipse cx="54" cy="52" rx="4" ry="2.6"/><path d="M66 51c0-3 7-5 14-5s14 2 14 5v3c0 3-7 5-14 5s-14-2-14-5z"/><path d="M66 51c0 3 7 5 14 5s14-2 14-5"/><ellipse class="lit" cx="80" cy="49" rx="4.5" ry="2.6"/><path d="M80 40v-4M72 42l-2-3M88 42l2-3"/></g></svg></div>
 
     <div class="blk">
-      <h3 class="t">Each jar is a person. Each stone is a task.</h3>
-      <p class="d">Every person in the family has a jar on the counter. You pair a stone to a task in the app, then drop it in the jar of whoever is doing it. Its light shows where the task stands: white when no one has it yet, blue when someone is on it, yellow when it's due soon, and off when it's done. The stones show no task details on purpose, so the counter doesn't add stress. The details stay in the app.</p>
-      <p class="d">I mocked the screens in Figma, then built a clickable prototype in code. Pebble, the app's AI assistant, runs on a few simple rules in the prototype, so there is no real AI model behind it yet.</p>
+      <h3 class="t">End-of-life care, shared by everyone.</h3>
+      <p class="d">The shelf shows it. The app explains it. Shoal is an iPhone app I built in SwiftUI, with an optional kit of jars and stones for home. The app works on its own. Shoal helps a family organize care. It does not give medical advice.</p>
     </div>
+
+    <div class="blk hl-blk">
+      <h3 class="t">Getting started</h3>
+      <p class="d">Setup asks five things, one at a time.</p>
+    </div>
+    <ol class="fsteps" data-reveal><li><span>01</span>Who you care for</li><li><span>02</span>Who's helping</li><li><span>03</span>What needs doing</li><li><span>04</span>When you're free</li><li><span>05</span>Who does what</li></ol>
+
+    <div class="blk hl-blk">
+      <h3 class="t">The physical kit</h3>
+      <p class="d">One jar for each person. One stone for each task. Each stone's light shows where its task stands.</p>
+    </div>
+    <ul class="glow-key" data-reveal><li class="w"><i></i><b>White</b>New. No one has it yet.</li><li class="b"><i></i><b>Blue</b>Someone has it.</li><li class="y"><i></i><b>Yellow</b>Due soon.</li><li class="o"><i></i><b>Light off</b>Done.</li></ul>
+
+    <div class="blk hl-blk">
+      <h3 class="t">At home</h3>
+      <p class="d">It sits where the family already looks, so no one has to open an app to see who has what.</p>
+    </div>
+
+    <div class="blk hl-blk">
+      <h3 class="t">Pair the jars from your phone</h3>
+      <p class="d">Setting up the kit takes five steps in the app.</p>
+    </div>
+    <ol class="fsteps" data-reveal><li><span>01</span>Say yes</li><li><span>02</span>Plug in the bases</li><li><span>03</span>Fill each jar</li><li><span>04</span>Stones pair</li><li><span>05</span>Learn the glow</li></ol>
     <div class="hl hl-motion hl-sandbox" data-reveal>
       <span class="vcap">Pairing a stone, in the app and in the kit</span>
       <iframe src="assets/case%20studies/shoal/motion/kit.html" title="The prototype beside a 3D model of the kit. Pairing a stone in the app turns it yellow on the charging puck, it goes into your jar, Find stone makes it blink, and marking the task done turns its light off." loading="lazy"></iframe>
     </div>
 
     <div class="blk hl-blk">
-      <p class="lab">Feature highlight 1</p>
-      <h3 class="t">See who has room at a glance.</h3>
-      <p class="d">Home shows every person's jar side by side. A fuller jar means more tasks, so you can see who is busy and who has time without opening anything. Below it, the week view shows which day has the most tasks.</p>
+      <h3 class="t">See who's carrying what</h3>
+      <p class="d">This week, Home and People show how the work is split. Home shows every person's jar side by side, and the week view shows which day is busiest.</p>
     </div>
     <div class="hl-shot capd" data-reveal><span class="vcap">Home, and the week view</span><picture><source media="(max-width:760px)" srcset="assets/case%20studies/shoal/stills/room-tall.jpg?v=6"><img src="assets/case%20studies/shoal/stills/room-wide.jpg?v=6" width="1038" height="1012" alt="The prototype on two phones. Left: Home, with each person's jar side by side. Right: the week view on Home, with Wednesday open and its tasks listed." loading="lazy"></picture></div>
+
     <div class="blk hl-blk">
-      <p class="lab">Feature highlight 2</p>
-      <h3 class="t">Handing a task off.</h3>
-      <p class="d">Open a task you can't get to and tap Hand off. Pebble suggests someone who has room this week and can write the note. You choose who gets the request: one person, a few, or everyone. The first person to say yes takes the task.</p>
+      <h3 class="t">Add a task. It becomes a stone.</h3>
+      <p class="d">Bigger job, bigger stone. Each task gets a small, medium or large stone, so a full jar shows real weight, not just a count.</p>
+    </div>
+
+    <div class="blk hl-blk">
+      <h3 class="t">Check it off</h3>
+      <p class="d">Finish each step. When the task is done, its stone goes dark.</p>
+    </div>
+
+    <div class="blk hl-blk">
+      <h3 class="t">Hand-off</h3>
+      <p class="d">Open a task you can't get to and tap Hand off. It goes to everyone who can take it, and the first yes takes it. When someone's jar gets heavy, Pebble suggests moving a task and asks: just this once, or from now on. You see when the hand-off has landed.</p>
     </div>
     <div class="hl hl-motion" data-reveal>
       <span class="vcap">Handing a task to Mom</span>
       <iframe src="assets/case%20studies/shoal/motion/handoff.html" title="The prototype: opening a task from My jar, Pebble suggesting Mom, the request going out, and the task moving to Mom's jar on Home" loading="lazy"></iframe>
     </div>
+
     <div class="blk hl-blk">
-      <p class="lab">Feature highlight 3</p>
-      <h3 class="t">Outside help.</h3>
-      <p class="d">Families can bring in help from outside at two levels. The trusted circle is for people they know well. The volunteer code is for anyone they give a 4-digit code to. Volunteers help from afar, with tasks like ordering from the family's wish list. When a volunteer marks a task done, the family gets a notification and can send them a thank-you card. Families can post the card on a thanks wall that volunteers see, without their own names.</p>
+      <h3 class="t">Bring the experts in</h3>
+      <p class="d">The hospice nurse, the doula and the social worker join the care team. They see the jars, meds and questions, view only. The family keeps a question bank, and the nurse answers. How-tos are checked by the nurse. After a visit, the nurse's note becomes tasks.</p>
+    </div>
+    <figure class="stat-line" data-reveal><b>55%</b><p>of caregivers do medical tasks, but only 22% were trained.</p></figure>
+
+    <div class="blk hl-blk">
+      <h3 class="t">More hands, less weight</h3>
+      <p class="d">Friends and neighbors can take a task or chip in. A public code lets people help from anywhere. Then the family says thanks.</p>
     </div>
     <div class="tiers" data-reveal>
       <div class="tier">
@@ -761,18 +846,26 @@
       </div>
     </div>
     <div class="hl-shot capd" data-reveal><span class="vcap">A volunteer orders socks, the family sends a thank-you card, and it goes up on the thanks wall</span><picture><source media="(max-width:760px)" srcset="assets/case%20studies/shoal/stills/volunteer-tall.jpg?v=6"><img src="assets/case%20studies/shoal/stills/volunteer-wide.jpg?v=6" width="1545" height="1012" alt="The prototype on three phones. Left: the family's lock screen with a notification: Ruth helped with your volunteer code, Order warm socks online, with a button to make Ruth a card. Middle: the family makes Ruth a card with the Sunrise theme and a note about the socks, signed From the family, with Post it on the thanks wall turned on. Right: the thanks wall Ruth sees: her card at the top, marked For you, then cards other families sent to volunteers named Marcus and Priya." loading="lazy"></picture></div>
+
     <div class="blk hl-blk">
-      <p class="lab">Feature highlight 4</p>
-      <h3 class="t">Talk it through with Pebble.</h3>
-      <p class="d">Pebble is an optional AI assistant in the app. Tell it what's going on in your own words, typed or spoken, and it suggests tasks to add. Nothing changes until you say yes, and every change can be undone from Pebble's menu.</p>
+      <h3 class="t">Pebble helps along the way</h3>
+      <p class="d">Pebble is an optional AI helper. It helps with setup, guesses a new task's stone size, notices who has room, writes hand-off notes you can edit, and turns a nurse's visit note into tasks. Medical things stay with the nurse. Pebble won't make them tasks.</p>
     </div>
+    <figure class="stat-line" data-reveal><b>1 in 3</b><p>U.S. adults used an AI chatbot for health information last year.</p><figcaption>KFF Health Information and Trust Poll, 2026</figcaption></figure>
     <div class="hl hl-motion" data-reveal>
       <span class="vcap">Telling Pebble about the week</span>
       <iframe src="assets/case%20studies/shoal/motion/pebble.html" title="The prototype's Pebble tab: typing what's going on, the tasks and steps Pebble suggests, and where they went after saying yes" loading="lazy"></iframe>
     </div>
 
     <div class="blk hl-blk">
-      <h3 class="t">Other features.</h3>
+      <h3 class="t">Pebble on or off</h3>
+      <p class="d">Pebble only helps when you want it. Turn it off and Shoal still works. You just set things up by hand.</p>
+    </div>
+    <ol class="chg pb3" data-reveal><li><h4>One switch</h4><p>Off means no suggestions, no Pebble card on Home, and no Pebble tab.</p></li><li><h4>See what it can see</h4><p>Everyone's time and tasks. Never Dad's care page, notes or medical records. No medical advice.</p></li><li><h4>Undo anything</h4><p>Every change Pebble makes is listed in What Pebble did, with Undo.</p></li></ol>
+    <figure class="stat-line" data-reveal><b>61%</b><p>of Americans want more control over how AI is used in their lives.</p><figcaption>Pew Research Center, 2025</figcaption></figure>
+
+    <div class="blk hl-blk">
+      <h3 class="t">More of the app</h3>
     </div>
     <div class="mf" id="mf" data-reveal>
       <div class="mf-view">
@@ -882,7 +975,23 @@
   <section id="reflection" class="band band-2 story" style="margin-bottom: 0;">
     <div class="sec-head"><h2>Reflection</h2><svg class="sec-sk sq" viewBox="0 0 64 64" aria-hidden="true"><g filter="url(#tp-wob)"><g transform="translate(22 22) rotate(-12)"><path d="M-12 0C-7-6 5-7 11 0C5 7-7 6-12 0Z"/><path d="M-12 0L-19-5.5L-18 0L-19 5.5Z"/></g><g transform="translate(44 30) rotate(-8)"><path d="M-12 0C-7-6 5-7 11 0C5 7-7 6-12 0Z"/><path d="M-12 0L-19-5.5L-18 0L-19 5.5Z"/></g><g transform="translate(28 46) rotate(-16)"><path class="lit" d="M-12 0C-7-6 5-7 11 0C5 7-7 6-12 0Z"/><path d="M-12 0L-19-5.5L-18 0L-19 5.5Z"/></g></g></svg></div>
     <div class="blk" data-reveal>
-      <h3 class="t">What we learned, and what's next.</h3>
+      <h3 class="t">What's next</h3>
+    </div>
+    <ol class="nnl" data-reveal>
+      <li><span>Now</span><h4>Partner with hospices</h4><p>Give the kit to families when home care begins.</p></li>
+      <li><span>Next</span><h4>Pilot in real homes</h4><p>Follow a few families for weeks, and check in on the caregiver too.</p></li>
+      <li><span>Later</span><h4>Build it to last</h4><p>A kit that can be manufactured, and care data kept private.</p></li>
+    </ol>
+    <p class="st-note nnl-lim">What we couldn't test yet: five participants, one remote session each, and no real homes.</p>
+    <div class="blk" data-reveal>
+      <h3 class="t">Who did what</h3>
+    </div>
+    <div class="who2" data-reveal>
+      <div><h4>Sydney</h4><p>The SwiftUI app, the physical kit, the facilitator guide and the brand.</p><p class="who-l"><b>What I learned</b>Understand what people need before falling for a design. The rings felt like competition, and people only wanted to compare hospice tasks.</p></div>
+      <div><h4>Michelle</h4><p>Researched the hardware, 3D printed the jar and stone parts, and wrote the interview questions with Sydney.</p></div>
+    </div>
+    <div class="blk" data-reveal>
+      <h3 class="t">What we learned</h3>
     </div>
     <div class="hand-frame refl-frame" data-seed="63" data-r="18" style="--w:100%;">
     <div class="closing-box" data-reveal>
@@ -897,10 +1006,6 @@
       <div>
         <p class="lead">Designing for trust and privacy.</p>
         <p>These families are sharing private things at a hard time. When we tested sharing with a family code, people told us "I don't trust anyone I don't know," and one asked whether a postponed task could get a family reported for neglect. So Shoal is private by default, and the family decides who sees what.</p>
-      </div>
-      <div>
-        <p class="lead">Where we'd take Shoal next.</p>
-        <p>Test with a family in their own home · build a real stone that connects to the app · ask more about the physical work of caregiving · decide how Pebble should behave, like who approves its summaries and whether it should go quiet in the last days · design for the person who is dying, and for what happens after they die.</p>
       </div>
     </div>
     </div>
@@ -1239,13 +1344,13 @@ function mobDrawerClose() {
   /* design criteria: who ranked what */
   var crit = $('#crit');
   if (crit) {
-    var PN = { theo:'Theo', sana:'Sana', june:'June', wren:'Wren', cal:'Cal' };
+    var PN = { theo:'Kyle', sana:'Bryan', june:'Linda', wren:'Amanda', cal:'Lark' };
     var CR = [
-      { n:'Takes work off your plate, doesn’t add more', avg:'1.2', r:{theo:1,sana:1,cal:2,wren:1,june:1} },
+      { n:'Takes weight off', avg:'1.2', r:{theo:1,sana:1,cal:2,wren:1,june:1} },
       { n:'Easy to learn and use', avg:'2.8', r:{theo:3,sana:4,cal:1,wren:2,june:4} },
       { n:'Easy to see who’s doing what', avg:'3.0', r:{theo:4,sana:2,cal:3,wren:3,june:3} },
       { n:'Shares the work fairly', avg:'3.2', r:{theo:2,sana:3,cal:5,wren:4,june:2} },
-      { n:'Fits our family and beliefs', avg:'4.8', r:{theo:5,sana:5,cal:4,wren:5,june:5} }
+      { n:'Fits family and beliefs', avg:'4.8', r:{theo:5,sana:5,cal:4,wren:5,june:5} }
     ];
     var ord = ['1st','2nd','3rd','4th','5th'];
     var h = '<div class="cr-head"><span>Criterion</span>' + ord.map(function(o, i){ return '<span>' + o + (i === 0 ? '<br>most' : i === 4 ? '<br>least' : '') + '</span>'; }).join('') + '<span>Avg</span></div>';

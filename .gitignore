@@ -11,3 +11,19 @@ Thumbs.db
 
 # Netlify local
 .netlify/
+
+# Drafts, labs and notes: kept on this laptop, never published
+PROMPTS.md
+DEPLOY.md
+*-mobile.html
+bedside-wip.html
+prototype-paper-ink.html
+stacks-prototype.html
+cs-lab.html
+index-keychain.html
+character-sheet.html
+logo-lab.html
+ribbon3d.js
+feed-top.png
+assets/3d/
+__pycache__/
