@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Mynerve&display=swap" rel="stylesheet" />
-<script src="nav.js?v=78"></script>
+<script src="nav.js?v=85"></script>
 <script src="doodles.js"></script>
 <script src="hand-frame.js?v=2"></script>
 <style>
@@ -281,6 +281,16 @@
     .about-flow { max-width: none; }
     .about-row { gap: 64px; }
     .about-copy p { max-width: 520px; }
+  }
+  /* phones: less empty space above the title, and no hover to fan the photos, so each stack lays out as a clean row */
+  @media (max-width: 720px) {
+    .page-wrap { padding: 36px 22px 64px; }
+    .pg-header { margin-bottom: 40px; }
+    .about-row { margin-bottom: 44px; }
+    .about-media--fan { width: 100%; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; align-items: start; }
+    .about-media--fan .fan-back { position: static; transform: none !important; }
+    .about-media--fan .fan-front { order: -1; }
+    .about-media--single, .about-media--single .hand-frame { width: 100%; --w: 100% !important; }
   }
 </style>
 </head>

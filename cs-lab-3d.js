@@ -56,7 +56,8 @@ scene.add(new THREE.AmbientLight(0xffffff, 0.5));
 
 const PIVOT = new THREE.Vector3(0, 2.35, 0);
 // chains hang close to straight down from the ring: each charm's rest angle is scaled down from its listed fan angle
-const HANG = 0.5;
+// on touch screens there's no hover to fan them apart, so they rest further out and are easier to tap
+const HANG = matchMedia('(hover: none)').matches ? 1.3 : 0.5;
 const YAW = 0.3; // charms sit at a three-quarter turn
 
 // ---------- materials ----------
@@ -494,7 +495,7 @@ function ringInk() {
 const items = [];
 let carab = null;
 // the archive floats its charms in a loose row instead of hanging them
-const floatX = (w) => (w < 700 ? 1.35 : 2.0), FLOAT_Y = 1.1, FLOAT_S = 1.45;
+const floatX = (w) => (w < 700 ? 1.02 : 2.0), FLOAT_Y = 1.1, FLOAT_S = 1.45;
 
 async function init() {
   const charms = await buildCharms();
@@ -682,6 +683,12 @@ function fitWindow() {
   const w = Math.min(area, maxBody * ar);
   win.style.width = `${Math.round(w)}px`; win.style.right = 'auto';
   if (narrow) win.style.left = `${Math.round((root.clientWidth - w) / 2)}px`;
+  // phones stack the window under the text panel, which changes height from project to project
+  // phones: prev / next sit centred under the window; wider screens keep them under the text
+  if (narrow) { if (iNav.parentNode !== root) root.appendChild(iNav); requestAnimationFrame(() => { iNav.style.top = `${Math.round(win.offsetTop + win.offsetHeight + 14)}px`; }); }
+  else if (iNav.parentNode !== info) { info.appendChild(iNav); iNav.style.top = ''; }
+  // (after the arrows have left the text panel, so its height is just the text)
+  win.style.top = narrow ? `${Math.round(info.offsetTop + info.offsetHeight + 14)}px` : '';
 }
 video.addEventListener('loadedmetadata', fitWindow); still.addEventListener('load', fitWindow);
 new ResizeObserver(fitWindow).observe(root);
@@ -705,6 +712,8 @@ function pick(it) {
       if (Array.isArray(p)) { el = document.createElement('div'); el.className = 'w-stk'; p.forEach((src) => el.appendChild(img(src))); } else el = img(p);
       col.appendChild(el); setTimeout(() => el.classList.add('in'), 380 + n++ * 90); }); });
   if (it.media.length) showClip(it, 0); else { video.pause(); video.removeAttribute('src'); }
+  iCount.textContent = `${items.indexOf(it) + 1} / ${items.length}`; iNav.hidden = items.length < 2;
+  document.documentElement.classList.add('kc-picked');
   setCursor('zoom-out'); wake();
 }
 function drop() {
@@ -715,7 +724,27 @@ function drop() {
   root.classList.remove('is-held'); setCursor(''); video.pause(); clearTimeout(advT); wake();
 }
 addEventListener('scroll', drop, { passive: true });
-addEventListener('keydown', (e) => { if (e.key === 'Escape') drop(); });
+// a tap anywhere off the project puts the charm back. The canvas alone isn't enough: on phones the hidden name block sits over it,
+// and the space under the window is outside it
+document.addEventListener('pointerdown', (e) => { if (held && !e.target.closest('.info3d, .win3d')) drop(); });
+// prev / next: step through the projects without putting the charm back first (buttons, and the arrow keys)
+const iNav = document.createElement('div'); iNav.className = 'i-nav';
+iNav.innerHTML = '<button type="button" class="i-prev" aria-label="Previous project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button><span class="i-count" aria-live="polite"></span><button type="button" class="i-next" aria-label="Next project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>';
+info.appendChild(iNav);
+const iCount = iNav.querySelector('.i-count');
+function step(d) {
+  if (!held || items.length < 2) return;
+  const old = held, next = items[(items.indexOf(old) + d + items.length) % items.length];
+  // the old charm goes back on its chain while the next one comes up, with no flash of the empty keychain between
+  held = null; old.sw.attach(old.g); old.flying = true; video.pause(); clearTimeout(advT);
+  pick(next);
+}
+iNav.querySelector('.i-prev').addEventListener('click', () => step(-1));
+iNav.querySelector('.i-next').addEventListener('click', () => step(1));
+addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') drop();
+  else if (held && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); }
+});
 canvas.addEventListener('wheel', drop, { passive: true });
 
 function setHot(it) {
@@ -739,8 +768,22 @@ function placePill() {
 }
 
 // ---------- pointer ----------
+// touch: no hover, so a finger running across the bunch brushes the charms it passes, like the cursor does;
+// a tap that barely moves still picks a charm up
+let touchTap = null;
 canvas.addEventListener('pointermove', (e) => {
   const now = performance.now();
+  if (touchTap) {
+    if (Math.hypot(e.clientX - touchTap.x0, e.clientY - touchTap.y0) > 8) touchTap.moved = true;
+    if (lastP && !calm) {
+      const dtm = Math.max(8, now - lastP.t) / 1000, vx = (e.clientX - lastP.x) / dtm;
+      const b = hitAny(e);
+      if (b) { b.w += vx * .00022; b.w = Math.max(-.9, Math.min(.9, b.w)); wake(); }
+    }
+    lastP = { x: e.clientX, y: e.clientY, t: now };
+    return;
+  }
+  if (e.pointerType === 'touch' && !drag) return;
   if (drag) {
     if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 6) drag.moved = true;
     if (drag.moved) {
@@ -771,11 +814,13 @@ canvas.addEventListener('pointerdown', (e) => {
   if (e.button !== 0) return;
   const it = hitItem(e);
   if (held) { if (it !== held || true) { drop(); } return; }
+  if (e.pointerType === 'touch') { touchTap = { it, x0: e.clientX, y0: e.clientY, moved: false }; lastP = { x: e.clientX, y: e.clientY, t: performance.now() }; return; }
   if (!it) return;
   drag = { it, x0: e.clientX, y0: e.clientY, moved: false, prev: it.th, pt: performance.now() };
   canvas.setPointerCapture(e.pointerId); setCursor('grabbing'); wake();
 });
 function endDrag(e) {
+  if (touchTap) { const t = touchTap; touchTap = null; lastP = null; if (e.type === 'pointerup' && !t.moved && t.it) pick(t.it); return; }
   if (!drag) return;
   const d = drag; drag = null; setCursor(hot ? 'pointer' : '');
   if (!d.moved && e.type === 'pointerup') pick(d.it);

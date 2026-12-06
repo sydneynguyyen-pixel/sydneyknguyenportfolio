@@ -139,7 +139,7 @@ html:root { --font-hand: \'Sydney Hand\', \'Mynerve\', \'Manrope\', system-ui, s
 .site-footer .ft-primary { background: #1a1a1a; color: #fff; border: 0; transition: transform .2s cubic-bezier(.3,1.6,.5,1), background .2s; } .site-footer .ft-primary:hover { background: #000; }\
 .site-footer .ft-ghost { background: transparent; color: #1a1a1a; border: 1px solid rgba(0,0,0,.14); }\
 .site-footer .ft-ghost:hover { border-color: rgba(0,0,0,.4); }\
-.site-footer .ft-copy .ft-copy-t { display: inline-block; min-width: 11ch; text-align: left; }\
+.site-footer .ft-copy .ft-copy-t { display: inline-block; min-width: 7ch; text-align: left; }\
 .site-footer .ft-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-content: end; padding-top: 40px; }\
 .site-footer .ft-col h3 { margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #9a9a9a; }\
 .site-footer .ft-col a { display: block; width: fit-content; padding: 4px 0; font-size: 15px; font-weight: 500; color: #1a1a1a; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .3s ease; }\
@@ -162,7 +162,7 @@ html:root { --font-hand: \'Sydney Hand\', \'Mynerve\', \'Manrope\', system-ui, s
 .site-footer .ft-cap { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translate(-50%, 4px); padding: 5px 10px; border-radius: 99px; font-size: 11px; line-height: 1.2; color: #fff; background: rgba(20,20,20,.88); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; }\
 .site-footer .ft-photo:hover .ft-cap { opacity: 1; transform: translate(-50%, 0); }\
 @media (prefers-reduced-motion: reduce) { .site-footer .ft-photo { transition: none; } .site-footer .ft-track { animation: none; } .site-footer .ft-photos { overflow-x: auto; scrollbar-width: none; } }\
-@media (max-width: 720px) { .site-footer .ft-card { grid-template-columns: 1fr; gap: 32px; padding-top: 48px; } .site-footer .ft-big { font-size: 28px; } }\
+@media (max-width: 720px) { .site-footer .ft-card { grid-template-columns: 1fr; gap: 32px; padding-top: 76px; } .site-footer .ft-big { font-size: 28px; } }\
 @media (prefers-reduced-motion: reduce) { .site-footer .ft-btn { transition: none; } }\
 ';
   // ── The side menu ── on wide screens the bar becomes a quiet list down the left side, like Rithvika's and
@@ -275,6 +275,38 @@ html:root { --font-hand: \'Sydney Hand\', \'Mynerve\', \'Manrope\', system-ui, s
   window.addEventListener('pageshow', function () {
     [].forEach.call(document.querySelectorAll('.csc-img-panel'), function (p) { p.style.viewTransitionName = ''; });
   });
+
+  // ── Phone menu for pages without their own ── below 769px the bar above is hidden and each page brings its own
+  // top bar and drawer; About and Experience don't, so nav.js builds a small one for them
+  css += [
+    '.pm-bar, .pm-drawer, .pm-scrim { display: none; }',
+    '@media (max-width: 768px) {',
+    '  .pm-bar { position: sticky; top: 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 4px; height: 52px; padding: 0 16px; background: rgba(243,243,241,.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(0,0,0,.06); }',
+    '  .pm-bar .nav-brand { display: flex; align-items: center; gap: 5px; text-decoration: none; }',
+    '  .pm-bar .nav-brand-name { font-size: 17px; font-weight: 700; color: #1a1a1a; letter-spacing: -0.01em; }',
+    '  .pm-bar .nav-logo { width: 30px; height: 30px; }',
+    '  .pm-burger { display: grid; place-content: center; gap: 5px; width: 40px; height: 40px; margin-left: -8px; padding: 0; border: 0; background: none; cursor: pointer; }',
+    '  .pm-burger span { display: block; width: 20px; height: 2px; border-radius: 2px; background: #1a1a1a; }',
+    '  .pm-scrim { display: block; position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.25); opacity: 0; pointer-events: none; transition: opacity .25s ease; }',
+    '  .pm-drawer { display: flex; flex-direction: column; gap: 4px; position: fixed; top: 0; left: 0; bottom: 0; z-index: 71; width: min(300px, 82vw); padding: 18px 20px 28px; background: #f6f6f4; box-shadow: 12px 0 40px rgba(0,0,0,.12); transform: translateX(-105%); transition: transform .3s cubic-bezier(.2,.8,.2,1); visibility: hidden; }',
+    '  html.pm-open .pm-scrim { opacity: 1; pointer-events: auto; }',
+    '  html.pm-open .pm-drawer { transform: none; visibility: visible; }',
+    '  .pm-close { align-self: flex-start; width: 40px; height: 40px; margin: -6px 0 8px -10px; border: 0; background: none; font-size: 26px; line-height: 1; color: #1a1a1a; cursor: pointer; }',
+    '  .pm-drawer .pm-label { margin: 14px 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #9a9a9a; }',
+    '  .pm-drawer a { display: flex; align-items: center; gap: 10px; padding: 10px 0; font-size: 17px; font-weight: 500; color: #1a1a1a; text-decoration: none; }',
+    '  .pm-drawer a[aria-current] { font-weight: 700; }',
+    '  .pm-drawer a svg { width: 18px; height: 18px; flex-shrink: 0; }',
+    '}',
+    '@media (prefers-reduced-motion: reduce) { .pm-drawer, .pm-scrim { transition: none; } }',
+    // every phone top bar: menu button on the left, the name on the right; drawers slide in from the left to match
+    '@media (max-width: 768px) {',
+    '  *:has(> .mob-hamburger) { justify-content: space-between !important; gap: 4px !important; }',
+    '  .mob-hamburger { order: -1 !important; margin-left: -8px !important; margin-right: 0 !important; }',
+    '  .mob-bar-brand, .menubar-home { flex: 0 0 auto !important; width: auto !important; margin-left: auto !important; }',
+    '  .mob-drawer { left: 0 !important; right: auto !important; transform: translateX(-100%) !important; box-shadow: 4px 0 32px rgba(0,0,0,.12) !important; }',
+    '  .mob-drawer.open { transform: none !important; }',
+    '}'
+  ].join('\n');
 
   var style = document.createElement('style');
   style.id = 'site-nav-styles';
@@ -410,6 +442,23 @@ html:root { --font-hand: \'Sydney Hand\', \'Mynerve\', \'Manrope\', system-ui, s
   }
   if (document.readyState === 'complete') restorePointers(); else window.addEventListener('load', restorePointers);
 
+  // ── No hover on touch screens ── a tap fires :hover and it sticks, so things jump and stay moved. On touch-only
+  // devices every :hover selector is taken out of the page's own stylesheets (focus styles stay)
+  function dropHover() {
+    if (!matchMedia('(hover: none)').matches) return;
+    var walk = function (list) {
+      for (var i = list.length - 1; i >= 0; i--) {
+        var r = list[i];
+        if (r.cssRules && !r.selectorText) { walk(r.cssRules); continue; }
+        if (!r.selectorText || r.selectorText.indexOf(':hover') < 0) continue;
+        var keep = r.selectorText.split(',').filter(function (sel) { return sel.indexOf(':hover') < 0; });
+        try { if (keep.length) r.selectorText = keep.join(','); else (r.parentRule || r.parentStyleSheet).deleteRule(i); } catch (e) {}
+      }
+    };
+    [].forEach.call(document.styleSheets, function (sh) { try { walk(sh.cssRules); } catch (e) {} });
+  }
+  if (document.readyState === 'complete') dropHover(); else window.addEventListener('load', dropHover);
+
   // ── Footer markup ── the closing beat of every scrolling page.
   var footerHtml = '\
 <div class="ft-photos" role="list" aria-label="Photos from Sydney&#39;s life"></div>\
@@ -418,7 +467,7 @@ html:root { --font-hand: \'Sydney Hand\', \'Mynerve\', \'Manrope\', system-ui, s
     <p class="ft-hand">thanks for stopping by!</p>\
     <h2 class="ft-big">Let&#39;s make something together.</h2>\
     <div class="ft-actions">\
-      <button type="button" class="ft-btn ft-primary ft-copy" data-email="sydneynguyyen@gmail.com" aria-label="Copy my email address, sydneynguyyen@gmail.com"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span class="ft-copy-t">sydneynguyyen@gmail.com</span></button>\
+      <button type="button" class="ft-btn ft-primary ft-copy" data-email="sydneynguyyen@gmail.com" aria-label="Copy my email address, sydneynguyyen@gmail.com"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span class="ft-copy-t">Email</span></button>\
       <a class="ft-btn ft-ghost" href="/assets/sydney-nguyen-resume.pdf" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span></a>\
     </div>\
   </div>\
@@ -518,6 +567,31 @@ html:root { --font-hand: \'Sydney Hand\', \'Mynerve\', \'Manrope\', system-ui, s
     try { if (!sessionStorage.getItem('flowerGrown')) { nav.querySelector('.nav-logo').classList.add('is-growing'); sessionStorage.setItem('flowerGrown', '1'); } } catch (e) {}
     var skipLink = document.querySelector('body > .skip-link');
     document.body.insertBefore(nav, skipLink ? skipLink.nextSibling : document.body.firstChild);
+
+    if (!document.querySelector('.mob-hamburger')) {
+      var bar = document.createElement('div'); bar.className = 'pm-bar';
+      bar.appendChild(nav.querySelector('.nav-brand').cloneNode(true));
+      bar.insertAdjacentHTML('afterbegin', '<button type="button" class="pm-burger" aria-label="Menu" aria-expanded="false" aria-controls="pmDrawer"><span></span><span></span><span></span></button>');
+      var drawer = document.createElement('div'); drawer.className = 'pm-drawer'; drawer.id = 'pmDrawer';
+      drawer.setAttribute('role', 'dialog'); drawer.setAttribute('aria-label', 'Menu'); drawer.inert = true;
+      drawer.innerHTML = '<button type="button" class="pm-close" aria-label="Close menu">×</button><p class="pm-label">Navigate</p>';
+      [].forEach.call(nav.querySelectorAll('.nav-links a'), function (a) { var c = a.cloneNode(true); c.removeAttribute('class'); drawer.appendChild(c); });
+      drawer.insertAdjacentHTML('beforeend', '<p class="pm-label">Contact</p>');
+      [].forEach.call(nav.querySelectorAll('.nav-contact a'), function (a) { var c = a.cloneNode(true); c.removeAttribute('class'); [].forEach.call(c.querySelectorAll('[class]'), function (x) { if (/sr-only|visually/.test(x.className)) x.removeAttribute('class'); }); drawer.appendChild(c); });
+      var scrim = document.createElement('div'); scrim.className = 'pm-scrim';
+      var burger = bar.querySelector('.pm-burger');
+      var setOpen = function (open) {
+        document.documentElement.classList.toggle('pm-open', open); drawer.inert = !open; burger.setAttribute('aria-expanded', String(open));
+        document.body.style.overflow = open ? 'hidden' : '';
+        if (open) drawer.querySelector('.pm-close').focus(); else burger.focus();
+      };
+      burger.addEventListener('click', function () { setOpen(true); });
+      drawer.querySelector('.pm-close').addEventListener('click', function () { setOpen(false); });
+      scrim.addEventListener('click', function () { setOpen(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.documentElement.classList.contains('pm-open')) setOpen(false); });
+      nav.parentNode.insertBefore(bar, nav.nextSibling);
+      document.body.appendChild(scrim); document.body.appendChild(drawer);
+    }
 
     // Active state.
     var route = currentRoute();
@@ -625,10 +699,10 @@ html:root { --font-hand: \'Sydney Hand\', \'Mynerve\', \'Manrope\', system-ui, s
       }
       var copyBtn = footer.querySelector('.ft-copy');
       if (copyBtn) copyBtn.addEventListener('click', function () {
-        // one button: it shows the address, a click copies it; if copying isn't allowed it opens the mail app instead
+        // one button labelled Email: a click copies the address; if copying isn't allowed it opens the mail app instead
         var label = copyBtn.querySelector('.ft-copy-t');
         var done = function () { label.textContent = 'Copied!'; copyBtn.classList.add('is-done');
-          setTimeout(function () { label.textContent = copyBtn.dataset.email; copyBtn.classList.remove('is-done'); }, 1800); };
+          setTimeout(function () { label.textContent = 'Email'; copyBtn.classList.remove('is-done'); }, 1800); };
         var show = function () { location.href = 'mailto:' + copyBtn.dataset.email; };
         if (navigator.clipboard) navigator.clipboard.writeText(copyBtn.dataset.email).then(done, show); else show();
       });

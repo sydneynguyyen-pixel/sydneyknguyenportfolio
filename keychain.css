@@ -89,7 +89,7 @@
 html.hero-ink .hero-section.kc-hero { height: calc(var(--kc-h) + var(--kc-top) + 200px); }
 .kc-hero > .lab3d.kc-ring { position: absolute; left: 50%; top: var(--kc-top); width: min(1100px, 100%); max-width: none; height: var(--kc-h); margin: 0; transform: translateX(-50%); z-index: 4; }
 html.hero-ink .kc-hero .ring-center { top: calc(var(--kc-h) + var(--kc-top) - 88px); transition: opacity .3s ease; }
-.kc-hero:has(.lab3d.is-held) .ring-center { opacity: 0; }
+.kc-hero:has(.lab3d.is-held) .ring-center { opacity: 0; pointer-events: none; }
 /* the ring hangs off the top edge, so a picked-up charm and its window centre on the screen, not the canvas */
 @media (min-width: 701px) { .kc-hero .info3d, .kc-hero .win3d { top: calc(50vh - var(--kc-top)); } }
 /* dark mode flips the canvas back with a filter; keep the blur when a charm is held */
@@ -122,3 +122,31 @@ html.dark .lab3d.is-held canvas.main { filter: invert(1) hue-rotate(180deg) blur
 .kc-links a { padding: 8px 14px; border-radius: 999px; color: #1a1a1a; font: 600 13.5px/1 var(--sans, 'Manrope', sans-serif); text-decoration: none; }
 .kc-links a:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 0; }
 #old-projects { position: relative; }
+/* phones: the bunch ends well above the canvas bottom, so the name and the page under it move up to meet it */
+@media (max-width: 700px) {
+  html.hero-ink .kc-hero .ring-center { top: calc(var(--kc-h) + var(--kc-top) - 112px); }
+  html.hero-ink .hero-section.kc-hero { height: calc(var(--kc-h) + var(--kc-top) + 178px); }
+}
+/* phones: the canvas starts above the top bar, so the held charm's text panel starts below it */
+@media (max-width: 700px) { .kc-hero .info3d { top: calc(56px - var(--kc-top)); } }
+/* prev / next in the held view: two quiet round buttons and a count */
+.i-nav { display: flex; align-items: center; gap: 10px; margin-top: 22px; }
+.i-nav[hidden] { display: none; }
+.i-nav button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 1.5px solid rgba(0,0,0,.18); background: transparent; color: var(--ink); cursor: pointer; transition: border-color .2s ease, background .2s ease, color .2s ease; }
+@media (hover: hover) { .i-nav button:hover { background: var(--ink); border-color: var(--ink); color: #fff; } }
+.i-nav button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.i-nav svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.i-count { min-width: 3.2em; text-align: center; font: 500 12.5px/1 var(--sans); color: #8a8a8a; font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) {
+  /* phones: centred under the clip window (placed by cs-lab-3d.js) */
+  .lab3d > .i-nav { position: absolute; left: 0; right: 0; z-index: 6; justify-content: center; margin: 0; }
+  .lab3d:not(.is-held) > .i-nav { display: none; }
+  /* the charm floats at the right of the title and role instead of above them */
+  .kc-hero .info3d .i-charm, .info3d .i-charm { position: absolute; top: -8px; right: 0; width: 96px; height: 96px; margin: 0; }
+  .info3d h3, .info3d .i-role, .info3d .i-meta { padding-right: 104px; }
+}
+/* the tap hint: touch screens only, gone once a charm has been opened */
+.kc-tap { display: none; position: absolute; left: 0; right: 0; top: -32px; margin: 0; text-align: center; font: 400 19px/1 var(--hand, 'Sydney Hand', sans-serif); color: #9a9a9a; }
+@media (hover: none) { .kc-tap { display: block; } html.kc-picked .kc-tap { display: none; } }
+/* phones: the clip window starts under the text panel instead of from the bottom, so taller windows (tags on two lines) never cover the text */
+@media (max-width: 700px) { .kc-hero .win3d { top: calc(56px - var(--kc-top) + 236px); bottom: auto; } }
