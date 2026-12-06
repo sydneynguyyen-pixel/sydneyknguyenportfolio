@@ -33,6 +33,7 @@
 html.dark { filter: invert(1) hue-rotate(180deg); background: #0f0f0f; }\
 html.dark :is(img, video, canvas, picture, iframe, .csc-media):not([src*="character/"]):not(.tt-sun) { filter: invert(1) hue-rotate(180deg); }\
 html.dark .csc-media :is(img, video, canvas, picture) { filter: none !important; }\
+html.dark picture :is(img, video) { filter: none !important; }\
 html.dark :is(.ft-photo, .hand-frame:not(.hand-frame--inline), .polaroid) { filter: invert(1) hue-rotate(180deg); }\
 html.dark :is(.ft-photo, .hand-frame:not(.hand-frame--inline), .polaroid) :is(img, video, canvas, picture, iframe, .csc-media) { filter: none !important; }\
 html.dark .site-footer .ft-photo, html.dark .polaroid { background: #d6d0c6; }\
@@ -139,7 +140,7 @@ html:root { --font-hand: \'Sydney Hand\', \'Mynerve\', \'Manrope\', system-ui, s
 .site-footer .ft-primary { background: #1a1a1a; color: #fff; border: 0; transition: transform .2s cubic-bezier(.3,1.6,.5,1), background .2s; } .site-footer .ft-primary:hover { background: #000; }\
 .site-footer .ft-ghost { background: transparent; color: #1a1a1a; border: 1px solid rgba(0,0,0,.14); }\
 .site-footer .ft-ghost:hover { border-color: rgba(0,0,0,.4); }\
-.site-footer .ft-copy .ft-copy-t { display: inline-block; min-width: 7ch; text-align: left; }\
+.site-footer .ft-copy .ft-copy-t { display: inline-block; }\
 .site-footer .ft-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-content: end; padding-top: 40px; }\
 .site-footer .ft-col h3 { margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #9a9a9a; }\
 .site-footer .ft-col a { display: block; width: fit-content; padding: 4px 0; font-size: 15px; font-weight: 500; color: #1a1a1a; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .3s ease; }\
@@ -197,7 +198,6 @@ html:root { --font-hand: \'Sydney Hand\', \'Mynerve\', \'Manrope\', system-ui, s
     '  .site-nav .nb-garden { display: flex; align-items: flex-end; gap: 6px; margin: 0 0 -14px; }',
     '  .site-nav .nb-garden img { height: var(--h); width: auto; transform: rotate(var(--r)); transform-origin: 50% 100%; transition: transform .45s cubic-bezier(.3,1.6,.5,1); }',
     '  .site-nav .nb-garden img:hover { transform: rotate(calc(var(--r) * -1.6)) translateY(-3px); }',
-    '  html.rail-narrow .site-nav .nb-garden { display: none; }',
     '  .site-nav .nb-role { position: relative; display: flex; flex-direction: column; align-items: flex-start; margin: 28px 0 10px; font-size: 18px; line-height: 1.32; font-weight: 600; letter-spacing: -0.02em; color: #1a1a1a; cursor: default; }',
     '  .site-nav .nb-t { position: relative; display: block; } .site-nav .nb-g { font-family: var(--font-hand); font-weight: 400; font-size: 1.12em; line-height: 1; letter-spacing: .01em; color: #1a1a1a; }',
     '  .site-nav .nb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }',
@@ -217,6 +217,9 @@ html:root { --font-hand: \'Sydney Hand\', \'Mynerve\', \'Manrope\', system-ui, s
     // case studies: same width as home. The page column clears the wider menu; contacts shrink to a row of icons,
     // and the chapter list gets its own section under the links that scrolls on its own when it's long
     '  html.rail-narrow .wrap { margin-left: max(calc(var(--rail-w) + 40px), calc((100vw - 1040px) / 2)); }',
+    // the footer card lines up with the case study's text column (the .wrap's margins plus its 24px padding)
+    '  html.rail-narrow body > .site-footer { padding-left: calc(max(calc(var(--rail-w) + 40px), calc((100vw - 1040px) / 2)) + 24px); padding-right: calc(max(56px, calc((100vw - 1040px) / 2)) + 24px); }',
+    '  html.rail-narrow .site-footer .ft-card { max-width: none; margin: 0; }',
     '  html.rail-narrow .site-nav { overflow: hidden; }',
     '  html.rail-narrow .site-nav > * { flex-shrink: 0; }',
     '  html.rail-narrow .site-nav .nav-contact, html.rail-narrow .site-nav .nav-contact { flex-direction: row; gap: 2px; margin-top: 14px; }',
@@ -281,31 +284,43 @@ html:root { --font-hand: \'Sydney Hand\', \'Mynerve\', \'Manrope\', system-ui, s
   css += [
     '.pm-bar, .pm-drawer, .pm-scrim { display: none; }',
     '@media (max-width: 768px) {',
-    '  .pm-bar { position: sticky; top: 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 4px; height: 52px; padding: 0 16px; background: rgba(243,243,241,.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(0,0,0,.06); }',
-    '  .pm-bar .nav-brand { display: flex; align-items: center; gap: 5px; text-decoration: none; }',
+    // one phone menu on every page: the older per-page bar and drawer step aside
+    '  .menubar, .mob-bar, .mob-drawer, .mob-drawer-backdrop, .mob-hamburger { display: none !important; }',
+    '  body:has(> .menubar), body:has(> .mob-bar) { padding-top: 0 !important; }',
+    '  :root { --nav-h: 52px; }',
+    '  .pm-bar { position: sticky; top: 0; z-index: 1600; display: flex; align-items: center; justify-content: space-between; gap: 4px; height: 52px; padding: 0 16px; background: rgba(246,246,244,.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(0,0,0,.06); }',
+    '  .pm-bar .nav-brand { display: flex; align-items: center; gap: 6px; text-decoration: none; }',
     '  .pm-bar .nav-brand-name { font-size: 17px; font-weight: 700; color: #1a1a1a; letter-spacing: -0.01em; }',
-    '  .pm-bar .nav-logo { width: 30px; height: 30px; }',
-    '  .pm-burger { display: grid; place-content: center; gap: 5px; width: 40px; height: 40px; margin-left: -8px; padding: 0; border: 0; background: none; cursor: pointer; }',
+    '  .pm-bar .nav-logo { width: 30px; height: 28px; }',
+    '  .pm-burger { display: grid; place-content: center; gap: 5px; width: 44px; height: 44px; margin-left: -10px; padding: 0; border: 0; background: none; cursor: pointer; }',
     '  .pm-burger span { display: block; width: 20px; height: 2px; border-radius: 2px; background: #1a1a1a; }',
-    '  .pm-scrim { display: block; position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.25); opacity: 0; pointer-events: none; transition: opacity .25s ease; }',
-    '  .pm-drawer { display: flex; flex-direction: column; gap: 4px; position: fixed; top: 0; left: 0; bottom: 0; z-index: 71; width: min(300px, 82vw); padding: 18px 20px 28px; background: #f6f6f4; box-shadow: 12px 0 40px rgba(0,0,0,.12); transform: translateX(-105%); transition: transform .3s cubic-bezier(.2,.8,.2,1); visibility: hidden; }',
+    '  .pm-burger span:nth-child(2) { width: 14px; }',
+    '  .pm-scrim { display: block; position: fixed; inset: 0; z-index: 2600; background: rgba(20,20,18,.28); opacity: 0; pointer-events: none; transition: opacity .25s ease; }',
+    '  .pm-drawer { display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; z-index: 2610; width: min(340px, 88vw); padding: 14px 24px calc(24px + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; background: #f6f6f4; border-radius: 0 22px 22px 0; box-shadow: 12px 0 40px rgba(0,0,0,.14); transform: translateX(-105%); transition: transform .34s cubic-bezier(.2,.8,.2,1); visibility: hidden; }',
     '  html.pm-open .pm-scrim { opacity: 1; pointer-events: auto; }',
     '  html.pm-open .pm-drawer { transform: none; visibility: visible; }',
-    '  .pm-close { align-self: flex-start; width: 40px; height: 40px; margin: -6px 0 8px -10px; border: 0; background: none; font-size: 26px; line-height: 1; color: #1a1a1a; cursor: pointer; }',
-    '  .pm-drawer .pm-label { margin: 14px 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #9a9a9a; }',
-    '  .pm-drawer a { display: flex; align-items: center; gap: 10px; padding: 10px 0; font-size: 17px; font-weight: 500; color: #1a1a1a; text-decoration: none; }',
-    '  .pm-drawer a[aria-current] { font-weight: 700; }',
-    '  .pm-drawer a svg { width: 18px; height: 18px; flex-shrink: 0; }',
+    '  .pm-top { display: flex; align-items: center; justify-content: space-between; margin: 0 -6px 0 0; }',
+    '  .pm-top .nav-brand { display: flex; align-items: center; gap: 6px; text-decoration: none; }',
+    '  .pm-top .nav-brand-name { font-size: 17px; font-weight: 700; color: #1a1a1a; letter-spacing: -0.01em; }',
+    '  .pm-top .nav-logo { width: 30px; height: 28px; }',
+    '  .pm-close { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; font-size: 28px; line-height: 1; color: #1a1a1a; cursor: pointer; }',
+    // pages: big rows, each with one of her doodles
+    '  .pm-nav { display: flex; flex-direction: column; gap: 2px; margin: 22px 0 0; }',
+    '  .pm-nav > a { display: flex; align-items: center; gap: 14px; min-height: 46px; padding: 0 10px; margin: 0 -10px; border-radius: 12px; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: #1a1a1a; text-decoration: none; }',
+    '  .pm-nav > a img { width: 24px; height: 24px; object-fit: contain; flex: none; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }',
+    '  .pm-nav > a:active img { transform: rotate(-10deg) scale(1.1); }',
+    '  .pm-contact { display: flex; flex-direction: column; margin: 18px 0 0; padding: 14px 0 0; border-top: 1px solid rgba(0,0,0,.08); }',
+    '  .pm-contact a { display: flex; align-items: center; gap: 14px; min-height: 42px; font-size: 15px; font-weight: 500; color: #4a4a4a; text-decoration: none; }',
+    '  .pm-contact a svg { width: 18px; height: 18px; margin: 0 3px; flex: none; color: #1a1a1a; }',
+    '  .pm-contact a em { font-style: normal; font-size: 12px; color: #9a9a9a; }',
+    '  .theme-toggle { display: none !important; }',
+    '  .pm-theme { display: flex; align-items: center; gap: 14px; min-height: 42px; margin: 6px 0 0; padding: 14px 0 0; border: 0; border-top: 1px solid rgba(0,0,0,.08); background: none; font-family: inherit; font-size: 15px; font-weight: 500; color: #4a4a4a; text-align: left; cursor: pointer; }',
+    '  .pm-theme img { width: 22px; height: 22px; margin: 0 1px; } .pm-theme .tt-moon, html.dark .pm-theme .tt-sun { display: none; } html.dark .pm-theme .tt-moon { display: block; }',
+    '  .pm-theme .pm-dark-on { display: none; } html.dark .pm-theme .pm-dark-on { display: inline; } html.dark .pm-theme .pm-dark-off { display: none; }',
+    '  .pm-nav > a small { margin-left: auto; font-size: 12.5px; font-weight: 500; letter-spacing: 0; color: #8a8a8a; }',
+    '  .pm-nav > a[aria-current] { background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 0 0 1px rgba(0,0,0,.05); }',
     '}',
     '@media (prefers-reduced-motion: reduce) { .pm-drawer, .pm-scrim { transition: none; } }',
-    // every phone top bar: menu button on the left, the name on the right; drawers slide in from the left to match
-    '@media (max-width: 768px) {',
-    '  *:has(> .mob-hamburger) { justify-content: space-between !important; gap: 4px !important; }',
-    '  .mob-hamburger { order: -1 !important; margin-left: -8px !important; margin-right: 0 !important; }',
-    '  .mob-bar-brand, .menubar-home { flex: 0 0 auto !important; width: auto !important; margin-left: auto !important; }',
-    '  .mob-drawer { left: 0 !important; right: auto !important; transform: translateX(-100%) !important; box-shadow: 4px 0 32px rgba(0,0,0,.12) !important; }',
-    '  .mob-drawer.open { transform: none !important; }',
-    '}'
   ].join('\n');
 
   var style = document.createElement('style');
@@ -568,16 +583,22 @@ html:root { --font-hand: \'Sydney Hand\', \'Mynerve\', \'Manrope\', system-ui, s
     var skipLink = document.querySelector('body > .skip-link');
     document.body.insertBefore(nav, skipLink ? skipLink.nextSibling : document.body.firstChild);
 
-    if (!document.querySelector('.mob-hamburger')) {
+    {
       var bar = document.createElement('div'); bar.className = 'pm-bar';
       bar.appendChild(nav.querySelector('.nav-brand').cloneNode(true));
       bar.insertAdjacentHTML('afterbegin', '<button type="button" class="pm-burger" aria-label="Menu" aria-expanded="false" aria-controls="pmDrawer"><span></span><span></span><span></span></button>');
       var drawer = document.createElement('div'); drawer.className = 'pm-drawer'; drawer.id = 'pmDrawer';
       drawer.setAttribute('role', 'dialog'); drawer.setAttribute('aria-label', 'Menu'); drawer.inert = true;
-      drawer.innerHTML = '<button type="button" class="pm-close" aria-label="Close menu">×</button><p class="pm-label">Navigate</p>';
-      [].forEach.call(nav.querySelectorAll('.nav-links a'), function (a) { var c = a.cloneNode(true); c.removeAttribute('class'); drawer.appendChild(c); });
-      drawer.insertAdjacentHTML('beforeend', '<p class="pm-label">Contact</p>');
-      [].forEach.call(nav.querySelectorAll('.nav-contact a'), function (a) { var c = a.cloneNode(true); c.removeAttribute('class'); [].forEach.call(c.querySelectorAll('[class]'), function (x) { if (/sr-only|visually/.test(x.className)) x.removeAttribute('class'); }); drawer.appendChild(c); });
+      var I = '/assets/character/icons/', here = currentRoute(), page = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+      var row = function (href, icon, label, route, note) { var on = route === here || (route === 'home' && here === 'work' && ['shoal', 'voqa', 'tour-finder'].indexOf(page) < 0); return '<a href="' + href + '"' + (on ? ' aria-current="page"' : '') + '><img src="' + I + icon + '" alt="" aria-hidden="true">' + label + (note ? '<small>' + note + '</small>' : '') + '</a>'; };
+      drawer.innerHTML = '<div class="pm-top"></div>' +
+        '<nav class="pm-nav" aria-label="Pages">' + row('/', 'sprout.svg', 'Work', 'home') + row('play', 'star.svg', 'Archive', 'more') + row('about', 'heart-leaf.svg', 'About', 'about') + row('resume', 'bulb.svg', 'Experience', 'resume') + '</nav>' +
+        '<div class="pm-contact"></div>';
+      var top = drawer.querySelector('.pm-top'); top.appendChild(nav.querySelector('.nav-brand').cloneNode(true));
+      top.insertAdjacentHTML('beforeend', '<button type="button" class="pm-close" aria-label="Close menu">×</button>');
+      [].forEach.call(nav.querySelectorAll('.nav-contact a'), function (a) { var c = a.cloneNode(true); c.removeAttribute('class'); drawer.querySelector('.pm-contact').appendChild(c); });
+      drawer.insertAdjacentHTML('beforeend', '<button type="button" class="pm-theme"><img class="tt-sun" src="' + I + 'sun.svg" alt="" aria-hidden="true"><img class="tt-moon" src="' + I + 'moon.svg?v=2" alt="" aria-hidden="true"><span class="pm-dark-off">Dark mode</span><span class="pm-dark-on">Light mode</span></button>');
+      drawer.querySelector('.pm-theme').addEventListener('click', function () { var t = document.querySelector('.theme-toggle'); if (t) t.click(); });
       var scrim = document.createElement('div'); scrim.className = 'pm-scrim';
       var burger = bar.querySelector('.pm-burger');
       var setOpen = function (open) {

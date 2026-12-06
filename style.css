@@ -71,7 +71,7 @@ body.cursor-click .cursor-dot {
 
 /* ── Page load fade-in ──────────────────────────────────── */
 #desktop-canvas {
-  animation: fadeInDesktop 0.7s ease-out both;
+  animation: fadeInDesktop 0.7s ease-out backwards; /* not "both": a transform left on after it ends would pin fixed overlays inside to the page */
 }
 @keyframes fadeInDesktop {
   from { opacity: 0; transform: scale(0.995); }
