@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Mynerve&display=swap" rel="stylesheet" />
-<script src="nav.js?v=75"></script>
+<script src="nav.js?v=78"></script>
 <script src="hand-frame.js?v=2"></script>
 <style>
   :root {
@@ -169,7 +169,11 @@
   .exp-company { font-weight: 600; font-size: 14px; color: #1a1a1a; }
   .exp-role    { font-family: var(--font-hand); font-size: 14px; color: #777; margin-top: 3px; }
   .exp-dot     { margin: 0 4px; }
-  .exp-chevron { font-size: 18px; color: #ccc; transition: transform 0.25s; user-select: none; flex-shrink: 0; }
+  .exp-chevron { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid #1a1a1a; font-size: 0; box-sizing: border-box; color: #1a1a1a; transition: transform 0.25s, background .2s, color .2s; user-select: none; flex-shrink: 0; }
+  .exp-row:hover .exp-chevron { background: #1a1a1a; color: #fff; }
+  .exp-chevron::before { content: ""; width: 14px; height: 14px; background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 5.25 7 8.75l3.5-3.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 5.25 7 8.75l3.5-3.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px 14px no-repeat; }
   .exp-row.exp-open .exp-chevron { transform: rotate(180deg); }
 
   .exp-body {

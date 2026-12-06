@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Play — Sydney Nguyen</title>
+  <title>Archive — Sydney Nguyen</title>
   <meta name="description" content="Product designer and design engineer finishing a Master of Design at SJSU. I design interfaces and build them in code." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sydneyknguyen.com/play" />
@@ -20,7 +20,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Mynerve&family=Figtree:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css?v=137" />
-  <script src="nav.js?v=75"></script>
+  <link rel="stylesheet" href="keychain.css?v=10" />
+  <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+  <script src="nav.js?v=78"></script>
   <script src="doodles.js"></script>
 </head>
 <body>
@@ -70,7 +72,7 @@
       </a>
       <a href="play" class="mob-drawer-link" onclick="mobDrawerClose()">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-        Play
+        Archive
       </a>
       <a href="about" class="mob-drawer-link" onclick="mobDrawerClose()">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
@@ -125,7 +127,7 @@
        ══════════════════════════════════════════════════════ -->
   <section class="page-section play-hero" id="play">
     <div class="section-inner"><div class="play-head">
-      <p class="play-kicker">play<img class="kick-ink" src="assets/character/icons/star.svg" alt=""></p>
+      <p class="play-kicker">archive<img class="kick-ink" src="assets/character/icons/star.svg" alt=""></p>
       <h1 class="play-title">Everything else I make.</h1>
       <p class="play-lede">Art, photos, graphic design and small experiments. My product work is <a href="/#work">on the home page</a>.</p>
     </div></div>
@@ -133,6 +135,38 @@
   <section class="page-section" id="work-more">
     <div class="section-inner">
       <div class="more-work" id="more-work"></div>
+    </div>
+  </section>
+  <!-- the older projects as floating 3D charms (cs-lab-3d.js in archive mode): pick one up for its clips -->
+  <section class="page-section kc-home" id="old-projects" aria-label="Older projects">
+  <nav class="kc-links" aria-label="Older case studies">
+    <a href="iterait">iterait: case study</a>
+    <a href="soundbite">soundbite: case study</a>
+    <a href="room2talk">room2talk: case study</a>
+  </nav>
+    <div class="section-inner">
+    <div class="lab3d" data-lab3d="archive">
+      <canvas class="main"></canvas>
+      <canvas class="lift"></canvas>
+      <div class="pill3d" aria-hidden="true"></div>
+      <aside class="info3d">
+        <div class="i-charm" aria-hidden="true"></div>
+        <p class="i-meta"></p>
+        <p class="i-award" hidden></p>
+        <h3></h3>
+        <p class="i-role"></p>
+        <p class="i-line"></p>
+        <p class="i-soon" hidden>case study coming soon</p>
+        <a class="open3d" href="#">Open case study <span>→</span></a>
+        <div class="i-links"></div>
+      </aside>
+      <aside class="win3d" aria-live="polite">
+        <div class="w-bar"><span class="w-dots"><i></i><i></i><i></i></span><span class="w-title"></span></div>
+        <div class="w-body"><div class="w-phone"><div class="w-screen"><video muted loop playsinline preload="none"></video><img class="w-still" alt="" hidden></div><img class="w-frame" src="assets/case studies/phone-frame-blue.webp" alt=""></div><div class="w-extras" aria-hidden="true"></div></div>
+        <div class="w-tabs"></div>
+      </aside>
+      <p class="loading">loading the archive…</p>
+    </div>
     </div>
   </section>
   <section class="page-section" id="playground">
@@ -787,5 +821,6 @@
 </div>
 
 <script src="script.js?v=118"></script>
+<script type="module" src="cs-lab-3d.js?archive&v=2"></script>
 </body>
 </html>
