@@ -201,7 +201,7 @@ html:root { --font-hand: \'Sydney Hand\', \'Mynerve\', \'Manrope\', system-ui, s
     '  .site-nav .nb-role { position: relative; display: flex; flex-direction: column; align-items: flex-start; margin: 28px 0 10px; font-size: 18px; line-height: 1.32; font-weight: 600; letter-spacing: -0.02em; color: #1a1a1a; cursor: default; }',
     '  .site-nav .nb-t { position: relative; display: block; } .site-nav .nb-g { font-family: var(--font-hand); font-weight: 400; font-size: 1.12em; line-height: 1; letter-spacing: .01em; color: #1a1a1a; }',
     '  .site-nav .nb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }',
-    '  .site-nav .nb-line { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: #6b6b6b; text-wrap: pretty; }',
+    '  .site-nav .nb-line { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: #6b6b6b; text-wrap: balance; }',
     '  @keyframes nb-ping { 0% { box-shadow: 0 0 0 0 rgba(26,26,26,.3); } 70%, 100% { box-shadow: 0 0 0 7px rgba(26,26,26,0); } }',
     '  .site-nav .nav-contact, html .site-nav .nav-contact { order: 2; margin: 18px 0 0; padding: 0 0 0 4px; flex-direction: column; align-items: stretch; gap: 2px; }',
     '  .site-nav .nav-contact .nav-icon-btn { width: auto; height: auto; justify-content: flex-start; gap: 11px; padding: 7px 8px 7px 6px; border-radius: 10px; background: transparent; border: 0; color: #1a1a1a; font-size: 14.5px; font-weight: 500; text-decoration: none; }',
@@ -321,6 +321,8 @@ html:root { --font-hand: \'Sydney Hand\', \'Mynerve\', \'Manrope\', system-ui, s
     '  .pm-nav > a[aria-current] { background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 0 0 1px rgba(0,0,0,.05); }',
     '}',
     '@media (prefers-reduced-motion: reduce) { .pm-drawer, .pm-scrim { transition: none; } }',
+    /* no single word left alone on a last line, on every page (zero specificity, so page rules still win) */
+    ':where(p, li, figcaption, dd, dt, blockquote, h1, h2, h3, h4, h5, h6) { text-wrap-style: pretty; }',
   ].join('\n');
 
   var style = document.createElement('style');
@@ -749,5 +751,37 @@ html:root { --font-hand: \'Sydney Hand\', \'Mynerve\', \'Manrope\', system-ui, s
     document.addEventListener('DOMContentLoaded', mount);
   } else {
     mount();
+  }
+
+  // Short paragraphs whose last line is a stub ("then went / all in.") switch to
+  // balanced wrapping so their lines come out even. Balance only works up to about
+  // six lines, so longer paragraphs are left to the pretty rule above. Re-checked on resize.
+  var EVEN = 'p, li, figcaption, dd, blockquote';
+  function evenOut() {
+    [].forEach.call(document.querySelectorAll('[data-even]'), function (el) { el.style.textWrapStyle = ''; el.removeAttribute('data-even'); });
+    [].forEach.call(document.querySelectorAll(EVEN), function (el) {
+      if (el.querySelector(EVEN) || el.closest('nav, svg, .gb, [aria-hidden="true"]')) return;
+      var cs = getComputedStyle(el);
+      if (cs.display !== 'block' && cs.display !== 'list-item') return;
+      if (cs.textWrapStyle === 'balance') return;
+      var r = document.createRange(); r.selectNodeContents(el);
+      var lines = [];
+      [].forEach.call(r.getClientRects(), function (x) {
+        if (!x.width) return;
+        var L = null;
+        for (var i = 0; i < lines.length; i++) if (Math.abs(lines[i].t - x.top) < x.height * 0.5) { L = lines[i]; break; }
+        if (!L) lines.push({ t: x.top, l: x.left, r: x.right }); else { L.l = Math.min(L.l, x.left); L.r = Math.max(L.r, x.right); }
+      });
+      if (lines.length < 2 || lines.length > 6) return;
+      lines.sort(function (a, b) { return a.t - b.t; });
+      var last = lines[lines.length - 1], widest = 0;
+      for (var j = 0; j < lines.length - 1; j++) widest = Math.max(widest, lines[j].r - lines[j].l);
+      if (widest && (last.r - last.l) / widest < 0.25) { el.style.textWrapStyle = 'balance'; el.setAttribute('data-even', ''); }
+    });
+  }
+  var evenT;
+  function evenSoon() { clearTimeout(evenT); evenT = setTimeout(evenOut, 150); }
+  if (window.CSS && CSS.supports('text-wrap-style', 'balance')) {
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { evenSoon(); window.addEventListener('resize', evenSoon); });
   }
 })();

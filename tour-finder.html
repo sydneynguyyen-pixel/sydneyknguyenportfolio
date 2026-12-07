@@ -15,10 +15,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Mynerve&family=Fraunces:ital,opsz,wght@0,9..144,300..400;1,9..144,300..400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
-<script src="nav.js?v=94"></script>
+<script src="nav.js?v=96"></script>
 <script src="hand-frame.js?v=2"></script>
 <script src="doodles.js"></script>
-<link rel="stylesheet" href="case-study.css?v=5" />
+<link rel="stylesheet" href="case-study.css?v=6" />
 <style>
   /* Tour Finder only: the pieces this case study needs on top of case-study.css */
 
@@ -224,6 +224,14 @@
       <h3 class="t">Tour Finder looks for artists who are likely to tour soon.</h3>
       <p class="d">Once a tour is announced, someone has usually already been hired to run it. Tour Finder is a discovery tool, not a job board. It looks for signs that an artist will tour soon, like a new release with no tour booked yet, a return after time away, or more frequent shows. Then it ranks those artists by how well they fit you, while there is still time to reach out.</p>
     </div>
+    <div class="blk bet-head" data-reveal>
+      <h3 class="t">What I hoped it would change.</h3>
+    </div>
+    <ol class="nnl bet" data-reveal>
+      <li><span>Goal</span><p>Get crew in touch with an artist before the tour team is hired.</p></li>
+      <li><span>Hypothesis</span><p>A new release with no tour booked is an early enough signal to reach out before the tour is announced.</p></li>
+      <li><span>How I'd know</span><p>How many flagged artists announce a tour within a few months, how many weeks ahead of the announcement they were flagged, and how many outreach emails get a reply.</p></li>
+    </ol>
   </section>
 
   <!-- ── Who it's for ── -->
@@ -255,7 +263,7 @@
     <div class="tf-flow" data-reveal>
       <span class="vcap">How the data moves</span>
       <ul class="tf-src">
-        <li><b>Release info</b>Deezer, MusicBrainz, TheAudioDB, Wikidata</li>
+        <li><b>Release info</b>Deezer, MusicBrainz, TheAudioDB,&nbsp;Wikidata</li>
         <li><b>Tour history</b>Setlist.fm, Last.fm</li>
         <li><b>News and checks</b>Discogs, RSS feeds</li>
         <li><b>On-sale dates</b>Ticketmaster, JamBase</li>
@@ -368,6 +376,10 @@
     </div>
     <div class="hand-frame refl-frame" data-seed="63" data-r="18" style="--w:100%;">
     <div class="closing-box" data-reveal>
+      <div>
+        <p class="lead">Did it work?</p>
+        <p>It's too early to say. The scan has run every week since launch, so the next step is checking how many flagged artists went on to announce tours, and how far ahead the scan caught them.</p>
+      </div>
       <div>
         <p class="lead">Building it showed the problem is real.</p>
         <p>In this industry, the chance to get hired depends on reaching out at the right time, and the weekly scan shows that every week. Tour Finder is live and used by one person for now. The scan runs on schedule and adds to a growing list of tracked artists.</p>
